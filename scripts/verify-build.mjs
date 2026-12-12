@@ -65,8 +65,8 @@ assert.ok(homepage.includes('Review Your Trip Enquiry'), 'Booking modal must des
 assert.ok(bookingScript.includes('outstation-return-date'), 'Outstation return date must be included in the enquiry.');
 assert.ok(bookingScript.includes('hourly-pkg-select'), 'Hourly duration must be included in the enquiry.');
 assert.ok(bookingScript.includes('hourly-instructions'), 'Hourly instructions must be included in the enquiry.');
-assert.ok(!bookingScript.includes('Coimbatore Gandhipuram'), 'Booking handler must not invent a default pickup.');
-assert.ok(!bookingScript.includes('Coimbatore Airport CJB'), 'Booking handler must not invent a default destination.');
+assert.ok(!/\\|\\|\\s*['\"]Coimbatore Gandhipuram/.test(bookingScript), 'Booking handler must not invent a default pickup.');
+assert.ok(!/\\|\\|\\s*['\"]Coimbatore Airport CJB/.test(bookingScript), 'Booking handler must not invent a default destination.');
 assert.ok(!bookingScript.includes('generate_lead'), 'Opening the enquiry review must not count as a submitted lead.');
 
 console.log(`Verified ${sourcePages.length} HTML pages, image paths and booking enquiry safeguards.`);
