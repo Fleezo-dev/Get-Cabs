@@ -589,15 +589,14 @@ document.addEventListener('DOMContentLoaded', function () {
           <p style="color:var(--text-muted);">Last Updated: July 2026 • Official Policy Document</p>
           
           <div class="policy-highlight-box">
-            🔒 <strong>Commitment to Confidentiality:</strong> Get Cabs respects your personal data. We do NOT share, sell, or disclose your phone numbers, name, or trip locations to external third parties or telemarketing agencies.
+            🔒 <strong>Commitment to Confidentiality:</strong> Get Cabs uses the details you provide to respond to your booking enquiry and coordinate the requested trip. We do not sell your personal contact details to third-party marketing agencies.
           </div>
 
           <h3>1. Data We Collect</h3>
-          <p>To provide accurate taxi dispatch and driver assignment in Coimbatore, Get Cabs collects:</p>
+          <p>When you submit a booking enquiry, you may provide the following details:</p>
           <ul>
-            <li><strong>Customer Contact Details:</strong> Phone number and customer name provided during web booking or phone call to 9894020156.</li>
-            <li><strong>Trip Information:</strong> Pickup address, landmark, destination drop point, requested travel date, and preferred vehicle type (Sedan / SUV / Traveller).</li>
-            <li><strong>GPS & Route Data:</strong> Live GPS coordinates utilized solely by the assigned driver during active ride navigation.</li>
+            <li><strong>Contact Details:</strong> Your phone number and any name you choose to provide.</li>
+            <li><strong>Trip Information:</strong> Pickup location, destination, requested travel date and time, and preferred vehicle type.</li>
           </ul>
 
           <h3>2. How We Use Your Data</h3>
@@ -609,7 +608,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </ul>
 
           <h3>3. Data Protection & Security</h3>
-          <p>All online reservation details are stored securely. Payment information handled directly with drivers via cash or UPI is verified immediately with zero stored card details.</p>
+          <p>The website booking form prepares a message for you to send to Get Cabs through WhatsApp. If you choose to send it, the details in that message are shared with Get Cabs through WhatsApp and handled under WhatsApp's own privacy terms. Phone enquiries are handled through your telephone service provider. Do not send passwords, card details or other sensitive payment credentials in a booking enquiry.</p>
 
           <h3>4. Contact Data Officer</h3>
           <p>For privacy queries or request for data removal, contact Get Cabs at <strong>booking@getcabs.in</strong> or call <strong>9894020156</strong>.</p>
