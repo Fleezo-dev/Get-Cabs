@@ -13,8 +13,8 @@ This worksheet records the latest known business instructions. It is not a custo
 | Local | SUV | ₹100 + ₹45/km | No minimum confirmed |
 | One-way drop | Sedan | ₹16/km + fixed ₹500 driver allowance | 130 km minimum billable distance |
 | One-way drop | SUV | ₹20/km + fixed ₹500 driver allowance | 130 km minimum billable distance |
-| Round trip | Sedan | ₹500 + ₹14/km | 250 km minimum coverage |
-| Round trip | SUV | ₹500 + ₹20/km | 250 km minimum coverage |
+| Round trip | Sedan | ₹500 + ₹14/km + ₹500 driver allowance per day | 250 km minimum coverage; ₹300 night-halt charge per night |
+| Round trip | SUV | ₹500 + ₹20/km + ₹500 driver allowance per day | 250 km minimum coverage; ₹300 night-halt charge per night |
 | Hourly rental | As applicable | ₹350/hour, includes 10 km; ₹20/km beyond included distance | Extra-hour / overtime rule still to confirm |
 | Day rental | As applicable | ₹2,000/day + ₹12/km | 100 km minimum coverage; included hours and extra-hour rule still to confirm |
 
@@ -27,7 +27,7 @@ These are working figures for internal reconciliation only. The seven local, one
 3. **Outstation waiting:** Add additional waiting manually only when required. Do not add an automatic waiting charge or invent a fixed hourly waiting rate.
 4. **Day-rental CC:** Variable; manage it manually for the particular booking. Do not publish or hardcode a universal fixed CC amount.
 5. **Customer quote display:** Show the final confirmed total and applicable exclusions. Do not expose internal fare arithmetic or the driver-allowance line item by default.
-6. **No default tariff:** If a service/vehicle combination has no approved rate, the system must ask for manual confirmation rather than silently substituting a default.
+6. **Round-trip extras:** Add a ₹500 driver allowance per day and a separate ₹300 night-halt charge for each night. These are added to the round-trip customer total; count actual trip days and overnight halts. Do not apply a night-halt charge when there is no overnight halt.\n7. **No default tariff:** If a service/vehicle combination has no approved rate, the system must ask for manual confirmation rather than silently substituting a default.
 
 ## Rules still needing confirmation
 
@@ -46,7 +46,7 @@ Do not change `status` to `published` until all open rules above are confirmed, 
 
 ## Calculation and implementation notes
 
-- The engine adds the configured one-way driver allowance to the quote total. The internal breakdown retains the allowance for audit.
+- The engine currently adds only the configured one-way driver allowance to the quote total. The confirmed round-trip ₹500/day driver allowance and ₹300/night-halt charge are documented but not yet implemented in the engine; do not assume they are calculated automatically.
 - The current engine does not yet model local waiting, manual outstation waiting, hourly rental or day rental. Do not simulate these with hidden defaults; implement them only after the business rules are confirmed.
 - Tolls, permits, parking and other extras are not automatically added.
 - The internal calculation breakdown must not be exposed as a customer-facing itemisation without separate approval.
