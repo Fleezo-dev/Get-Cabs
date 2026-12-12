@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:pricing": "tsx --test src/pricing/tariff-engine.test.ts"
+    "test:pricing": "tsx --test src/pricing/tariff-engine.test.ts",
+    "test:server": "node scripts/smoke-server.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
