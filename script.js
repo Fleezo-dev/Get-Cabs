@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <h3 style="font-size:1.4rem; font-weight:800; margin:24px 0 12px 0; color:var(--brand-dark);">Cab Fare Breakdown (Coimbatore to Ooty)</h3>
           <ul style="margin-left:20px; line-height:1.8;">
             <li><strong>One-way Sedan (Dzire / Etios):</strong> Fare and any applicable driver allowance or hill-related charges are confirmed in the written quote.</li>
-            <li><strong>Oneway SUV (Ertiga / Innova):</strong> fare confirmed on enquiry</li>
+            <li><strong>One-way SUV (Ertiga / Innova):</strong> Request a vehicle-specific quote.</li>
             <li><strong>Round Trip:</strong> Distance billing, driver allowance and any minimum coverage are confirmed before booking.</li>
           </ul>
         </div>
@@ -610,8 +610,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <h3>1. Booking & Fare Structure</h3>
           <ul>
-            <li><strong>Local Rides:</strong> Transparent fare confirmed on enquiry pricing for local city rides without peak surge charges.</li>
-            <li><strong>Oneway Rides:</strong> fare confirmed on enquiry + driver allowance as confirmed in the written quote + fare confirmed on enquiry Hill Charge where applicable.</li>
+            <li><strong>Local Rides:</strong> Contact our team for the current local fare before booking.</li>
+            <li><strong>One-way Rides:</strong> The fare basis, driver allowance and any hill-related charges are confirmed in the written quote.</li>
             <li><strong>Outstation Round Trip:</strong> Outstation round-trip fare, minimum coverage and driver allowance are confirmed for each trip before booking.</li>
           </ul>
 
@@ -644,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <h3>1. Cancellation Guidelines</h3>
           <ul>
             <li><strong>Before Driver Dispatch:</strong> Zero cancellation fee.</li>
-            <li><strong>After Driver Arrives at Pickup Location:</strong> If the ride is cancelled after the driver has reached your pickup spot in Coimbatore, a nominal fare confirmed on enquiry driver arrival fee applies.</li>
+            <li><strong>After Driver Arrives at Pickup Location:</strong> If a driver has been dispatched or has arrived, any applicable cancellation or dry-run fee will be communicated before booking.</li>
           </ul>
 
           <h3>2. Pre-Paid & Advance Booking Refunds</h3>
@@ -797,7 +797,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Nilgiris Hill Special',
       duration: 'Full Day / 2 Days',
       distance: '85 KM to Ooty (3 Hours Drive)',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-ooty.png',
       content: `
         <div class="tour-detail-container">
@@ -812,7 +812,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>2.5 to 3.5 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>36 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6:00 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Quote on request</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -888,22 +888,22 @@ document.addEventListener('DOMContentLoaded', function () {
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>4 Passengers</td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Hill Charges Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
                     <td>6 Passengers</td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Spacious Boot Space + AC + Hill Specialist</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
                     <td>7 Passengers</td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Reclining Captain Seats + Luxury Suspensions</td>
                   </tr>
                 </tbody>
@@ -928,7 +928,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Tea Hills & Waterfalls',
       duration: '2 Days / 1 Night',
       distance: '160 KM (4.5 Hours Drive)',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-munnar.png',
       content: `
         <div class="tour-detail-container">
@@ -943,7 +943,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4.5 Hours</span></div>
             <div class="tour-spec-item"><span>Route</span><span>via Udumalpet & Marayoor</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>5:30 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1016,20 +1016,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Kerala Border Permit Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Spacious 6-Seater + AC + Mountain Driver</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Captain Seats + Unmatched Comfort</td>
                   </tr>
                 </tbody>
@@ -1050,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Princess of Hills',
       duration: 'Full Day / 2 Days',
       distance: '175 KM (4.5 Hours Drive)',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-kodaikanal.png',
       content: `
         <div class="tour-detail-container">
@@ -1065,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4.5 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>14 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>5:30 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1131,20 +1131,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Hill Charges Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>6 Passenger Seats + Luggage Carrier</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Luxury Leather Interiors + Smooth Suspension</td>
                   </tr>
                 </tbody>
@@ -1164,7 +1164,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Weekend Hill Gateway',
       duration: 'Full Day Tour',
       distance: '195 KM (4 Hours Drive)',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-coonoor.png',
       content: `
         <div class="tour-detail-container">
@@ -1179,7 +1179,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>20 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6:00 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1237,17 +1237,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Hill Charges Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
                     <td>6-Seater Family Comfort</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -1267,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Spiritual & Wellness',
       duration: 'Half Day / Full Day',
       distance: '30 KM from City (45 Mins)',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-adiyogi.png',
       content: `
         <div class="tour-detail-container">
@@ -1282,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Drive Time</span><span>45 Minutes</span></div>
             <div class="tour-spec-item"><span>Road</span><span>Flat Asphalt Road</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6 AM or 3 PM</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1344,18 +1344,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                   </tr>
                 </tbody>
               </table>
@@ -1374,7 +1374,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Beaches & Backwaters',
       duration: '2 Days / 1 Night',
       distance: '140 KM to 220 KM',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-wayanad.png',
       content: `
         <div class="tour-detail-container">
@@ -1388,7 +1388,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Chavakkad, Cherai, Kochi, Alleppey</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 5 Hours</span></div>
             <div class="tour-spec-item"><span>Highway</span><span>NH 544 Express Highway</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1437,20 +1437,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Kerala Tax Permit Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Spacious 6-Seater + AC</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Reclining Captain Chairs + Highway Luxury</td>
                   </tr>
                 </tbody>
@@ -1470,7 +1470,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Heritage Pilgrimage',
       duration: '2 Days / 1 Night',
       distance: '140 KM to 215 KM',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-madurai.png',
       content: `
         <div class="tour-detail-container">
@@ -1484,7 +1484,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Guruvayur, Madurai, Trichy</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 4 Hours per Sector</span></div>
             <div class="tour-spec-item"><span>Highways</span><span>NH 44 & NH 83 Expressways</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1532,20 +1532,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Driver Allowance Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Spacious 6-Seater Family Car</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -1565,7 +1565,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Southern Coast Special',
       duration: '2 Days / 1 Night',
       distance: '400 KM (6.5 Hours Drive)',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-mysore.png',
       content: `
         <div class="tour-detail-container">
@@ -1579,7 +1579,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Total Distance</span><span>400 KM (One Way)</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>6.5 Hours</span></div>
             <div class="tour-spec-item"><span>Highway</span><span>NH 44 North-South Corridor</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1619,17 +1619,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Toll Assistance Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
                     <td>6 Passenger Seats + Luggage Carrier</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
                     <td>Captain Chairs + Highway Comfort</td>
                   </tr>
                 </tbody>
@@ -1649,7 +1649,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Wildlife & Safari',
       duration: '2 Days / 1 Night',
       distance: '115 KM to 200 KM',
-      startingPrice: 'fare confirmed on enquiry',
+      startingPrice: 'Quote on request',
       img: './public/assets/images/dest-valparai.png',
       content: `
         <div class="tour-detail-container">
@@ -1663,7 +1663,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Mudumalai, Masinagudi, Wayanad, Calicut</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 5.5 Hours</span></div>
             <div class="tour-spec-item"><span>Night Ban</span><span>9:00 PM – 6:00 AM (Forest)</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>fare confirmed on enquiry Onwards</span></div>
+            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1714,20 +1714,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Driver Batta + Forest Permit Included</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Spacious 6-Seater + AC + Jungle Driver</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>fare confirmed on enquiry</td>
-                    <td>fare confirmed on enquiry</td>
+                    <td>Quote on request</td>
+                    <td>Quote on request</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -2028,8 +2028,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (query.includes('ooty') || query.includes('nilgiri') || query.includes('coonoor')) {
       return `
         <strong>🚕 Coimbatore to Ooty / Coonoor Cab Details:</strong><br>
-        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">fare confirmed on enquiry</strong> (87 KM net drop)<br>
-        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">fare confirmed on enquiry</strong> (70 KM net drop)<br>
+        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (87 KM net drop)<br>
+        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (70 KM net drop)<br>
         • <strong>AC Vehicle:</strong> Mandatory AC enabled for all trips.<br>
         • <strong>Driver:</strong> Expert Nilgiris hill road drivers included.<br><br>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
@@ -2042,8 +2042,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
       return `
         <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
-        • <strong>Airport to Tiruppur:</strong> fare confirmed on enquiry (46 KM)<br>
-        • <strong>Airport to Palakkad:</strong> fare confirmed on enquiry (61 KM)<br>
+        • <strong>Airport to Tiruppur:</strong> Quote on request (46 KM)<br>
+        • <strong>Airport to Palakkad:</strong> Quote on request (61 KM)<br>
         • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
         • <strong>Flight Delay Tracking:</strong> Driver waits at arrival hall with zero extra penalty.<br><br>
         <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Book 24/7 Airport Taxi</a>
@@ -2054,7 +2054,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return `
         <strong>📊 Get Cabs Official Fare Card:</strong><br>
         • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
-        • <strong>1 Hour Rental:</strong> fare confirmed on enquiry (includes 10 KM free, extra KM @ fare confirmed on enquiry).<br>
+        • <strong>1 Hour Rental:</strong> Quote on request (includes 10 KM free, extra KM @ Quote on request).<br>
         • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
         
         • <strong>One-way drops:</strong> Request a current route and vehicle-specific quote from Get Cabs. confirmed on enquiry.<br><br>
@@ -2065,13 +2065,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
       return `
         <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
-        • <strong>Annur / Isha Yoga:</strong> fare confirmed on enquiry (30-33 KM)<br>
-        • <strong>Mettupalayam:</strong> fare confirmed on enquiry (37 KM)<br>
-        • <strong>Pollachi:</strong> fare confirmed on enquiry (43 KM)<br>
-        • <strong>Tiruppur / Palakkad:</strong> fare confirmed on enquiry (52-55 KM)<br>
-        • <strong>Sathyamangalam:</strong> fare confirmed on enquiry (70 KM)<br>
-        • <strong>Erode:</strong> fare confirmed on enquiry (100 KM)<br>
-        • <strong>Palani:</strong> fare confirmed on enquiry (110 KM)<br><br>
+        • <strong>Annur / Isha Yoga:</strong> Quote on request (30-33 KM)<br>
+        • <strong>Mettupalayam:</strong> Quote on request (37 KM)<br>
+        • <strong>Pollachi:</strong> Quote on request (43 KM)<br>
+        • <strong>Tiruppur / Palakkad:</strong> Quote on request (52-55 KM)<br>
+        • <strong>Sathyamangalam:</strong> Quote on request (70 KM)<br>
+        • <strong>Erode:</strong> Quote on request (100 KM)<br>
+        • <strong>Palani:</strong> Quote on request (110 KM)<br><br>
         <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse All Fixed Routes</button>
       `;
     }
@@ -2080,7 +2080,7 @@ document.addEventListener('DOMContentLoaded', function () {
       openDiscountModal();
       return `
         <strong>🎁 Spin & Win Discount Unlocked!</strong><br>
-        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>fare confirmed on enquiry Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
+        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>Quote on request Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
       `;
     }
 
@@ -2100,7 +2100,7 @@ document.addEventListener('DOMContentLoaded', function () {
       • <strong>Local City Taxi Services (Default AC enabled Mini & Sedan)</strong><br>
       • <strong>One-way drop fares:</strong> Confirmed individually based on route and vehicle.<br>
       • <strong>Day rentals:</strong> Package terms and applicable charges are confirmed in the written quote.<br>
-      • <strong>Hourly Rentals (fare confirmed on enquiry with 10 KM free)</strong><br><br>
+      • <strong>Hourly Rentals (Quote on request with 10 KM free)</strong><br><br>
       Need a quick quote? Call <strong>9894020156</strong> or ask me a specific route!
     `;
   }
@@ -2145,7 +2145,7 @@ document.addEventListener('DOMContentLoaded', function () {
     spinWheelBtn.addEventListener('click', function() {
       if (hasSpun) {
         if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎁 You already won! Use Coupon Code <strong style="color:var(--brand-red);">GET100</strong> for fare confirmed on enquiry Off.';
+          wheelResultMsg.innerHTML = '🎁 You already won! Use Coupon Code <strong style="color:var(--brand-red);">GET100</strong> for Quote on request Off.';
         }
         return;
       }
@@ -2163,7 +2163,7 @@ document.addEventListener('DOMContentLoaded', function () {
         spinWheelBtn.disabled = false;
         spinWheelBtn.textContent = '🎉 Coupon Code: GET100 Applied!';
         if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat fare confirmed on enquiry Off on Oneway Ride!). Call 9894020156 or book now.';
+          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat Quote on request Off on Oneway Ride!). Call 9894020156 or book now.';
         }
       }, 4000);
     });
