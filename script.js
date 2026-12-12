@@ -443,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="blog-cta-banner">
             <h3>Ready for an Ooty Trip from Coimbatore?</h3>
-            <p style="margin-bottom:16px;">Book a Sedan for fare confirmed on enquiry or an Innova SUV for fare confirmed on enquiry. applicable trip inclusions will be confirmed before booking!</p>
+            <p style="margin-bottom:16px;">Contact Get Cabs with your travel date, route and vehicle preference for a current quote. Applicable trip inclusions will be confirmed before booking.</p>
             <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156 to Book Ooty Cab</a>
           </div>
 
@@ -452,9 +452,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <h3 style="font-size:1.4rem; font-weight:800; margin:24px 0 12px 0; color:var(--brand-dark);">Cab Fare Breakdown (Coimbatore to Ooty)</h3>
           <ul style="margin-left:20px; line-height:1.8;">
-            <li><strong>Oneway Sedan (Dzire / Etios):</strong> fare confirmed on enquiry (85 KM + fare confirmed on enquiry Batta + fare confirmed on enquiry Hill Charge)</li>
+            <li><strong>One-way Sedan (Dzire / Etios):</strong> Fare and any applicable driver allowance or hill-related charges are confirmed in the written quote.</li>
             <li><strong>Oneway SUV (Ertiga / Innova):</strong> fare confirmed on enquiry</li>
-            <li><strong>Round Trip (Day Package):</strong> fare confirmed on enquiry + fare confirmed on enquiry Driver Batta</li>
+            <li><strong>Round Trip:</strong> Distance billing, driver allowance and any minimum coverage are confirmed before booking.</li>
           </ul>
         </div>
       `
@@ -515,8 +515,8 @@ document.addEventListener('DOMContentLoaded', function () {
           <p>Traditional outstation taxis charge return kilometer fares regardless of whether you need the cab for the journey back. Get Cabs Oneway Intercity Service eliminates return charges completely!</p>
 
           <h3>Cost Comparison Example: Coimbatore to Tirupur (55 KM)</h3>
-          <p><strong>Traditional Outstation Taxi (Round Trip Charges):</strong> 110 KM @ fare confirmed on enquiry + fare confirmed on enquiry Driver Batta = fare confirmed on enquiry+</p>
-          <p><strong>Get Cabs Oneway Fare:</strong> 55 KM @ fare confirmed on enquiry + fare confirmed on enquiry Driver Batta = <strong>fare confirmed on enquiry</strong> (Save money and pay only for actual distance traveled!)</p>
+          <p><strong>Outstation round-trip quote:</strong> The fare depends on the route, vehicle and trip requirements. Contact Get Cabs for a confirmed quote.</p>
+          <p><strong>Get Cabs one-way quote:</strong> Share your pickup and destination for a current fare confirmation. Any return-leg treatment and driver allowance will be explained before booking.</p>
 
           <div class="blog-cta-banner">
             <h3>Book Your Oneway Cab Today</h3>
@@ -2055,9 +2055,9 @@ document.addEventListener('DOMContentLoaded', function () {
         <strong>📊 Get Cabs Official Fare Card:</strong><br>
         • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
         • <strong>1 Hour Rental:</strong> fare confirmed on enquiry (includes 10 KM free, extra KM @ fare confirmed on enquiry).<br>
-        • <strong>10 Hrs / 100 KM Day Package A:</strong> fare confirmed on enquiry (Extra KM fare confirmed on enquiry).<br>
-        • <strong>12 Hrs / 100 KM Day Package B:</strong> fare confirmed on enquiry (Extra hr fare confirmed on enquiry).<br>
-        • <strong>Fixed Oneway Drops:</strong> Annur/Isha fare confirmed on enquiry MTP fare confirmed on enquiry Pollachi fare confirmed on enquiry Tiruppur fare confirmed on enquiry Erode fare confirmed on enquiry Ooty Bus Stand fare confirmed on enquiry Palani fare confirmed on enquiry.<br><br>
+        • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
+        
+        • <strong>One-way drops:</strong> Request a current route and vehicle-specific quote from Get Cabs. confirmed on enquiry.<br><br>
         <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Full Tariff Card</button>
       `;
     }
@@ -2098,8 +2098,8 @@ document.addEventListener('DOMContentLoaded', function () {
     return `
       I am Get Cabs AI Assistant! I can tell you about:<br>
       • <strong>Local City Taxi Services (Default AC enabled Mini & Sedan)</strong><br>
-      • <strong>Fixed Oneway Drop Rates (Ooty fare confirmed on enquiry Pollachi fare confirmed on enquiry Palani fare confirmed on enquiry Isha fare confirmed on enquiry Erode fare confirmed on enquiry)</strong><br>
-      • <strong>Day Rental Packages (10 Hrs / 100 KM @ fare confirmed on enquiry 12 Hrs @ fare confirmed on enquiry)</strong><br>
+      • <strong>One-way drop fares:</strong> Confirmed individually based on route and vehicle.<br>
+      • <strong>Day rentals:</strong> Package terms and applicable charges are confirmed in the written quote.<br>
       • <strong>Hourly Rentals (fare confirmed on enquiry with 10 KM free)</strong><br><br>
       Need a quick quote? Call <strong>9894020156</strong> or ask me a specific route!
     `;
