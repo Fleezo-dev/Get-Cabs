@@ -2179,7 +2179,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  // 13. Discount wheel removed; no coupon is currently advertised.
+  // 13. No promotional wheel is active.
 
   // 14. OpenStreetMap / Nominatim Address Autocomplete Engine
   function initAddressAutocomplete() {
