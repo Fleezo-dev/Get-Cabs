@@ -152,19 +152,34 @@ document.addEventListener('DOMContentLoaded', function () {
         let fare = 'Fare to be confirmed by Get Cabs';
 
         if (modalDetails) {
-          modalDetails.innerHTML = `
-            <div style="text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;">
-              <p style="margin-bottom:6px;"><strong>Booking Type:</strong> <span style="color:#d90429; font-weight:700;">${item.type}</span></p>
-              <p style="margin-bottom:6px;"><strong>Pickup Location:</strong> ${pickup}</p>
-              <p style="margin-bottom:6px;"><strong>Drop Location / Destination:</strong> ${drop}</p>
-              <p style="margin-bottom:6px;"><strong>Date & Time:</strong> ${date} at ${time}</p>
-              <p style="margin-bottom:6px;"><strong>Customer Phone:</strong> ${phone}</p>
-              <p style="margin-top:10px; font-size:1.15rem; color:#d90429;"><strong>Fare:</strong> ${fare}</p>
-            </div>
-            <p style="font-size:0.875rem; color:#059669; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;">
-              ✓ Get Cabs booking confirmation SMS & driver details will be sent to ${phone}. Or call us directly at <strong>9894020156</strong>.
-            </p>
-          `;
+          // Build the booking summary with DOM nodes and textContent.
+          // Customer-entered locations and contact details must never be parsed as HTML.
+          const summary = document.createElement('div');
+          summary.style.cssText = 'text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;';
+
+          const addSummaryRow = (label, value, emphasize = false) => {
+            const row = document.createElement('p');
+            row.style.marginBottom = '6px';
+            const heading = document.createElement('strong');
+            heading.textContent = label + ': ';
+            const content = document.createElement('span');
+            content.textContent = value;
+            if (emphasize) content.style.cssText = 'color:#d90429; font-weight:700;';
+            row.append(heading, content);
+            summary.appendChild(row);
+          };
+
+          addSummaryRow('Booking Type', item.type, true);
+          addSummaryRow('Pickup Location', pickup);
+          addSummaryRow('Drop Location / Destination', drop);
+          addSummaryRow('Date & Time', `${date} at ${time}`);
+          addSummaryRow('Customer Phone', phone);
+          addSummaryRow('Fare', fare, true);
+
+          const notice = document.createElement('p');
+          notice.style.cssText = 'font-size:0.875rem; color:#065f46; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;';
+          notice.textContent = 'This is a booking enquiry, not a confirmed booking. Send the request on WhatsApp and our team will contact you to confirm cab availability, pickup details and fare. For phone booking support, call 9894020156.';
+          modalDetails.replaceChildren(summary, notice);
 
           // Dynamic WhatsApp link with formatted booking message
           const waMsg = encodeURIComponent(
@@ -175,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
             `• *Date & Time:* ${date} ${time !== 'Immediate' ? 'at ' + time : ''}\n` +
             `• *Phone:* ${phone}\n` +
             `• *Fare:* To be confirmed by Get Cabs\n\n` +
-            `Please confirm my cab booking and driver details.`
+            `Please check cab availability and confirm my booking details and fare.`
           );
           const waBtn = document.getElementById('modal-whatsapp-btn');
           if (waBtn) {
