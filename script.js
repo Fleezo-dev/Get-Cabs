@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', function () {
       `
     },
     'airport-guide': {
-      title: 'Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry',
+      title: 'Coimbatore Airport Taxi Booking & Fare Enquiry',
       category: 'Airport Taxi',
       date: 'July 2026',
       readTime: '4 min read',
@@ -514,26 +514,26 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="blog-full-article">
           <div class="blog-hero-header">
             <span class="blog-tag-badge" style="position:static; display:inline-block; margin-bottom:12px;">Airport Taxi</span>
-            <h1>Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry</h1>
+            <h1>Coimbatore Airport Taxi Booking & Fare Enquiry</h1>
             <div class="blog-meta-info" style="font-size:0.9rem;">
-              <span>📅 July 2026</span> • <span>⏱️ 4 min read</span> • <span>✍️ Get Cabs Dispatch Desk</span>
+              <span>📅 July 2026</span> • <span>⏱️ 4 min read</span> • <span>✍️ Get Cabs</span>
             </div>
           </div>
 
           <img src="./assets/images/blog-tips.png" alt="Coimbatore Airport Taxi Service" class="blog-featured-img" onerror="this.onerror=null; this.src='./assets/images/dest-ooty.png';" />
 
-          <p>Coimbatore International Airport (CJB) located in Peelamedu connects thousands of business and leisure travelers daily. Getting a reliable taxi with zero surge pricing is crucial for early morning or late night flights.</p>
+          <p>Coimbatore International Airport (CJB) serves business and leisure travellers. Share your pickup time, destination and vehicle preference with Get Cabs to request an airport transfer quote.</p>
 
           <h3>Why Choose Get Cabs for Airport Transfers?</h3>
           <ul style="margin-left:20px; line-height:1.8;">
-            <li><strong>10-Minute Instant Dispatch:</strong> Our cabs are stationed near Peelamedu, Hopes College, Gandhipuram, and RS Puram.</li>
-            <li><strong>Zero Surge Fees:</strong> Unlike app aggregators, Get Cabs confirms the applicable fare with customers before booking.</li>
-            <li><strong>Flight Delay Monitoring:</strong> Provide your flight number and our driver waits for you at the CJB arrival gate without extra waiting penalties.</li>
+            <li><strong>Availability check:</strong> Our team checks vehicle availability for your requested pickup time.</li>
+            <li><strong>Fare confirmation:</strong> The trip-specific fare and applicable inclusions are confirmed before booking.</li>
+            <li><strong>Flight details:</strong> Share your flight number and estimated arrival time when requesting an airport pickup.</li>
           </ul>
 
           <div class="blog-cta-banner">
-            <h3>Need an Immediate Airport Pickup or Drop?</h3>
-            <p style="margin-bottom:16px;">Call our 24/7 hotline <strong>9894020156</strong> for immediate vehicle assignment in under 10 minutes!</p>
+            <h3>Need an Airport Pickup or Drop?</h3>
+            <p style="margin-bottom:16px;">Call 9894020156 for 24/7 phone booking support. Vehicle availability and pickup arrangements are confirmed for each enquiry.</p>
             <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156 Now</a>
           </div>
         </div>
@@ -708,16 +708,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="contact-card-box">
             <h3 style="margin-top:0;">1. How fast can I get a cab in Coimbatore?</h3>
-            <p>Our cabs are stationed across Gandhipuram, Peelamedu, RS Puram, Saravanampatti, Singanallur, and Coimbatore Airport. Standard pickup time is 5 to 10 minutes!</p>
+            <p>Pickup time and vehicle availability depend on the requested location and time. Contact our team to check availability.</p>
 
             <h3>2. How are Oneway Intercity fares calculated?</h3>
             <p>One-way fare basis, any return-leg treatment and driver allowance are confirmed in the written quote before booking.</p>
 
             <h3>3. Are there extra night surge charges for city local rides?</h3>
-            <p>No! Get Cabs does NOT charge night surge multipliers for local city transfers in Coimbatore.</p>
+            <p>Contact our team for the current local fare and any applicable time-based terms before booking.</p>
 
             <h3>4. Can I book an Innova Crysta for an Ooty family trip?</h3>
-            <p>Yes! We specialize in Innova Crysta and Ertiga SUV hill station trips with experienced hill mountain drivers.</p>
+            <p>Ask our team about available vehicle options for your requested hill-station trip.</p>
 
             <h3>5. How do I book instantly?</h3>
             <p>Call our 24/7 hotline directly at <strong style="color:var(--brand-red);">9894020156</strong> or fill out the booking form on the main page.</p>
@@ -730,23 +730,23 @@ document.addEventListener('DOMContentLoaded', function () {
       content: `
         <div class="policy-doc">
           <h2>Contact Us - Get Cabs</h2>
-          <p>We are available 24 hours a day, 7 days a week to assist your travel needs.</p>
+          <p>Our phone line provides 24/7 booking support. Vehicle availability and trip arrangements are confirmed for each enquiry.</p>
 
           <div class="contact-info-list">
             <div class="contact-item">
               <div class="contact-icon">📞</div>
               <div>
-                <strong>24/7 Hotline</strong>
+                <strong>24/7 Phone Booking Support</strong>
                 <div style="font-size:1.1rem; color:var(--brand-red); font-weight:800; margin-top:2px;">9894020156</div>
-                <div style="font-size:0.8rem; color:var(--text-muted);">Instant Call Booking</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Call for booking support</div>
               </div>
             </div>
 
             <div class="contact-item">
               <div class="contact-icon">📍</div>
               <div>
-                <strong>Coimbatore Dispatch Office</strong>
-                <div style="font-size:0.9rem; margin-top:2px;">Gandhipuram Taxi Stand & Peelamedu Airport Rd, Coimbatore - 641001</div>
+                <strong>Service Area</strong>
+                <div style="font-size:0.9rem; margin-top:2px;">Coimbatore and outstation destinations</div>
               </div>
             </div>
 
@@ -762,14 +762,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="contact-card-box" style="margin-top:24px;">
             <h3>Send Direct Message / Query</h3>
-            <form id="direct-contact-form" onsubmit="event.preventDefault(); alert('Thank you! Get Cabs team will call you back at 9894020156 shortly.');">
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px;">
-                <input type="text" placeholder="Your Name" required style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; width:100%;" />
-                <input type="tel" placeholder="Your Phone Number" required style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; width:100%;" />
-              </div>
-              <textarea placeholder="Trip requirements or questions..." rows="4" required style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; width:100%; margin-bottom:12px;"></textarea>
-              <button type="submit" class="btn btn-red" style="padding:10px 24px;">Submit Direct Query</button>
-            </form>
+            <div class="direct-contact-form-note">Send your trip requirements through WhatsApp or call our 24/7 phone booking support.</div>
+              <p style="margin-top:12px;"><a class="btn btn-red" href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer">Send enquiry on WhatsApp</a></p>
           </div>
         </div>
       `
@@ -804,11 +798,11 @@ document.addEventListener('DOMContentLoaded', function () {
           <h2>Coimbatore Oneway Taxi Service</h2>
           <p>The fare basis and any return-leg treatment are explained in the written quote before booking.</p>
           <div class="policy-highlight-box">
-            🚕 All Oneway fares include vehicle rate and transparent per-KM billing with zero hidden extras.
+            🚕 One-way fare basis, driver allowance and any applicable extras are confirmed in the written quote.
           </div>
           <div style="margin-top:20px; text-align:center;">
-            <p>Use our main page Oneway Fare Calculator for live instant price estimates.</p>
-            <a href="tel:+919894020156" class="btn btn-red" style="padding:12px 28px; font-size:1rem; margin-top:10px; display:inline-block;">📞 Call 9894020156 for Instant Oneway Booking</a>
+            <p>Share your route, travel date and vehicle preference to request a current quote.</p>
+            <a href="tel:+919894020156" class="btn btn-red" style="padding:12px 28px; font-size:1rem; margin-top:10px; display:inline-block;">📞 Call 9894020156 for One-Way Booking Support</a>
           </div>
         </div>
       `
@@ -941,24 +935,24 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>6 Passengers</td>
                     <td>Request a quote</td>
                     <td>Request a quote</td>
-                    <td>Spacious Boot Space + AC + Hill Specialist</td>
+                    <td>Vehicle and seating details confirmed at enquiry</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
                     <td>7 Passengers</td>
                     <td>Request a quote</td>
                     <td>Request a quote</td>
-                    <td>Reclining Captain Seats + Luxury Suspensions</td>
+                    <td>Vehicle and seating details confirmed at enquiry</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p style="font-size:0.85rem; color:#64748b; margin-top:10px;">*Tolls, state permits (if applicable), and parking fees paid at actuals. Zero hidden surge fees!</p>
+            <p style="font-size:0.85rem; color:#64748b; margin-top:10px;">Tolls, permits and parking are clarified in the trip-specific quote.</p>
           </div>
 
           <div class="blog-cta-banner" style="margin-top:24px;">
             <h3>Book Your Ooty, Coonoor & Kotagiri Cab Tour</h3>
-            <p style="margin-bottom:16px;">Call Get Cabs 24/7 hotline or message on WhatsApp for instant booking confirmation!</p>
+            <p style="margin-bottom:16px;">Call for 24/7 phone booking support or send a WhatsApp enquiry. Availability and trip details are confirmed before booking.</p>
             <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
               <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156</a>
               <a href="https://wa.me/919894020156?text=Hi%20Get%20Cabs,%20I%20want%20to%20book%20Ooty%20Tour%20Package" target="_blank" class="btn btn-red" style="padding:12px 24px; background:#25d366; border-color:#25d366;">💬 WhatsApp Booking</a>
