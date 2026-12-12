@@ -2137,11 +2137,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (query.includes('discount') || query.includes('spin') || query.includes('coupon') || query.includes('offer')) {
-      openDiscountModal();
-      return `
-        <strong>🎁 Spin & Win Discount Unlocked!</strong><br>
-        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>Quote on request Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
-      `;
+      return 'There is currently no active coupon or Spin & Win promotion. Please call 9894020156 for 24/7 booking support and to ask about any current offers.';
     }
 
     if (query.includes('contact') || query.includes('number') || query.includes('phone') || query.includes('call') || query.includes('book')) {
@@ -2183,51 +2179,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  // 13. Spin & Win Discount Wheel Logic
-  const discountModal = document.getElementById('discount-modal');
-  const discountModalClose = document.getElementById('discount-modal-close');
-  const spinWheelBtn = document.getElementById('spin-wheel-btn');
-  const wheelGraphic = document.getElementById('wheel-graphic');
-  const wheelResultMsg = document.getElementById('wheel-result-msg');
-
-  function openDiscountModal() {
-    if (discountModal) discountModal.classList.add('active');
-  }
-
-  if (discountModalClose) {
-    discountModalClose.addEventListener('click', function() {
-      discountModal.classList.remove('active');
-    });
-  }
-
-  let hasSpun = false;
-  if (spinWheelBtn) {
-    spinWheelBtn.addEventListener('click', function() {
-      if (hasSpun) {
-        if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎁 You already won! Use Coupon Code <strong style="color:var(--brand-red);">GET100</strong> for Quote on request Off.';
-        }
-        return;
-      }
-
-      const randomDegrees = 1440 + Math.floor(Math.random() * 360);
-      if (wheelGraphic) {
-        wheelGraphic.style.transform = `rotate(${randomDegrees}deg)`;
-      }
-
-      spinWheelBtn.disabled = true;
-      spinWheelBtn.textContent = 'Spinning... 🎰';
-
-      setTimeout(() => {
-        hasSpun = true;
-        spinWheelBtn.disabled = false;
-        spinWheelBtn.textContent = '🎉 Coupon Code: GET100 Applied!';
-        if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat Quote on request Off on Oneway Ride!). Call 9894020156 or book now.';
-        }
-      }, 4000);
-    });
-  }
+  // 13. Discount wheel removed; no coupon is currently advertised.
 
   // 14. OpenStreetMap / Nominatim Address Autocomplete Engine
   function initAddressAutocomplete() {
