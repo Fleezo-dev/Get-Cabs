@@ -171,9 +171,11 @@
     .field-group {
       position: relative !important;
     }
-    .autocomplete-dropdown,
+    .autocomplete-dropdown {
+      display: none;
+    }
     .autocomplete-dropdown.open {
-      display: none !important;
+      display: block !important;
     }
     @keyframes autocompleteFadeIn {
       from { opacity: 0; transform: translateY(-4px); }
