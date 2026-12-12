@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="blog-full-article">
           <div class="blog-hero-header">
             <span class="blog-tag-badge" style="position:static; display:inline-block; margin-bottom:12px;">Airport Taxi</span>
-            <h1>Coimbatore Airport Taxi Booking: Fast 24/7 Pickups & Fixed Fares</h1>
+            <h1>Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry</h1>
             <div class="blog-meta-info" style="font-size:0.9rem;">
               <span>📅 July 2026</span> • <span>⏱️ 4 min read</span> • <span>✍️ Get Cabs Dispatch Desk</span>
             </div>
@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="blog-full-article">
           <div class="blog-hero-header">
             <span class="blog-tag-badge" style="position:static; display:inline-block; margin-bottom:12px;">Fare Hacks</span>
-            <h1>Oneway Cabs vs Round Trip Travel: Save Up to 40% On Intercity Travel</h1>
+            <h1>One-Way Cabs vs Round-Trip Travel: Choosing the Right Trip</h1>
             <div class="blog-meta-info" style="font-size:0.9rem;">
               <span>📅 July 2026</span> • <span>⏱️ 6 min read</span> • <span>✍️ Get Cabs Billing Team</span>
             </div>
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="blog-cta-banner">
             <h3>Book Your Oneway Cab Today</h3>
-            <p style="margin-bottom:16px;">Oneway drops available from Coimbatore to Chennai, Bangalore, Salem, Erode, Tirupur, Madurai & Kerala.</p>
+            <p style="margin-bottom:16px;">Contact Get Cabs with your route, date and vehicle preference for a current fare quote.</p>
             <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156 to Book</a>
           </div>
         </div>
