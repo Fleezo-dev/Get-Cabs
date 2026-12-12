@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <h3>Why Choose Get Cabs for Airport Transfers?</h3>
           <ul style="margin-left:20px; line-height:1.8;">
             <li><strong>10-Minute Instant Dispatch:</strong> Our cabs are stationed near Peelamedu, Hopes College, Gandhipuram, and RS Puram.</li>
-            <li><strong>Zero Surge Fees:</strong> Unlike app aggregators, Get Cabs maintains fixed transparent fare confirmed on enquiry pricing 24 hours a day.</li>
+            <li><strong>Zero Surge Fees:</strong> Unlike app aggregators, Get Cabs confirms the applicable fare with customers before booking.</li>
             <li><strong>Flight Delay Monitoring:</strong> Provide your flight number and our driver waits for you at the CJB arrival gate without extra waiting penalties.</li>
           </ul>
 
@@ -612,7 +612,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <ul>
             <li><strong>Local Rides:</strong> Transparent fare confirmed on enquiry pricing for local city rides without peak surge charges.</li>
             <li><strong>Oneway Rides:</strong> fare confirmed on enquiry + driver allowance as confirmed in the written quote + fare confirmed on enquiry Hill Charge where applicable.</li>
-            <li><strong>Outstation Round Trip:</strong> Charged at fare confirmed on enquiry (up & down cumulative mileage) + fare confirmed on enquiry daily Driver Batta. Minimum daily mileage benchmark is 250 KM per day as per Tamil Nadu commercial rules.</li>
+            <li><strong>Outstation Round Trip:</strong> Outstation round-trip fare, minimum coverage and driver allowance are confirmed for each trip before booking.</li>
           </ul>
 
           <h3>2. Tolls, Parking & State Permits</h3>
@@ -667,7 +667,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <p>Our cabs are stationed across Gandhipuram, Peelamedu, RS Puram, Saravanampatti, Singanallur, and Coimbatore Airport. Standard pickup time is 5 to 10 minutes!</p>
 
             <h3>2. How are Oneway Intercity fares calculated?</h3>
-            <p>Oneway fares are billed strictly at fare confirmed on enquiry per KM for actual travel distance plus applicable driver allowance as confirmed in the written quote. You pay ZERO return charges.</p>
+            <p>One-way fare basis, any return-leg treatment and driver allowance are confirmed in the written quote before booking.</p>
 
             <h3>3. Are there extra night surge charges for city local rides?</h3>
             <p>No! Get Cabs does NOT charge night surge multipliers for local city transfers in Coimbatore.</p>
