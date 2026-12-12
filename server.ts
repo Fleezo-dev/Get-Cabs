@@ -42,10 +42,11 @@ app.get("/api/autocomplete", async (req, res) => {
     }
 
     const query = input.trim();
-    const olaApiKey = process.env.OLA_MAPS_API_KEY || "l2kC5mBd5G5Nivu3wcw6GmV2OO1bLUPGkDA0ZeCK";
+    const olaApiKey = process.env.OLA_MAPS_API_KEY;
     
-    // 1. Try Ola Maps Autocomplete API with domain header
-    try {
+    // 1. Try Ola Maps only when a server-side key is configured.
+    if (olaApiKey) {
+      try {
       const olaRes = await fetch(
         `https://api.olamaps.io/places/v1/autocomplete?input=${encodeURIComponent(query)}&api_key=${olaApiKey}`,
         {
@@ -74,8 +75,9 @@ app.get("/api/autocomplete", async (req, res) => {
           }
         }
       }
-    } catch (e) {
-      console.warn("Ola Maps Autocomplete fetch warning:", e);
+      } catch (e) {
+        console.warn("Ola Maps Autocomplete fetch warning:", e);
+      }
     }
 
     // 2. Fallback to OpenStreetMap Nominatim Geocoding
