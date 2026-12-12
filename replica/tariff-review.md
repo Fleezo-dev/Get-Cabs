@@ -35,6 +35,6 @@ Do not change `status` to `published` until the business confirms the open rules
 ## Calculation notes
 
 - The engine calculates a distance-based fare and adds an explicitly configured fixed driver allowance to the quote total. The internal breakdown retains the allowance for audit but customer UI should not automatically itemise it.
-- Waiting, driver allowance, tolls, permits, parking and other extras are not automatically added.
+- Waiting, round-trip driver allowance, tolls, permits, parking and other extras are not automatically added. The configured one-way driver allowance is the exception and is included in the one-way quote total.
 - The internal calculation breakdown must not be exposed as a customer-facing itemisation without separate approval.
 - No automatic/default tariff may be substituted for a missing vehicle/service rate.
