@@ -59,7 +59,7 @@ const bookingScript = readdirSync(builtAssetDir)
 for (const formId of ['form-local', 'form-oneway', 'form-outstation', 'form-hourly']) {
   assert.ok(homepage.includes(`id="${formId}"`), `Missing booking form: ${formId}`);
 }
-assert.equal((homepage.match(/pattern="[6-9]\[0-9\]\{9\}"/g) || []).length, 4,
+assert.equal((homepage.match(/pattern="\[6-9\]\[0-9\]\{9\}"/g) || []).length, 4,
   'All four booking forms must validate 10-digit Indian mobile numbers.');
 assert.ok(homepage.includes('Review Your Trip Enquiry'), 'Booking modal must describe an enquiry review.');
 assert.ok(bookingScript.includes('outstation-return-date'), 'Outstation return date must be included in the enquiry.');
