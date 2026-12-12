@@ -152,19 +152,34 @@ document.addEventListener('DOMContentLoaded', function () {
         let fare = 'Fare to be confirmed by Get Cabs';
 
         if (modalDetails) {
-          modalDetails.innerHTML = `
-            <div style="text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;">
-              <p style="margin-bottom:6px;"><strong>Booking Type:</strong> <span style="color:#d90429; font-weight:700;">${item.type}</span></p>
-              <p style="margin-bottom:6px;"><strong>Pickup Location:</strong> ${pickup}</p>
-              <p style="margin-bottom:6px;"><strong>Drop Location / Destination:</strong> ${drop}</p>
-              <p style="margin-bottom:6px;"><strong>Date & Time:</strong> ${date} at ${time}</p>
-              <p style="margin-bottom:6px;"><strong>Customer Phone:</strong> ${phone}</p>
-              <p style="margin-top:10px; font-size:1.15rem; color:#d90429;"><strong>Fare:</strong> ${fare}</p>
-            </div>
-            <p style="font-size:0.875rem; color:#059669; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;">
-              ✓ Get Cabs booking confirmation SMS & driver details will be sent to ${phone}. Or call us directly at <strong>9894020156</strong>.
-            </p>
-          `;
+          // Build the booking summary with DOM nodes and textContent.
+          // Customer-entered locations and contact details must never be parsed as HTML.
+          const summary = document.createElement('div');
+          summary.style.cssText = 'text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;';
+
+          const addSummaryRow = (label, value, emphasize = false) => {
+            const row = document.createElement('p');
+            row.style.marginBottom = '6px';
+            const heading = document.createElement('strong');
+            heading.textContent = label + ': ';
+            const content = document.createElement('span');
+            content.textContent = value;
+            if (emphasize) content.style.cssText = 'color:#d90429; font-weight:700;';
+            row.append(heading, content);
+            summary.appendChild(row);
+          };
+
+          addSummaryRow('Booking Type', item.type, true);
+          addSummaryRow('Pickup Location', pickup);
+          addSummaryRow('Drop Location / Destination', drop);
+          addSummaryRow('Date & Time', `${date} at ${time}`);
+          addSummaryRow('Customer Phone', phone);
+          addSummaryRow('Fare', fare, true);
+
+          const notice = document.createElement('p');
+          notice.style.cssText = 'font-size:0.875rem; color:#065f46; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;';
+          notice.textContent = 'This is a booking enquiry, not a confirmed booking. Send the request on WhatsApp and our team will contact you to confirm cab availability, pickup details and fare. For phone booking support, call 9894020156.';
+          modalDetails.replaceChildren(summary, notice);
 
           // Dynamic WhatsApp link with formatted booking message
           const waMsg = encodeURIComponent(
@@ -175,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
             `• *Date & Time:* ${date} ${time !== 'Immediate' ? 'at ' + time : ''}\n` +
             `• *Phone:* ${phone}\n` +
             `• *Fare:* To be confirmed by Get Cabs\n\n` +
-            `Please confirm my cab booking and driver details.`
+            `Please check cab availability and confirm my booking details and fare.`
           );
           const waBtn = document.getElementById('modal-whatsapp-btn');
           if (waBtn) {
@@ -574,27 +589,26 @@ document.addEventListener('DOMContentLoaded', function () {
           <p style="color:var(--text-muted);">Last Updated: July 2026 • Official Policy Document</p>
           
           <div class="policy-highlight-box">
-            🔒 <strong>Commitment to Confidentiality:</strong> Get Cabs respects your personal data. We do NOT share, sell, or disclose your phone numbers, name, or trip locations to external third parties or telemarketing agencies.
+            🔒 <strong>Commitment to Confidentiality:</strong> Get Cabs uses the details you provide to respond to your booking enquiry and coordinate the requested trip. We do not sell your personal contact details to third-party marketing agencies.
           </div>
 
           <h3>1. Data We Collect</h3>
-          <p>To provide accurate taxi dispatch and driver assignment in Coimbatore, Get Cabs collects:</p>
+          <p>When you submit a booking enquiry, you may provide the following details:</p>
           <ul>
-            <li><strong>Customer Contact Details:</strong> Phone number and customer name provided during web booking or phone call to 9894020156.</li>
-            <li><strong>Trip Information:</strong> Pickup address, landmark, destination drop point, requested travel date, and preferred vehicle type (Sedan / SUV / Traveller).</li>
-            <li><strong>GPS & Route Data:</strong> Live GPS coordinates utilized solely by the assigned driver during active ride navigation.</li>
+            <li><strong>Contact Details:</strong> Your phone number and any name you choose to provide.</li>
+            <li><strong>Trip Information:</strong> Pickup location, destination, requested travel date and time, and preferred vehicle type.</li>
           </ul>
 
           <h3>2. How We Use Your Data</h3>
           <p>Your details are strictly used for:</p>
           <ul>
-            <li>Dispatching closest driver to your pickup location in Coimbatore.</li>
-            <li>Sending booking confirmation SMS, driver contact details, and vehicle registration numbers.</li>
-            <li>Customer support resolution and fare calculation transparency.</li>
+            <li>Preparing and responding to booking enquiries submitted by phone, WhatsApp or the website.</li>
+            <li>Reviewing trip details and confirming cab availability, pickup information and the applicable fare with the customer.</li>
+            <li>Providing customer support and handling booking-related questions.</li>
           </ul>
 
           <h3>3. Data Protection & Security</h3>
-          <p>All online reservation details are stored securely. Payment information handled directly with drivers via cash or UPI is verified immediately with zero stored card details.</p>
+          <p>The website booking form prepares a message for you to send to Get Cabs through WhatsApp. If you choose to send it, the details in that message are shared with Get Cabs through WhatsApp and handled under WhatsApp's own privacy terms. Phone enquiries are handled through your telephone service provider. Do not send passwords, card details or other sensitive payment credentials in a booking enquiry.</p>
 
           <h3>4. Contact Data Officer</h3>
           <p>For privacy queries or request for data removal, contact Get Cabs at <strong>booking@getcabs.in</strong> or call <strong>9894020156</strong>.</p>
@@ -1999,7 +2013,53 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!chatMessagesEl) return;
     const msgDiv = document.createElement('div');
     msgDiv.className = `chat-msg ${sender}`;
-    msgDiv.innerHTML = textOrHtml;
+
+    // AI output and locally generated replies may contain markup. Rebuild only a
+    // small formatting allowlist; never insert untrusted HTML into the live DOM.
+    const parsed = new DOMParser().parseFromString(String(textOrHtml), 'text/html');
+    const allowedTags = new Set(['A', 'B', 'BR', 'DIV', 'EM', 'I', 'LI', 'OL', 'P', 'SPAN', 'STRONG', 'UL']);
+    const blockedTags = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH']);
+
+    function copySafeNode(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return document.createTextNode(node.textContent || '');
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+      const tag = node.tagName;
+      if (blockedTags.has(tag)) return null;
+      if (!allowedTags.has(tag)) {
+        const fragment = document.createDocumentFragment();
+        Array.from(node.childNodes).forEach(child => {
+          const safeChild = copySafeNode(child);
+          if (safeChild) fragment.appendChild(safeChild);
+        });
+        return fragment;
+      }
+
+      const safeElement = document.createElement(tag.toLowerCase());
+      if (tag === 'A') {
+        const href = node.getAttribute('href') || '';
+        if (/^(https?:|tel:|mailto:)/i.test(href)) {
+          safeElement.setAttribute('href', href);
+          if (/^https?:/i.test(href)) {
+            safeElement.setAttribute('target', '_blank');
+            safeElement.setAttribute('rel', 'noopener noreferrer');
+          }
+        }
+      }
+      Array.from(node.childNodes).forEach(child => {
+        const safeChild = copySafeNode(child);
+        if (safeChild) safeElement.appendChild(safeChild);
+      });
+      return safeElement;
+    }
+
+    Array.from(parsed.body.childNodes).forEach(node => {
+      const safeNode = copySafeNode(node);
+      if (safeNode) msgDiv.appendChild(safeNode);
+    });
+
     chatMessagesEl.appendChild(msgDiv);
     chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
   }
@@ -2077,11 +2137,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (query.includes('discount') || query.includes('spin') || query.includes('coupon') || query.includes('offer')) {
-      openDiscountModal();
-      return `
-        <strong>🎁 Spin & Win Discount Unlocked!</strong><br>
-        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>Quote on request Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
-      `;
+      return 'There is currently no active coupon or Spin & Win promotion. Please call 9894020156 for 24/7 booking support and to ask about any current offers.';
     }
 
     if (query.includes('contact') || query.includes('number') || query.includes('phone') || query.includes('call') || query.includes('book')) {
@@ -2090,7 +2146,7 @@ document.addEventListener('DOMContentLoaded', function () {
         • <strong>Hotline:</strong> <a href="tel:9894020156" style="color:var(--brand-red); font-weight:800;">9894020156</a><br>
         • <strong>WhatsApp:</strong> <a href="https://wa.me/919894020156" target="_blank" style="color:#25d366; font-weight:800;">Chat on WhatsApp</a><br>
         • <strong>Office:</strong> Gandhipuram & Peelamedu Airport Rd, Coimbatore<br><br>
-        Call <strong>9894020156</strong> for instant driver dispatch within 10 minutes!
+        Call <strong>9894020156</strong> for 24/7 phone booking support. Our team will check cab availability and confirm pickup details.
       `;
     }
 
@@ -2123,53 +2179,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  // 13. Spin & Win Discount Wheel Logic
-  const discountModal = document.getElementById('discount-modal');
-  const discountModalClose = document.getElementById('discount-modal-close');
-  const spinWheelBtn = document.getElementById('spin-wheel-btn');
-  const wheelGraphic = document.getElementById('wheel-graphic');
-  const wheelResultMsg = document.getElementById('wheel-result-msg');
+  // 13. No promotional wheel is active.
 
-  function openDiscountModal() {
-    if (discountModal) discountModal.classList.add('active');
-  }
-
-  if (discountModalClose) {
-    discountModalClose.addEventListener('click', function() {
-      discountModal.classList.remove('active');
-    });
-  }
-
-  let hasSpun = false;
-  if (spinWheelBtn) {
-    spinWheelBtn.addEventListener('click', function() {
-      if (hasSpun) {
-        if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎁 You already won! Use Coupon Code <strong style="color:var(--brand-red);">GET100</strong> for Quote on request Off.';
-        }
-        return;
-      }
-
-      const randomDegrees = 1440 + Math.floor(Math.random() * 360);
-      if (wheelGraphic) {
-        wheelGraphic.style.transform = `rotate(${randomDegrees}deg)`;
-      }
-
-      spinWheelBtn.disabled = true;
-      spinWheelBtn.textContent = 'Spinning... 🎰';
-
-      setTimeout(() => {
-        hasSpun = true;
-        spinWheelBtn.disabled = false;
-        spinWheelBtn.textContent = '🎉 Coupon Code: GET100 Applied!';
-        if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat Quote on request Off on Oneway Ride!). Call 9894020156 or book now.';
-        }
-      }, 4000);
-    });
-  }
-
-  // 14. OpenStreetMap / Nominatim Address Autocomplete Engine (100% Free, No API Key Required)
+  // 14. OpenStreetMap / Nominatim Address Autocomplete Engine
   function initAddressAutocomplete() {
     const selector = '#local-pickup, #local-drop, #oneway-pickup, #outstation-pickup, #outstation-drop, [data-field="pickup"], [data-field="drop"]';
     const inputs = document.querySelectorAll(selector);
@@ -2204,81 +2216,99 @@ document.addEventListener('DOMContentLoaded', function () {
       input.dataset.autocompleteBound = "true";
 
       const parent = input.parentNode;
-      if (parent) {
-        parent.style.position = 'relative';
-      }
+      if (parent) parent.style.position = 'relative';
 
       const listContainer = document.createElement('div');
       listContainer.className = 'autocomplete-dropdown';
-      listContainer.style.cssText = 'position:absolute; top:100%; left:0; right:0; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 10px 25px rgba(0,0,0,0.15); z-index:1000; max-height:220px; overflow-y:auto; display:none; margin-top:4px;';
-      
-      if (parent) {
-        parent.appendChild(listContainer);
-      }
+      listContainer.setAttribute('role', 'listbox');
+      listContainer.style.cssText = 'position:absolute; top:100%; left:0; right:0; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 10px 25px rgba(0,0,0,0.15); z-index:1000; max-height:220px; overflow-y:auto; margin-top:4px;';
+      if (parent) parent.appendChild(listContainer);
 
       let debounceTimer;
+      let activeController;
+      let latestQuery = '';
+
+      function hideSuggestions() {
+        listContainer.classList.remove('open');
+        input.setAttribute('aria-expanded', 'false');
+      }
+
+      function renderSuggestions(items) {
+        listContainer.replaceChildren();
+        if (!Array.isArray(items) || items.length === 0) {
+          hideSuggestions();
+          return;
+        }
+
+        items.slice(0, 6).forEach(item => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'autocomplete-item';
+          option.setAttribute('role', 'option');
+          option.textContent = '📍 ' + String(item);
+          option.addEventListener('click', function(event) {
+            event.stopPropagation();
+            input.value = String(item);
+            hideSuggestions();
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+          listContainer.appendChild(option);
+        });
+
+        listContainer.classList.add('open');
+        input.setAttribute('aria-expanded', 'true');
+      }
+
+      input.setAttribute('aria-haspopup', 'listbox');
+      input.setAttribute('aria-expanded', 'false');
 
       input.addEventListener('input', function() {
         const query = this.value.trim();
+        latestQuery = query;
         clearTimeout(debounceTimer);
+        if (activeController) activeController.abort();
 
         if (query.length < 2) {
-          listContainer.style.display = 'none';
-          listContainer.innerHTML = '';
+          listContainer.replaceChildren();
+          hideSuggestions();
           return;
         }
 
         const matchedLocal = LOCAL_SUGGESTIONS.filter(item =>
           item.toLowerCase().includes(query.toLowerCase())
         );
-
         renderSuggestions(matchedLocal);
 
         debounceTimer = setTimeout(() => {
-          // Query server places autocomplete proxy
-          fetch(`/api/autocomplete?input=${encodeURIComponent(query)}`)
-            .then(res => res.json())
+          const controller = new AbortController();
+          activeController = controller;
+          fetch(`/api/autocomplete?input=${encodeURIComponent(query)}`, { signal: controller.signal })
+            .then(response => {
+              if (!response.ok) throw new Error('Autocomplete request failed');
+              return response.json();
+            })
             .then(data => {
-              if (data && data.suggestions && data.suggestions.length > 0) {
+              if (controller.signal.aborted || input.value.trim() !== latestQuery) return;
+              if (data && Array.isArray(data.suggestions)) {
                 const combined = Array.from(new Set([...matchedLocal, ...data.suggestions]));
                 renderSuggestions(combined);
               }
             })
-            .catch(() => {});
+            .catch(error => {
+              if (error.name !== 'AbortError') {
+                // Local suggestions remain usable when the remote lookup is unavailable.
+              }
+            });
         }, 250);
       });
 
-      function renderSuggestions(items) {
-        if (!items || items.length === 0) {
-          listContainer.style.display = 'none';
-          listContainer.innerHTML = '';
-          return;
-        }
+      input.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') hideSuggestions();
+      });
 
-        listContainer.innerHTML = items.slice(0, 6).map(item => `
-          <div class="autocomplete-item" style="padding:10px 14px; cursor:pointer; font-size:0.88rem; color:#1e293b; border-bottom:1px solid #f1f5f9;">
-            📍 <strong>${item}</strong>
-          </div>
-        `).join('');
-
-        listContainer.style.display = 'block';
-
-        const itemEls = listContainer.querySelectorAll('.autocomplete-item');
-        itemEls.forEach((el, idx) => {
-          el.addEventListener('click', function(e) {
-            e.stopPropagation();
-            input.value = items[idx];
-            listContainer.style.display = 'none';
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(new Event('change', { bubbles: true }));
-          });
-        });
-      }
-
-      document.addEventListener('click', function(e) {
-        if (parent && !parent.contains(e.target)) {
-          listContainer.style.display = 'none';
-        }
+      document.addEventListener('click', function(event) {
+        if (parent && !parent.contains(event.target)) hideSuggestions();
       });
     });
   }
