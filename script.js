@@ -2013,7 +2013,53 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!chatMessagesEl) return;
     const msgDiv = document.createElement('div');
     msgDiv.className = `chat-msg ${sender}`;
-    msgDiv.innerHTML = textOrHtml;
+
+    // AI output and locally generated replies may contain markup. Rebuild only a
+    // small formatting allowlist; never insert untrusted HTML into the live DOM.
+    const parsed = new DOMParser().parseFromString(String(textOrHtml), 'text/html');
+    const allowedTags = new Set(['A', 'B', 'BR', 'DIV', 'EM', 'I', 'LI', 'OL', 'P', 'SPAN', 'STRONG', 'UL']);
+    const blockedTags = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH']);
+
+    function copySafeNode(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return document.createTextNode(node.textContent || '');
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+      const tag = node.tagName;
+      if (blockedTags.has(tag)) return null;
+      if (!allowedTags.has(tag)) {
+        const fragment = document.createDocumentFragment();
+        Array.from(node.childNodes).forEach(child => {
+          const safeChild = copySafeNode(child);
+          if (safeChild) fragment.appendChild(safeChild);
+        });
+        return fragment;
+      }
+
+      const safeElement = document.createElement(tag.toLowerCase());
+      if (tag === 'A') {
+        const href = node.getAttribute('href') || '';
+        if (/^(https?:|tel:|mailto:)/i.test(href)) {
+          safeElement.setAttribute('href', href);
+          if (/^https?:/i.test(href)) {
+            safeElement.setAttribute('target', '_blank');
+            safeElement.setAttribute('rel', 'noopener noreferrer');
+          }
+        }
+      }
+      Array.from(node.childNodes).forEach(child => {
+        const safeChild = copySafeNode(child);
+        if (safeChild) safeElement.appendChild(safeChild);
+      });
+      return safeElement;
+    }
+
+    Array.from(parsed.body.childNodes).forEach(node => {
+      const safeNode = copySafeNode(node);
+      if (safeNode) msgDiv.appendChild(safeNode);
+    });
+
     chatMessagesEl.appendChild(msgDiv);
     chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
   }
