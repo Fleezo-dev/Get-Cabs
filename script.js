@@ -866,14 +866,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="guide-section-box">
             <h3>🛣️ Road Conditions, Curves & Hairpin Bends</h3>
-            <div class="road-bends-warning">
-              ⚠️ <strong>36 Hairpin Curves Warning:</strong> The Mettupalayam to Coonoor/Ooty ghat road features 36 sharp hairpin bends with steep gradient climbs.
-            </div>
+            <p class="road-bends-warning">Hill-road conditions, visibility and traffic can change with weather and local restrictions. Check current conditions before departure and allow extra travel time.</p>
             <p><strong>Driving Tips & Road Notes:</strong></p>
             <ul style="margin-left:20px; line-height:1.8;">
-              <li>Roads are freshly paved bitumen tar, equipped with convex safety mirrors and reflective cat-eyes.</li>
-              <li>Morning mist and afternoon fog are common around Wellington and Doddabetta Peak; all Get Cabs vehicles come equipped with high-intensity fog lamps.</li>
-              <li>Our drivers are veteran Nilgiris hill specialists trained in gear braking and mountain right-of-way courtesy.</li>
+              <li>Check current road and weather advisories before travelling through the hills.</li>
+              <li>Allow extra travel time in fog, rain or heavy traffic, and follow local traffic instructions.</li>
+              <li>Confirm vehicle availability and suitability for your route when requesting a quote.</li>
             </ul>
           </div>
 
