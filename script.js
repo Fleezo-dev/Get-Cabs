@@ -83,191 +83,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 3. Get Cabs Fare & Rate Calculation Engine
-  // Pricing Rules specified by company (Effective 01/06/2026):
-  // 1. Local Rides (Mini/Sedan): Base fare ₹150 for first 2.5 KM; ₹30/KM for subsequent KM.
-  // 2. Hourly Package: Min 1 Hour ₹325 (Running KM ₹20-25/KM); 10 Hrs / 100 KM Day Rental ₹3,000 (Extra KM ₹10, Extra Hr ₹150); 12 Hrs / 100 KM Day Rental ₹3,500.
-  // 3. Oneway Drop Rates: Fixed rates for popular destinations from Gandhipuram, Ukkadam, Railway Station, Airport.
-  // 4. Distance Based: Under 100 KM drop @ ₹17/KM round trip; Over 130 KM drop @ ₹14/KM round trip + ₹400 Batta.
-
-  const HILL_STATIONS = [
-    'ooty', 'coonoor', 'munnar', 'kodaikanal', 'kodai', 'valparai',
-    'yercaud', 'kotagiri', 'anamalai', 'wayanad', 'palani hills',
-    'nilgiris', 'masinagudi', 'pykara', 'gudalur', 'topslip', 'agali'
-  ];
-
-  const FIXED_ONEWAY_RATES = {
-    'annur': 1100,
-    'isha': 1100,
-    'anaikatti': 1300,
-    'mettupalayam': 1400,
-    'palladam': 1500,
-    'sirumugai': 1500,
-    'avinashi': 1600,
-    'pollachi': 1600,
-    'vana bathrakaliamman': 1600,
-    'airport to tiruppur': 1700,
-    'puliyampatti': 1800,
-    'palakkad': 1900,
-    'tirupur': 1900,
-    'tiruppur': 1900,
-    'airport to palakkad': 2200,
-    'sathyamangalam': 2500,
-    'kangeyam': 2500,
-    'udumalpet': 2500,
-    'perundurai': 2900,
-    'gobi': 2900,
-    'dharapuram': 2950,
-    'kotagiri': 2900,
-    'coonoor': 2900,
-    'erode': 3500,
-    'ooty': 3500,
-    'palani': 3900
-  };
-
-  function isHillStation(text1 = '', text2 = '') {
-    const combined = (String(text1) + ' ' + String(text2)).toLowerCase();
-    return HILL_STATIONS.some(kw => combined.includes(kw));
-  }
-
-  function isOotyRoute(text1 = '', text2 = '') {
-    const combined = (String(text1) + ' ' + String(text2)).toLowerCase();
-    return combined.includes('ooty');
-  }
-
-  function formatPriceRange(exactPrice) {
-    const exact = Math.round(exactPrice);
-    return `₹${exact.toLocaleString('en-IN')}`;
-  }
-
-  function calculateLocalFare(km, pickup = '', drop = '') {
-    const dist = Math.max(0, parseFloat(km) || 0);
-    let fare = 75 + (dist * 28);
-    const combined = (String(pickup) + ' ' + String(drop)).toLowerCase();
-    const borderOutskirts = [
-      'karumathampatti', 'karanampettai', 'paapampatti', 'ganeshapuram',
-      'kovilpalayam', 'karamadai', 'booluvampatti', 'pooluvapatti',
-      'ettimadai', 'kinathukadavu'
-    ];
-    if (borderOutskirts.some(loc => combined.includes(loc))) {
-      fare += 100;
-    }
-    return Math.round(fare);
-  }
-
-  function calculateOnewayFare(km, destName = '', pickupName = '') {
-    const normDrop = String(destName).toLowerCase().trim();
-    const normPickup = String(pickupName).toLowerCase().trim();
-    
-    // Check fixed tariff dictionary match
-    for (let key in FIXED_ONEWAY_RATES) {
-      if (normDrop.includes(key) || normPickup.includes(key)) {
-        return FIXED_ONEWAY_RATES[key];
-      }
-    }
-
-    const dist = Math.max(0, parseFloat(km) || 0);
-    if (dist <= 100) {
-      return dist * 2 * 17;
-    } else {
-      return (dist * 2 * 14) + 400;
-    }
-  }
-
-  function calculateOutstationFare(roundTripKm, isHills) {
-    const dist = Math.max(0, parseFloat(roundTripKm) || 0);
-    if (dist <= 200) {
-      return dist * 17;
-    } else {
-      return (dist * 14) + 400;
-    }
-  }
-
-  function calculateHourlyFare(hours) {
-    const hrs = parseInt(hours, 10) || 1;
-    if (hrs >= 12) return 3500;
-    if (hrs >= 10) return 3000;
-    return hrs * 350;
-  }
-
-  function estimateLocalDistance(pickup = '', drop = '') {
-    const p = String(pickup).toLowerCase().trim();
-    const d = String(drop).toLowerCase().trim();
-    if (!p || !d) return 0;
-    
-    // Specific location pair distances in Kovai (in KM)
-    if ((p.includes('airport') && d.includes('railway')) || (p.includes('railway') && d.includes('airport'))) return 11;
-    if ((p.includes('airport') && d.includes('gandhipuram')) || (p.includes('gandhipuram') && d.includes('airport'))) return 10;
-    if ((p.includes('airport') && d.includes('rs puram')) || (p.includes('rs puram') && d.includes('airport'))) return 13;
-    if ((p.includes('airport') && d.includes('saravanampatti')) || (p.includes('saravanampatti') && d.includes('airport'))) return 12;
-    if ((p.includes('airport') && d.includes('peelamedu')) || (p.includes('peelamedu') && d.includes('airport'))) return 5;
-    if ((p.includes('gandhipuram') && d.includes('rs puram')) || (p.includes('rs puram') && d.includes('gandhipuram'))) return 4;
-    if ((p.includes('gandhipuram') && d.includes('peelamedu')) || (p.includes('peelamedu') && d.includes('gandhipuram'))) return 6;
-    if ((p.includes('gandhipuram') && d.includes('saravanampatti')) || (p.includes('saravanampatti') && d.includes('gandhipuram'))) return 9;
-    if ((p.includes('gandhipuram') && d.includes('ukkadam')) || (p.includes('ukkadam') && d.includes('gandhipuram'))) return 4;
-    if ((p.includes('gandhipuram') && d.includes('singanallur')) || (p.includes('singanallur') && d.includes('gandhipuram'))) return 8;
-    if ((p.includes('isha') || p.includes('adiyogi')) || (d.includes('isha') || d.includes('adiyogi'))) return 33;
-    if (p.includes('marudhamalai') || d.includes('marudhamalai')) return 15;
-    if (p.includes('mettupalayam') || d.includes('mettupalayam')) return 37;
-    
-    // Default estimate when both pickup and dropoff are entered
-    return 8;
-  }
-
-  // Update all estimate displays in the booking tabs
+  // 3. Customer fare estimates remain disabled until the tariff configuration is published.
+  // The public tariff file is intentionally in draft; never show guessed or legacy prices.
   function updateAllEstimates() {
-    // 1. Local Ride
-    const localPickup = document.getElementById('local-pickup')?.value || '';
-    const localDrop = document.getElementById('local-drop')?.value || '';
-    const localFareEl = document.getElementById('local-fare-display');
-    if (localFareEl) {
-      if (!localPickup.trim() || !localDrop.trim()) {
-        localFareEl.textContent = '-';
-      } else {
-        const localDist = estimateLocalDistance(localPickup, localDrop);
-        const localPrice = calculateLocalFare(localDist, localPickup, localDrop);
-        localFareEl.textContent = formatPriceRange(localPrice);
-      }
-    }
-
-    // 2. Oneway Ride
-    const onewayPickup = document.getElementById('oneway-pickup')?.value || 'Coimbatore';
-    const onewayDestSelect = document.getElementById('oneway-dest-select');
-    const onewayDrop = onewayDestSelect?.value || 'Ooty Bus Stand';
-    const onewayFareEl = document.getElementById('oneway-fare-display');
-    if (onewayFareEl) {
-      const selectedOpt = onewayDestSelect?.options?.[onewayDestSelect.selectedIndex];
-      const onewayDist = parseFloat(selectedOpt?.getAttribute('data-km') || 85);
-      const onewayPrice = calculateOnewayFare(onewayDist, onewayDrop, onewayPickup);
-      onewayFareEl.textContent = formatPriceRange(onewayPrice);
-    }
-
-    // 3. Outstation Round Trip
-    const outstationPickup = document.getElementById('outstation-pickup')?.value || 'Coimbatore';
-    const outstationDrop = document.getElementById('outstation-drop')?.value || 'Ooty';
-    const manualHillsSelect = document.getElementById('outstation-is-hills');
-    
-    let isOutstationHills = isHillStation(outstationPickup, outstationDrop);
-    if (manualHillsSelect && isOutstationHills) {
-      manualHillsSelect.value = 'yes';
-    } else if (manualHillsSelect && manualHillsSelect.value === 'yes') {
-      isOutstationHills = true;
-    }
-
-    let outstationDist = isOutstationHills ? 300 : 250;
-    const outstationFareEl = document.getElementById('outstation-fare-display');
-    if (outstationFareEl) {
-      const outstationPrice = calculateOutstationFare(outstationDist, isOutstationHills);
-      outstationFareEl.textContent = formatPriceRange(outstationPrice);
-    }
-
-    // 4. Hourly Package Rental
-    const selectedHours = document.getElementById('hourly-pkg-select')?.value || 10;
-    const hourlyFareEl = document.getElementById('hourly-fare-display');
-    if (hourlyFareEl) {
-      const hourlyPrice = calculateHourlyFare(selectedHours);
-      hourlyFareEl.textContent = formatPriceRange(hourlyPrice);
-    }
+    const quoteMessage = 'Contact us for a confirmed fare';
+    ['local-fare-display', 'oneway-fare-display', 'outstation-fare-display', 'hourly-fare-display'].forEach(id => {
+      const display = document.getElementById(id);
+      if (display) display.textContent = quoteMessage;
+    });
   }
 
   // Attach dynamic input event listeners for live price updates & auto hill detection
@@ -313,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let date = formEl.querySelector('[data-field="date"]')?.value || 'Today';
         let time = formEl.querySelector('[data-field="time"]')?.value || 'Immediate';
         let phone = formEl.querySelector('[data-field="phone"]')?.value || '9894020156';
-        let fare = formEl.querySelector('.price-tag')?.textContent || '₹450';
+        let fare = 'Fare to be confirmed by Get Cabs';
 
         if (modalDetails) {
           modalDetails.innerHTML = `
@@ -323,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <p style="margin-bottom:6px;"><strong>Drop Location / Destination:</strong> ${drop}</p>
               <p style="margin-bottom:6px;"><strong>Date & Time:</strong> ${date} at ${time}</p>
               <p style="margin-bottom:6px;"><strong>Customer Phone:</strong> ${phone}</p>
-              <p style="margin-top:10px; font-size:1.15rem; color:#d90429;"><strong>Estimated Fare:</strong> ${fare}</p>
+              <p style="margin-top:10px; font-size:1.15rem; color:#d90429;"><strong>Fare:</strong> ${fare}</p>
             </div>
             <p style="font-size:0.875rem; color:#059669; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;">
               ✓ Get Cabs booking confirmation SMS & driver details will be sent to ${phone}. Or call us directly at <strong>9894020156</strong>.
@@ -338,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
             `• *Drop:* ${drop}\n` +
             `• *Date & Time:* ${date} ${time !== 'Immediate' ? 'at ' + time : ''}\n` +
             `• *Phone:* ${phone}\n` +
-            `• *Estimated Fare:* ${fare}\n\n` +
+            `• *Fare:* To be confirmed by Get Cabs\n\n` +
             `Please confirm my cab booking and driver details.`
           );
           const waBtn = document.getElementById('modal-whatsapp-btn');
