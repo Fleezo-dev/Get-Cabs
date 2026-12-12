@@ -1439,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="guide-section-box">
             <h3>🛣️ Road Conditions & Highway Profile</h3>
-            <p>Pristine 4-lane NH 544 express highway via Walayar checkpost. Smooth flat road with zero hairpin curves. All Get Cabs vehicles carry valid Kerala State Tourist Taxi Entry Permits.</p>
+            <p>The route commonly uses NH 544 via Walayar. Route conditions and any required state permits depend on the trip and vehicle; applicable permit requirements are confirmed before booking.</p>
           </div>
 
           <div class="guide-section-box">
