@@ -235,7 +235,7 @@
   <div class="top-bar">
     <div class="container">
       <div class="top-contacts">
-        <a href="tel:+919894020156">📞 Call 24/7: <span class="phone-highlight">9894020156</span></a>
+        <a href="tel:+919894020156">📞 24/7 Phone Booking Support: <span class="phone-highlight">9894020156</span></a>
         <span>📍 Serving Coimbatore City, Airport CJB & Tamil Nadu</span>
         <span>📞 24/7 Phone Booking Support</span>
       </div>
@@ -362,7 +362,7 @@
             <div class="form-grid-3" style="margin-top:16px;">
               <div class="field-group">
                 <label for="local-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="local-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="local-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
               <div class="field-group">
                 <label for="local-cab-type">🚗 Vehicle Type</label>
@@ -374,7 +374,7 @@
                 </select>
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Local Taxi Now</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request Local Taxi</button>
               </div>
             </div>
 
@@ -390,7 +390,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -416,7 +416,7 @@
             <div class="form-grid-3" style="margin-top:16px;">
               <div class="field-group">
                 <label for="oneway-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="oneway-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="oneway-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
               <div class="field-group">
                 <label for="oneway-cab-type">🚗 Cab Choice</label>
@@ -428,14 +428,14 @@
                 </select>
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Oneway Cab</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request One-Way Quote</button>
               </div>
             </div>
 
             <div class="booking-summary-bar">
               <div class="summary-info">
-                <span>🏷️ Pay One-Way Fare Only</span>
-                <span>• Auto Hill Charges Detection</span>
+                <span>🏷️ One-Way Trip Enquiry</span>
+                <span>• Hill-route details confirmed in quote</span>
                 <span>• Route-specific fare confirmed before booking</span>
               </div>
               <div>
@@ -444,7 +444,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -481,7 +481,7 @@
             <div class="form-grid-3" style="margin-top:16px;">
               <div class="field-group">
                 <label for="outstation-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="outstation-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="outstation-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
               <div class="field-group">
                 <label for="outstation-cab-type">🚗 Vehicle Class</label>
@@ -493,14 +493,14 @@
                 </select>
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Outstation Round Trip</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request Round-Trip Quote</button>
               </div>
             </div>
 
             <div class="booking-summary-bar">
               <div class="summary-info">
                 <span>🛣️ Total Up & Down Round Trip</span>
-                <span>• Auto Hill Charges Applied</span>
+                <span>• Hill-route details confirmed in quote</span>
               </div>
               <div>
                 <span>Fare quote: </span>
@@ -508,7 +508,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -520,15 +520,15 @@
               <div class="field-group">
                 <label for="hourly-pkg-select">⏱️ Select Rental Duration</label>
                 <select class="input-ctrl" id="hourly-pkg-select">
-                  <option value="1">1 Hour Rental (10 KM Package)</option>
-                  <option value="2">2 Hours Rental (20 KM Package)</option>
-                  <option value="3">3 Hours Rental (30 KM Package)</option>
-                  <option value="4">4 Hours Rental (40 KM Package)</option>
-                  <option value="5">5 Hours Rental (50 KM Package)</option>
-                  <option value="6">6 Hours Rental (60 KM Package)</option>
-                  <option value="8">8 Hours Rental (80 KM Package)</option>
-                  <option value="10" selected>10 Hours Rental (100 KM Package)</option>
-                  <option value="12">12 Hours Rental (120 KM Package)</option>
+                  <option value="1">1 Hour Rental</option>
+                  <option value="2">2 Hours Rental</option>
+                  <option value="3">3 Hours Rental</option>
+                  <option value="4">4 Hours Rental</option>
+                  <option value="5">5 Hours Rental</option>
+                  <option value="6">6 Hours Rental</option>
+                  <option value="8">8 Hours Rental</option>
+                  <option value="10" selected>10 Hours Rental</option>
+                  <option value="12">12 Hours Rental</option>
                 </select>
               </div>
               <div class="field-group">
@@ -541,7 +541,7 @@
               </div>
               <div class="field-group">
                 <label for="hourly-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="hourly-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="hourly-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
             </div>
 
@@ -560,7 +560,7 @@
                 <input type="text" class="input-ctrl" id="hourly-instructions" placeholder="e.g. Shopping stops in RS Puram" />
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Hourly Rental</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request Hourly Quote</button>
               </div>
             </div>
 
@@ -575,7 +575,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -938,7 +938,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-nilgiris.html" class="package-view-btn" aria-label="View details for Ooty, Coonoor and Kotagiri Tour Package">View Details →</a>
@@ -964,7 +964,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-munnar.html" class="package-view-btn" aria-label="View details for Munnar Tea Hills and Waterfalls Tour">View Details →</a>
@@ -990,7 +990,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-kodaikanal.html" class="package-view-btn" aria-label="View details for Kodaikanal Lake and Mountain Peak Tour">View Details →</a>
@@ -1016,7 +1016,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-yercaud.html" class="package-view-btn" aria-label="View details for Yercaud Shevaroy Hills Tour">View Details →</a>
@@ -1042,7 +1042,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-isha-yoga.html" class="package-view-btn" aria-label="View details for Isha Yoga Center and Vellingiri Tour">View Details →</a>
@@ -1068,7 +1068,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-kerala-coastal.html" class="package-view-btn" aria-label="View details for Kerala Coastal and Beach Special Tour">View Details →</a>
@@ -1094,7 +1094,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-pilgrimage.html" class="package-view-btn" aria-label="View details for Guruvayur, Madurai and Trichy Pilgrimage Tour">View Details →</a>
@@ -1120,7 +1120,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-kanyakumari.html" class="package-view-btn" aria-label="View details for Kanyakumari Sunrise and Coastal Tour">View Details →</a>
@@ -1146,7 +1146,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-wildlife-safari.html" class="package-view-btn" aria-label="View details for Mudumalai and Wayanad Safari Tour">View Details →</a>
@@ -1413,7 +1413,7 @@
           <p style="margin-bottom:8px;">📍 <strong>Service Area:</strong> Coimbatore City, Airport and outstation destinations</p>
           <p style="margin-bottom:8px;">📞 24/7 Hotline: <a href="tel:+919894020156" style="color:var(--brand-yellow); font-weight:800;">9894020156</a></p>
           <p style="margin-bottom:8px;">✉️ Email: <a href="mailto:booking@getcabs.in" style="color:#cbd5e1;">booking@getcabs.in</a></p>
-          <p style="margin-bottom:8px;">🕒 Operating Hours: 24 Hours / 7 Days</p>
+          <p style="margin-bottom:8px;">🕒 </p>
         </div>
       </div>
 
@@ -1436,21 +1436,21 @@
     <div class="modal-content-card">
       <button class="modal-close-btn" id="modal-close">✕</button>
       <div style="font-size:3.2rem; margin-bottom:8px;">🚕</div>
-      <h3 style="font-size:1.6rem; font-weight:900; color:var(--brand-dark);">Get Cabs Reservation Received!</h3>
+      <h3 style="font-size:1.6rem; font-weight:900; color:var(--brand-dark);">Review Your Trip Enquiry</h3>
       <p style="color:var(--text-muted); font-size:0.95rem;">
         Thank you for choosing Get Cabs.
       </p>
 
-      <div id="modal-details-body">
+      <div id="modal-details-body" aria-live="polite">
         <!-- Dynamic Content Injected via script.js -->
       </div>
 
       <div id="modal-actions" style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-        <a id="modal-whatsapp-btn" href="https://wa.me/919894020156" target="_blank" class="btn" style="background:#25D366; color:#ffffff; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px; font-size:1.05rem;">
+        <a id="modal-whatsapp-btn" href="https://wa.me/919894020156" target="_blank" rel="noopener" class="btn" style="background:#25D366; color:#ffffff; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px; font-size:1.05rem;">
           💬 Share Booking Details on WhatsApp
         </a>
         <a id="modal-call-btn" href="tel:+919894020156" class="btn btn-red" style="font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px; font-size:1.05rem;">
-          📞 Call Now to Confirm (9894020156)
+          📞 Call Get Cabs (9894020156)
         </a>
       </div>
     </div>
@@ -1476,7 +1476,7 @@
     <div class="spinning-call-wrapper" title="Call Get Cabs 9894020156">
       <svg viewBox="0 0 100 100" class="spinning-text-svg">
         <path id="spinPath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
-        <text><textPath href="#spinPath">• CALL NOW • GET CABS • 9894020156 • 24x7 TAXI </textPath></text>
+        <text><textPath href="#spinPath">• CALL NOW • GET CABS • 9894020156 • 24/7 PHONE SUPPORT </textPath></text>
       </svg>
       <a href="tel:+919894020156" class="inner-call-btn" aria-label="Call 9894020156">
         📞
