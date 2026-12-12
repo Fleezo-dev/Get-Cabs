@@ -1,0 +1,35 @@
+id,area,feature,priority,current_state,target_state,acceptance_criteria,dependencies
+F001,Booking,Four booking types,P0,Present in homepage panels,Retain Local One-way Round-trip Hourly as distinct flows,Each flow has correct required fields and service-specific fare logic,Design system
+F002,Booking,Pickup and destination autocomplete,P0,Present but homepage CSS hides dropdown,Accessible working suggestions with loading and error states,Keyboard and touch selection work on mobile and desktop,Maps credential rotation
+F003,Pricing,Central tariff configuration,P0,Duplicated across JS HTML and chatbot,One versioned source consumed by every channel,No duplicate tariff constants outside config,Tariff data model
+F004,Pricing,Vehicle-specific rates,P0,Partial and inconsistent,Separate Sedan SUV and premium categories,Vehicle rates never leak across categories,Tariff approval
+F005,Pricing,Fixed route overrides,P0,Hardcoded dictionary and page tables,Route override table with effective dates,Exact route override takes precedence over formula,Route tariff reconciliation
+F006,Pricing,Hourly packages,P1,Separate hardcoded logic,Explicit included hours distance and overage rules,No invented package rates,Tariff approval
+F007,Pricing,Round-trip minimum coverage,P0,Rules duplicated,Configurable minimum billable distance per day,Quote shows correct minimum coverage and driver allowance policy,Tariff approval
+F008,Pricing,Driver allowance and extras,P0,Inconsistent published values,Explicit separate configurable charges,No hidden or inferred allowance and exclusions,Operations approval
+F009,Booking,Booking summary,P0,Modal summary uses raw innerHTML,Safe structured summary,User input cannot inject markup,Validation utilities
+F010,Booking,WhatsApp enquiry handoff,P0,Implemented as wa.me link,Preserve and improve handoff,Message includes validated fields and correct total,Booking form
+F011,Booking,Confirmation wording,P0,Promises SMS and driver details without detected integration,Accurate enquiry status copy,No claim of confirmed booking without backend confirmation,Copy review
+F012,Booking,Booking persistence,P2,Not identified in inspected backend,Optional future enquiry persistence,Only add after privacy and operational design,Backend decision
+F013,AI assistant,Grounded tariff responses,P0,Hardcoded system prompt and fallback rates,Read approved tariff config at runtime,AI never invents or contradicts rates,Tariff service
+F014,AI assistant,Model configuration,P1,Model identifier requires verification,Use configured supported model with graceful fallback,Verified model and tested failure handling,AI provider config
+F015,Security,Rotate exposed Maps credential,P0,Credential present in tracked source and env example,New secret stored only in hosting secret manager,Old credential revoked and secret scan clean,Provider console access
+F016,Security,Safe rendering and validation,P0,HTML string interpolation in booking and autocomplete,Text-safe DOM rendering and server validation,Injection test cases pass,Frontend refactor
+F017,Security,API rate limiting and timeouts,P1,Not identified in inspected routes,Rate limits and upstream timeout handling,Public APIs resist abuse and fail gracefully,Backend middleware
+F018,Build,Multi-page production output,P0,Vite input lists subset of HTML files,Every retained page included in build,Production build contains all required routes,Vite config
+F019,Routing,Unknown route behavior,P1,Express catch-all serves homepage,Real 404 behavior for unknown URLs,Missing pages do not silently return homepage,Server routing
+F020,SEO,Canonical and redirect consistency,P1,Requires verification,One canonical host and URL per page,Canonical sitemap internal links and redirects agree,Hosting config
+F021,SEO,Open Graph metadata,P2,Homepage type and asset path need correction,Page-appropriate metadata and valid absolute image URLs,Social preview URLs resolve,SEO audit
+F022,SEO,Structured data accuracy,P1,Claims and reviews require verification,Only accurate LocalBusiness FAQ and other supported schema,No fabricated ratings reviews or guarantees,Content verification
+F023,SEO,Sitemap freshness,P2,Lastmod values stale and duplicate homepage URL,Sitemap generated or maintained from real page updates,Only canonical indexable URLs included,URL inventory
+F024,Content,Trust claims verification,P0,Claims include fleet count safety features and dispatch promises,Publish only evidence-backed statements,Each claim has owner evidence and expiry/review date,Operations verification
+F025,Content,Preserve existing destination pages,P1,Existing pages have SEO value,Retain and improve useful content,All old URLs remain live or 301 redirect,Content mapping
+F026,Analytics,Google Ads conversion events,P0,Tags and click events present,Separate call click WhatsApp click and enquiry submission,No false confirmed-booking conversion,Analytics QA
+F027,Analytics,Consent and privacy review,P1,Needs assessment,Respect applicable privacy requirements and minimize data,Data collection and retention documented,Privacy review
+F028,Design,Mobile-first design system,P1,Existing responsive CSS,Reusable tokens components and accessible states,Common Android widths have no overflow or clipped controls,Design system
+F029,Design,Premium homepage and fleet UI,P1,Current static layout,Modern yellow charcoal and white visual language,Clear CTA and readable hierarchy,Design system
+F030,Testing,Automated fare tests,P0,No central tested tariff engine,Unit tests for boundaries overrides and vehicle types,All approved tariff test cases pass,Tariff engine
+F031,Testing,Booking journey tests,P0,Not identified,End-to-end tests for four flows,Each journey reaches WhatsApp with correct values,Stable test environment
+F032,Testing,SEO/build regression tests,P1,Not identified,Build and route checks in CI,All expected pages and metadata verified,Build pipeline
+F033,Release,Staging-first release,P0,Hosting target not confirmed,Deploy preview to existing hosting workflow,No production cutover before signoff,Hosting identification
+F034,Release,Rollback plan,P1,Not documented,Retain current release and documented rollback,Rollback can restore previous production version,Hosting identification
