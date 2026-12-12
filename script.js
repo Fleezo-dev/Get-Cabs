@@ -125,12 +125,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   updateAllEstimates();
 
-  // 4. Booking Submission & Modal Popup
+  // 4. Booking enquiry review and WhatsApp hand-off.
   const forms = [
     { id: 'form-local', type: 'Local Ride' },
-    { id: 'form-oneway', type: 'Oneway Ride' },
-    { id: 'form-outstation', type: 'Outstation Travel' },
-    { id: 'form-hourly', type: 'Hourly Package Rental' }
+    { id: 'form-oneway', type: 'One-Way Trip' },
+    { id: 'form-outstation', type: 'Outstation Round Trip' },
+    { id: 'form-hourly', type: 'Hourly Rental' }
   ];
 
   const modalOverlay = document.getElementById('booking-modal');
@@ -139,86 +139,109 @@ document.addEventListener('DOMContentLoaded', function () {
 
   forms.forEach(item => {
     const formEl = document.getElementById(item.id);
-    if (formEl) {
-      formEl.addEventListener('submit', function (e) {
-        e.preventDefault();
+    if (!formEl) return;
 
-        // Extract values dynamically
-        let pickup = formEl.querySelector('[data-field="pickup"]')?.value || 'Coimbatore Gandhipuram';
-        let drop = formEl.querySelector('[data-field="drop"]')?.value || 'Coimbatore Airport CJB';
-        let date = formEl.querySelector('[data-field="date"]')?.value || 'Today';
-        let time = formEl.querySelector('[data-field="time"]')?.value || 'Immediate';
-        let phone = formEl.querySelector('[data-field="phone"]')?.value || '9894020156';
-        let fare = 'Fare to be confirmed by Get Cabs';
+    formEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!formEl.reportValidity()) return;
 
-        if (modalDetails) {
-          // Build the booking summary with DOM nodes and textContent.
-          // Customer-entered locations and contact details must never be parsed as HTML.
-          const summary = document.createElement('div');
-          summary.style.cssText = 'text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;';
+      const pickup = formEl.querySelector('[data-field="pickup"]')?.value.trim() || '';
+      const drop = formEl.querySelector('[data-field="drop"]')?.value.trim() || '';
+      const travelDate = formEl.querySelector('[data-field="date"]')?.value || '';
+      const phone = formEl.querySelector('[data-field="phone"]')?.value.trim() || '';
+      const vehicleSelect = formEl.querySelector('select[id$="-cab-type"]');
+      const vehicle = vehicleSelect?.selectedOptions?.[0]?.textContent.trim() || '';
+      const extraDetails = [];
 
-          const addSummaryRow = (label, value, emphasize = false) => {
-            const row = document.createElement('p');
-            row.style.marginBottom = '6px';
-            const heading = document.createElement('strong');
-            heading.textContent = label + ': ';
-            const content = document.createElement('span');
-            content.textContent = value;
-            if (emphasize) content.style.cssText = 'color:#d90429; font-weight:700;';
-            row.append(heading, content);
-            summary.appendChild(row);
-          };
+      if (vehicle) extraDetails.push(['Vehicle', vehicle]);
 
-          addSummaryRow('Booking Type', item.type, true);
-          addSummaryRow('Pickup Location', pickup);
-          addSummaryRow('Drop Location / Destination', drop);
-          addSummaryRow('Date & Time', `${date} at ${time}`);
-          addSummaryRow('Customer Phone', phone);
-          addSummaryRow('Fare', fare, true);
-
-          const notice = document.createElement('p');
-          notice.style.cssText = 'font-size:0.875rem; color:#065f46; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;';
-          notice.textContent = 'This is a booking enquiry, not a confirmed booking. Send the request on WhatsApp and our team will contact you to confirm cab availability, pickup details and fare. For phone booking support, call 9894020156.';
-          modalDetails.replaceChildren(summary, notice);
-
-          // Dynamic WhatsApp link with formatted booking message
-          const waMsg = encodeURIComponent(
-            `*🚕 GET CABS - BOOKING REQUEST*\n\n` +
-            `• *Booking Type:* ${item.type}\n` +
-            `• *Pickup:* ${pickup}\n` +
-            `• *Drop:* ${drop}\n` +
-            `• *Date & Time:* ${date} ${time !== 'Immediate' ? 'at ' + time : ''}\n` +
-            `• *Phone:* ${phone}\n` +
-            `• *Fare:* To be confirmed by Get Cabs\n\n` +
-            `Please check cab availability and confirm my booking details and fare.`
-          );
-          const waBtn = document.getElementById('modal-whatsapp-btn');
-          if (waBtn) {
-            waBtn.href = `https://wa.me/919894020156?text=${waMsg}`;
+      if (item.id === 'form-outstation') {
+        const returnDate = document.getElementById('outstation-return-date')?.value || '';
+        const hillRoute = document.getElementById('outstation-is-hills')?.selectedOptions?.[0]?.textContent.trim() || '';
+        if (returnDate && travelDate && returnDate < travelDate) {
+          const returnInput = document.getElementById('outstation-return-date');
+          if (returnInput) {
+            returnInput.setCustomValidity('Return date must be the same as or later than the start date.');
+            returnInput.reportValidity();
+            returnInput.addEventListener('change', () => returnInput.setCustomValidity(''), { once: true });
           }
-
-          // Trigger Google Ads & Analytics conversion event
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', {
-              event_category: 'Cab Booking',
-              event_label: item.type,
-              value: parseInt((fare || '').replace(/\D/g, '')) || 0,
-              currency: 'INR'
-            });
-            window.gtag('event', 'conversion', {
-              send_to: 'AW-18362358549'
-            });
-          }
+          return;
         }
+        if (returnDate) extraDetails.push(['Return Date', returnDate]);
+        if (hillRoute) extraDetails.push(['Hill Route', hillRoute]);
+      }
 
-        if (modalOverlay) {
-          modalOverlay.classList.add('active');
+      if (item.id === 'form-hourly') {
+        const duration = document.getElementById('hourly-pkg-select')?.selectedOptions?.[0]?.textContent.trim() || '';
+        const instructions = document.getElementById('hourly-instructions')?.value.trim() || '';
+        if (duration) extraDetails.push(['Rental Duration', duration]);
+        if (instructions) extraDetails.push(['Special Instructions', instructions]);
+      }
+
+      const fare = 'To be confirmed by Get Cabs';
+
+      if (modalDetails) {
+        const summary = document.createElement('div');
+        summary.style.cssText = 'text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;';
+
+        const addSummaryRow = (label, value, emphasize = false) => {
+          if (!value) return;
+          const row = document.createElement('p');
+          row.style.marginBottom = '6px';
+          const heading = document.createElement('strong');
+          heading.textContent = label + ': ';
+          const content = document.createElement('span');
+          content.textContent = value;
+          if (emphasize) content.style.cssText = 'color:#d90429; font-weight:700;';
+          row.append(heading, content);
+          summary.appendChild(row);
+        };
+
+        addSummaryRow('Trip Type', item.type, true);
+        addSummaryRow('Pickup Location', pickup);
+        addSummaryRow('Destination', drop);
+        addSummaryRow('Travel Date / Start Date & Time', travelDate);
+        addSummaryRow('Customer Mobile', phone);
+        extraDetails.forEach(([label, value]) => addSummaryRow(label, value));
+        addSummaryRow('Fare', fare, true);
+
+        const notice = document.createElement('p');
+        notice.style.cssText = 'font-size:0.875rem; color:#7c2d12; background:#fff7ed; padding:12px; border-radius:8px; font-weight:600;';
+        notice.textContent = 'This enquiry has not been sent and your trip is not booked yet. Tap “Share Booking Details on WhatsApp” to send these details to Get Cabs, or call 9894020156 for 24/7 phone booking support.';
+        modalDetails.replaceChildren(summary, notice);
+
+        const messageLines = [
+          '*🚕 GET CABS - TRIP ENQUIRY*',
+          '',
+          `• *Trip Type:* ${item.type}`,
+          pickup ? `• *Pickup:* ${pickup}` : '',
+          drop ? `• *Destination:* ${drop}` : '',
+          travelDate ? `• *Travel Date / Start:* ${travelDate}` : '',
+          `• *Mobile:* ${phone}`,
+          ...extraDetails.map(([label, value]) => `• *${label}:* ${value}`),
+          `• *Fare:* ${fare}`,
+          '',
+          'Please check vehicle availability and confirm the trip details and final fare. This is an enquiry, not a confirmed booking.'
+        ].filter(Boolean);
+        const waMsg = encodeURIComponent(messageLines.join('\n'));
+        const waBtn = document.getElementById('modal-whatsapp-btn');
+        if (waBtn) waBtn.href = `https://wa.me/919894020156?text=${waMsg}`;
+
+        // Opening the review modal is not a lead conversion. Phone/WhatsApp clicks
+        // are tracked separately after the customer chooses a contact action.
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'booking_enquiry_reviewed', {
+            event_category: 'Cab Booking',
+            event_label: item.type
+          });
         }
-      });
-    }
+      }
+
+      if (modalOverlay) modalOverlay.classList.add('active');
+    });
   });
 
-  // Track Phone Calls & WhatsApp Clicks across all CTA buttons
+    // Track Phone Calls & WhatsApp Clicks across all CTA buttons
   document.addEventListener('click', function (e) {
     const target = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
     if (!target) return;
