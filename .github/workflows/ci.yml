@@ -63,3 +63,6 @@ jobs:
 
       - name: Production build and site verification
         run: npm run build
+
+      - name: Production server smoke test
+        run: npm run test:server
