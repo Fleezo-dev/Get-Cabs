@@ -2109,52 +2109,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('ooty') || query.includes('nilgiri') || query.includes('coonoor')) {
       return `
-        <strong>🚕 Coimbatore to Ooty / Coonoor Cab Details:</strong><br>
-        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (87 KM net drop)<br>
-        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (70 KM net drop)<br>
-        • <strong>AC Vehicle:</strong> Mandatory AC enabled for all trips.<br>
-        • <strong>Driver:</strong> Expert Nilgiris hill road drivers included.<br><br>
+        <strong>🚕 Coimbatore to Ooty / Coonoor travel enquiry:</strong><br>
+        Share your travel date, pickup, destination, vehicle preference and whether you need a one-way or return trip. Our team will check availability and confirm the trip-specific fare and inclusions before booking.<br><br>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
           <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;">📞 Call 9894020156</a>
-          <button class="btn btn-yellow" style="padding:6px 12px; font-size:0.78rem;" onclick="window.prefillForm('Coimbatore', 'Ooty Bus Stand', 'oneway')">🚖 Pre-Fill Booking</button>
+          <button class="btn btn-yellow" style="padding:6px 12px; font-size:0.78rem;" onclick="window.prefillForm('Coimbatore', 'Ooty Bus Stand', 'oneway')">🚖 Start Enquiry</button>
         </div>
       `;
     }
 
     if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
       return `
-        <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
-        • <strong>Airport to Tiruppur:</strong> Quote on request (46 KM)<br>
-        • <strong>Airport to Palakkad:</strong> Quote on request (61 KM)<br>
-        • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
-        • <strong>Flight Delay Tracking:</strong> Driver waits at arrival hall with zero extra penalty.<br><br>
-        <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Book 24/7 Airport Taxi</a>
+        <strong>✈️ Coimbatore Airport Taxi Enquiry:</strong><br>
+        Share your flight details, requested pickup time, destination and vehicle preference. Our team will check availability and confirm the pickup arrangement and fare before booking.<br><br>
+        <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Call 9894020156 for Booking Support</a>
       `;
     }
 
     if (query.includes('tariff') || query.includes('rate') || query.includes('price') || query.includes('cost') || query.includes('charge') || query.includes('local')) {
       return `
-        <strong>📊 Get Cabs Official Fare Card:</strong><br>
-        • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
-        • <strong>1 Hour Rental:</strong> Quote on request (includes 10 KM free, extra KM @ Quote on request).<br>
-        • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
-        
-        • <strong>One-way drops:</strong> Request a current route and vehicle-specific quote from Get Cabs. confirmed on enquiry.<br><br>
-        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Full Tariff Card</button>
+        <strong>📊 Get Cabs Fare Enquiry:</strong><br>
+        Published fares are currently under review. Share your pickup, destination, travel date, trip type and vehicle preference to receive a current quote. Driver allowance, minimum coverage, tolls, permits, parking and waiting terms will be clarified before booking.<br><br>
+        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Fare Enquiry Details</button>
       `;
     }
 
     if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
       return `
-        <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
-        • <strong>Annur / Isha Yoga:</strong> Quote on request (30-33 KM)<br>
-        • <strong>Mettupalayam:</strong> Quote on request (37 KM)<br>
-        • <strong>Pollachi:</strong> Quote on request (43 KM)<br>
-        • <strong>Tiruppur / Palakkad:</strong> Quote on request (52-55 KM)<br>
-        • <strong>Sathyamangalam:</strong> Quote on request (70 KM)<br>
-        • <strong>Erode:</strong> Quote on request (100 KM)<br>
-        • <strong>Palani:</strong> Quote on request (110 KM)<br><br>
-        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse All Fixed Routes</button>
+        <strong>🗺️ Popular Routes from Coimbatore:</strong><br>
+        Tell us your exact pickup and destination, travel date, trip type and preferred vehicle. Our team will confirm route suitability, availability and a trip-specific quote.<br><br>
+        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse Route Information</button>
       `;
     }
 
@@ -2164,22 +2148,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('contact') || query.includes('number') || query.includes('phone') || query.includes('call') || query.includes('book')) {
       return `
-        <strong>📞 Contact Get Cabs 24/7:</strong><br>
-        • <strong>Hotline:</strong> <a href="tel:9894020156" style="color:var(--brand-red); font-weight:800;">9894020156</a><br>
-        • <strong>WhatsApp:</strong> <a href="https://wa.me/919894020156" target="_blank" style="color:#25d366; font-weight:800;">Chat on WhatsApp</a><br>
-        • <strong>Office:</strong> Gandhipuram & Peelamedu Airport Rd, Coimbatore<br><br>
-        Call <strong>9894020156</strong> for 24/7 phone booking support. Our team will check cab availability and confirm pickup details.
+        <strong>📞 Contact Get Cabs:</strong><br>
+        • <strong>24/7 Phone Booking Support:</strong> <a href="tel:9894020156" style="color:var(--brand-red); font-weight:800;">9894020156</a><br>
+        • <strong>WhatsApp:</strong> <a href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer" style="color:#25d366; font-weight:800;">Chat on WhatsApp</a><br><br>
+        Our team will check vehicle availability and confirm pickup details for your enquiry.
       `;
     }
 
     // Default friendly response
     return `
       I am Get Cabs AI Assistant! I can tell you about:<br>
-      • <strong>Local City Taxi Services (Default AC enabled Mini & Sedan)</strong><br>
-      • <strong>One-way drop fares:</strong> Confirmed individually based on route and vehicle.<br>
-      • <strong>Day rentals:</strong> Package terms and applicable charges are confirmed in the written quote.<br>
-      • <strong>Hourly Rentals (Quote on request with 10 KM free)</strong><br><br>
-      Need a quick quote? Call <strong>9894020156</strong> or ask me a specific route!
+      • <strong>Local taxi enquiries:</strong> Ask our team about available vehicle options.<br>
+      • <strong>One-way and round trips:</strong> Fare basis and trip inclusions are confirmed in a written quote.<br>
+      • <strong>Hourly and day rentals:</strong> Package terms are confirmed for each enquiry.<br><br>
+      Need a quote? Call <strong>9894020156</strong> or share your route and travel date.
     `;
   }
 
