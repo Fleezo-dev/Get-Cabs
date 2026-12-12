@@ -33,7 +33,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Get Cabs | Taxi Service in Coimbatore - Local Taxi, Oneway Drops & Outstation Cabs</title>
   <meta name="description" content="Get Cabs provides 24/7 phone booking support for local rides, one-way drops, airport transfers and outstation travel from Coimbatore. Cab availability, pickup details and fares are confirmed by our team." />
-  <meta name="keywords" content="Get Cabs, call taxi in Coimbatore, Coimbatore taxi service, reliable call taxi in Coimbatore, outstation cab in Coimbatore, Kovai call taxi, Coimbatore drop taxi" />
+  <meta name="keywords" content="Get Cabs, call taxi in Coimbatore, Coimbatore taxi service, call taxi in Coimbatore, outstation cab in Coimbatore, Kovai call taxi, Coimbatore drop taxi" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="o_2aMGetzbdkGi5AT0RJJA2DILoTqZimKkNON715_3k" />
   <link rel="canonical" href="https://www.getcabs.in/" />
@@ -50,9 +50,9 @@
 
   <!-- Open Graph / Social Media Preview Tags -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Get Cabs: Reliable Local & Outstation Taxi Service in Coimbatore 2026" />
+  <meta property="og:title" content="Get Cabs: Local & Outstation Taxi Service in Coimbatore" />
   <meta property="og:description" content="24/7 phone booking support for Coimbatore local rides, airport transfers and outstation cab enquiries. Availability and fares are confirmed by our team." />
-  <meta property="og:image" content="./public/assets/images/dest-ooty.webp" />
+  <meta property="og:image" content="./assets/images/dest-ooty.webp" />
   <meta property="og:locale" content="en_IN" />
   <meta name="geo.region" content="IN-TN" />
   <meta name="geo.placename" content="Coimbatore" />
@@ -68,8 +68,8 @@
       "@id": "https://www.getcabs.in/#business",
       "name": "Get Cabs",
       "alternateName": ["Get Cabs Taxi Service 9894020156", "Get Cabs Kovai", "Get Cabs Tour Packages"],
-      "image": "https://www.getcabs.in/public/assets/images/dest-ooty.webp",
-      "logo": "https://www.getcabs.in/public/assets/images/dest-ooty.webp",
+      "image": "https://www.getcabs.in/assets/images/dest-ooty.webp",
+      "logo": "https://www.getcabs.in/assets/images/dest-ooty.webp",
       "description": "Coimbatore taxi booking service offering local city rides, one-way drops, outstation trips and airport transfers, with 24/7 phone booking support. Cab availability is confirmed by our team.",
       "telephone": "+919894020156",
       "email": "booking@getcabs.in",
@@ -235,7 +235,7 @@
   <div class="top-bar">
     <div class="container">
       <div class="top-contacts">
-        <a href="tel:+919894020156">📞 Call 24/7: <span class="phone-highlight">9894020156</span></a>
+        <a href="tel:+919894020156">📞 24/7 Phone Booking Support: <span class="phone-highlight">9894020156</span></a>
         <span>📍 Serving Coimbatore City, Airport CJB & Tamil Nadu</span>
         <span>📞 24/7 Phone Booking Support</span>
       </div>
@@ -319,7 +319,7 @@
     <div class="container">
       <div class="hero-header-text">
         <span class="badge" style="background:var(--brand-yellow); color:var(--brand-dark);">24/7 Phone Booking Support</span>
-        <h1>Get Cabs - <span>Safe, Affordable & On-Time</span> Rides</h1>
+        <h1>Get Cabs - <span>Local, Outstation & Airport</span> Taxi Service</h1>
         <p>Book local rides, one-way cabs, outstation trips and hourly rentals. Contact our team for a confirmed fare.</p>
       </div>
 
@@ -362,7 +362,7 @@
             <div class="form-grid-3" style="margin-top:16px;">
               <div class="field-group">
                 <label for="local-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="local-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="local-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
               <div class="field-group">
                 <label for="local-cab-type">🚗 Vehicle Type</label>
@@ -374,7 +374,7 @@
                 </select>
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Local Taxi Now</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request Local Taxi</button>
               </div>
             </div>
 
@@ -390,7 +390,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -416,7 +416,7 @@
             <div class="form-grid-3" style="margin-top:16px;">
               <div class="field-group">
                 <label for="oneway-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="oneway-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="oneway-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
               <div class="field-group">
                 <label for="oneway-cab-type">🚗 Cab Choice</label>
@@ -428,14 +428,14 @@
                 </select>
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Oneway Cab</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request One-Way Quote</button>
               </div>
             </div>
 
             <div class="booking-summary-bar">
               <div class="summary-info">
-                <span>🏷️ Pay One-Way Fare Only</span>
-                <span>• Auto Hill Charges Detection</span>
+                <span>🏷️ One-Way Trip Enquiry</span>
+                <span>• Hill-route details confirmed in quote</span>
                 <span>• Route-specific fare confirmed before booking</span>
               </div>
               <div>
@@ -444,7 +444,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -472,7 +472,7 @@
               <div class="field-group">
                 <label for="outstation-is-hills">⛰️ Hill Station Route</label>
                 <select class="input-ctrl" id="outstation-is-hills">
-                  <option value="no" selected>Auto-Detect / Plain Route</option>
+                  <option value="no" selected>Plain Route / Not a Hill Route</option>
                   <option value="yes">Yes - Hill Station Route</option>
                 </select>
               </div>
@@ -481,7 +481,7 @@
             <div class="form-grid-3" style="margin-top:16px;">
               <div class="field-group">
                 <label for="outstation-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="outstation-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="outstation-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
               <div class="field-group">
                 <label for="outstation-cab-type">🚗 Vehicle Class</label>
@@ -493,14 +493,14 @@
                 </select>
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Outstation Round Trip</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request Round-Trip Quote</button>
               </div>
             </div>
 
             <div class="booking-summary-bar">
               <div class="summary-info">
                 <span>🛣️ Total Up & Down Round Trip</span>
-                <span>• Auto Hill Charges Applied</span>
+                <span>• Hill-route details confirmed in quote</span>
               </div>
               <div>
                 <span>Fare quote: </span>
@@ -508,7 +508,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -520,15 +520,15 @@
               <div class="field-group">
                 <label for="hourly-pkg-select">⏱️ Select Rental Duration</label>
                 <select class="input-ctrl" id="hourly-pkg-select">
-                  <option value="1">1 Hour Rental (10 KM Package)</option>
-                  <option value="2">2 Hours Rental (20 KM Package)</option>
-                  <option value="3">3 Hours Rental (30 KM Package)</option>
-                  <option value="4">4 Hours Rental (40 KM Package)</option>
-                  <option value="5">5 Hours Rental (50 KM Package)</option>
-                  <option value="6">6 Hours Rental (60 KM Package)</option>
-                  <option value="8">8 Hours Rental (80 KM Package)</option>
-                  <option value="10" selected>10 Hours Rental (100 KM Package)</option>
-                  <option value="12">12 Hours Rental (120 KM Package)</option>
+                  <option value="1">1 Hour Rental</option>
+                  <option value="2">2 Hours Rental</option>
+                  <option value="3">3 Hours Rental</option>
+                  <option value="4">4 Hours Rental</option>
+                  <option value="5">5 Hours Rental</option>
+                  <option value="6">6 Hours Rental</option>
+                  <option value="8">8 Hours Rental</option>
+                  <option value="10" selected>10 Hours Rental</option>
+                  <option value="12">12 Hours Rental</option>
                 </select>
               </div>
               <div class="field-group">
@@ -541,7 +541,7 @@
               </div>
               <div class="field-group">
                 <label for="hourly-phone">📱 Mobile Number</label>
-                <input type="tel" class="input-ctrl" data-field="phone" id="hourly-phone" placeholder="Your 10-digit mobile number" required />
+                <input type="tel" class="input-ctrl" data-field="phone" id="hourly-phone" placeholder="Your 10-digit mobile number"  inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required />
               </div>
             </div>
 
@@ -560,7 +560,7 @@
                 <input type="text" class="input-ctrl" id="hourly-instructions" placeholder="e.g. Shopping stops in RS Puram" />
               </div>
               <div class="field-group">
-                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Book Hourly Rental</button>
+                <button type="submit" class="btn btn-red" style="height:46px; width:100%;">Request Hourly Quote</button>
               </div>
             </div>
 
@@ -575,7 +575,7 @@
               </div>
             </div>
             <p style="font-size:0.8rem; color:#64748b; margin-top:8px; text-align:right;">
-              *Toll plaza charges, parking fees, and interstate entry permits are extra at actuals where applicable.
+              Any toll, parking or permit charges will be listed in your quote as included or payable separately.
             </p>
           </form>
         </div>
@@ -601,7 +601,7 @@
         </div>
         <div class="trust-item reveal delay-4">
           <span>👨‍✈️</span>
-          <span>Verified Local Professional Drivers</span>
+          <span>Driver & Vehicle Information</span>
         </div>
       </div>
     </div>
@@ -693,8 +693,8 @@
     <div class="container">
       <div class="section-title-wrap reveal">
         <span class="badge">Why Get Cabs</span>
-        <h2 class="section-title">Coimbatore’s Most Trusted <span>Cab Service</span></h2>
-        <p class="section-desc">Experience prompt pickup, courteous drivers, and uncompromised safety every trip.</p>
+        <h2 class="section-title">Local & Outstation <span>Taxi Service in Coimbatore</span></h2>
+        <p class="section-desc">Share your trip details and our team will check vehicle availability, confirm pickup arrangements and provide the applicable fare before booking.</p>
       </div>
 
       <div class="features-4-grid">
@@ -718,7 +718,7 @@
 
         <div class="feature-box reveal delay-4">
           <div class="feature-icon-circle">🧼</div>
-          <h3>Sanitised Comfort Cabs</h3>
+          <h3>Vehicle Options for Your Trip</h3>
           <p>Ask our team about the available vehicle options and amenities when requesting your trip quote.</p>
         </div>
       </div>
@@ -776,7 +776,7 @@
 
         <div class="comparison-cta-box">
           <div class="comparison-cta-text">
-            <h3>Looking for a Reliable Taxi in Coimbatore? Try Get Cabs Today!</h3>
+            <h3>Need a Taxi in Coimbatore? Contact Get Cabs</h3>
             <p>Contact our team to check vehicle availability and receive the applicable fare and trip terms before booking.</p>
           </div>
           <a href="tel:+919894020156" class="btn btn-red" style="padding:14px 28px; font-size:1.05rem;">
@@ -807,21 +807,21 @@
         <div class="service-item-card reveal delay-2">
           <div style="font-size:2.5rem;">🚉</div>
           <h3>Railway Station Transfers</h3>
-          <p>Direct cab pickups from Coimbatore Junction (CBE), Podanur, and Singanallur railway stations.</p>
+          <p>Share your pickup or drop details for Coimbatore Junction (CBE), Podanur or Singanallur. Our team will confirm vehicle availability and timing.</p>
           <a href="#booking-form-section" style="color:var(--brand-red); font-weight:800;">Book Station Taxi →</a>
         </div>
 
         <div class="service-item-card reveal delay-3">
           <div style="font-size:2.5rem;">🚘</div>
           <h3>Hourly Local Rentals</h3>
-          <p>Hire a cab for 2, 4, 8, or 12 hours with flexible mileage packages for shopping, doctor visits, and business meetings.</p>
+          <p>Request an hourly cab for local errands, shopping, appointments or business travel. Duration, coverage and fare are confirmed in your quote.</p>
           <a href="#booking-form-section" style="color:var(--brand-red); font-weight:800;">Book Hourly Package →</a>
         </div>
 
         <div class="service-item-card reveal delay-4">
           <div style="font-size:2.5rem;">🏢</div>
-          <h3>Corporate Fleet Travel</h3>
-          <p>Monthly cab rentals, executive sedans, and corporate account management with GST invoicing for companies.</p>
+          <h3>Business Travel Enquiries</h3>
+          <p>Share your business travel requirements and our team will confirm whether suitable vehicle options are available.</p>
           <a href="tel:+919894020156" style="color:var(--brand-red); font-weight:800;">Call 9894020156 →</a>
         </div>
       </div>
@@ -835,10 +835,10 @@
         <div class="info-content reveal">
           <span class="badge" style="background:var(--brand-yellow); color:var(--brand-dark);">Local Taxi Coverage</span>
           <h2>Get Cabs Across <span>All Coimbatore Areas</span></h2>
-          <p>Whether you need a quick cab in Gandhipuram, RS Puram, Peelamedu, Saravanampatti, Singanallur, Ukkadam, Thudiyalur, or Kovaipudur, Get Cabs is always minutes away.</p>
+          <p>Get Cabs accepts taxi enquiries for Gandhipuram, RS Puram, Peelamedu, Saravanampatti, Singanallur, Ukkadam, Thudiyalur and Kovaipudur. Pickup availability and timing are confirmed for each trip.</p>
           
           <ul class="info-checklist">
-            <li>24x7 Airport CJB Terminal Pickups & Drop-offs</li>
+            <li>Airport CJB pickup and drop enquiries; availability and timing are confirmed for each trip.</li>
             <li>Coimbatore Junction Railway Station Taxi Counter Pickup</li>
             <li>IT Corridor & TIDEL Park Saravanampatti Commutes</li>
             <li>Ooty, Kodaikanal, Valparai & Isha Yoga Center Hill Trips</li>
@@ -851,7 +851,7 @@
 
         <div class="info-image-wrap reveal delay-2">
           <img 
-            src="./public/assets/images/coimbatore-local-cab.webp" width="600" height="400" loading="lazy" 
+            src="./assets/images/coimbatore-local-cab.webp" width="600" height="400" loading="lazy" 
             alt="Coimbatore Local & Adiyogi Cab Get Cabs" 
             referrerpolicy="no-referrer"
             onerror="window.handleImgError(this, 'Coimbatore & Adiyogi Shiva');"
@@ -885,7 +885,7 @@
 
         <div class="review-card reveal delay-2">
           <div class="review-stars">★★★★★</div>
-          <p class="review-text">"We took an Innova for an Ooty family trip from Coimbatore. Fixed tariff, clean car, and driver Karthik knew all the hill curves safely. Highest recommendation!"</p>
+          <p class="review-text">"We took an Innova for an Ooty family trip from Coimbatore. Driver Karthik knew all the hill curves. Highest recommendation!"</p>
           <div class="reviewer-meta">
             <div class="reviewer-avatar">P</div>
             <div class="reviewer-details">
@@ -916,14 +916,14 @@
       <div class="section-title-wrap reveal">
         <span class="badge" style="background:var(--brand-yellow); color:var(--brand-dark);">Holiday & Sightseeing</span>
         <h2 class="section-title">Popular Tour Packages <span>from Coimbatore</span></h2>
-        <p class="section-desc">Handcrafted outstation tour packages with on-the-way sightseeing, temple & river stops, road curve advice, hygienic dining hubs, and fixed vehicle pricing.</p>
+        <p class="section-desc">Explore outstation destinations with sightseeing ideas and trip-specific fare quotes. Vehicle availability and applicable trip inclusions are confirmed before booking.</p>
       </div>
 
       <div class="tour-packages-grid" id="homepage-packages-grid">
         <!-- Package 1: Ooty, Coonoor & Kotagiri -->
         <div class="tour-package-card reveal delay-1">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-ooty.webp" width="400" height="250" loading="lazy" alt="Ooty Coonoor Kotagiri Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Ooty Coonoor Nilgiris Tour');" />
+            <img src="./assets/images/dest-ooty.webp" width="400" height="250" loading="lazy" alt="Ooty Coonoor Kotagiri Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Ooty Coonoor Nilgiris Tour');" />
             <span class="package-badge-category">Nilgiris Hill Special</span>
             <span class="package-duration-pill">⏱️ Full Day / 2 Days</span>
           </div>
@@ -938,7 +938,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-nilgiris.html" class="package-view-btn" aria-label="View details for Ooty, Coonoor and Kotagiri Tour Package">View Details →</a>
@@ -949,7 +949,7 @@
         <!-- Package 2: Munnar -->
         <div class="tour-package-card reveal delay-2">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-munnar.webp" width="400" height="250" loading="lazy" alt="Munnar Tea Hills Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Munnar Tea Hills Tour');" />
+            <img src="./assets/images/dest-munnar.webp" width="400" height="250" loading="lazy" alt="Munnar Tea Hills Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Munnar Tea Hills Tour');" />
             <span class="package-badge-category">Tea Hills & Waterfalls</span>
             <span class="package-duration-pill">⏱️ 2 Days / 1 Night</span>
           </div>
@@ -964,7 +964,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-munnar.html" class="package-view-btn" aria-label="View details for Munnar Tea Hills and Waterfalls Tour">View Details →</a>
@@ -975,7 +975,7 @@
         <!-- Package 3: Kodaikanal -->
         <div class="tour-package-card reveal delay-3">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-kodaikanal.webp" width="400" height="250" loading="lazy" alt="Kodaikanal Lake Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Kodaikanal Lake & Hills');" />
+            <img src="./assets/images/dest-kodaikanal.webp" width="400" height="250" loading="lazy" alt="Kodaikanal Lake Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Kodaikanal Lake & Hills');" />
             <span class="package-badge-category">Princess of Hills</span>
             <span class="package-duration-pill">⏱️ Full Day / 2 Days</span>
           </div>
@@ -990,7 +990,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-kodaikanal.html" class="package-view-btn" aria-label="View details for Kodaikanal Lake and Mountain Peak Tour">View Details →</a>
@@ -1001,7 +1001,7 @@
         <!-- Package 4: Yercaud -->
         <div class="tour-package-card reveal delay-1">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-coonoor.webp" width="400" height="250" loading="lazy" alt="Yercaud Shevaroy Hills Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Yercaud Shevaroy Hills');" />
+            <img src="./assets/images/dest-coonoor.webp" width="400" height="250" loading="lazy" alt="Yercaud Shevaroy Hills Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Yercaud Shevaroy Hills');" />
             <span class="package-badge-category">Weekend Hill Gateway</span>
             <span class="package-duration-pill">⏱️ Full Day Tour</span>
           </div>
@@ -1016,7 +1016,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-yercaud.html" class="package-view-btn" aria-label="View details for Yercaud Shevaroy Hills Tour">View Details →</a>
@@ -1027,7 +1027,7 @@
         <!-- Package 5: Isha Yoga & Vellingiri Hills -->
         <div class="tour-package-card reveal delay-2">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-adiyogi.webp" width="400" height="250" loading="lazy" alt="Isha Yoga Adiyogi Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Adiyogi Isha Yoga');" />
+            <img src="./assets/images/dest-adiyogi.webp" width="400" height="250" loading="lazy" alt="Isha Yoga Adiyogi Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Adiyogi Isha Yoga');" />
             <span class="package-badge-category">Spiritual & Wellness</span>
             <span class="package-duration-pill">⏱️ Half Day / Full Day</span>
           </div>
@@ -1042,7 +1042,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-isha-yoga.html" class="package-view-btn" aria-label="View details for Isha Yoga Center and Vellingiri Tour">View Details →</a>
@@ -1053,7 +1053,7 @@
         <!-- Package 6: Kerala Coastal & Beach Special -->
         <div class="tour-package-card reveal delay-3">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-wayanad.webp" width="400" height="250" loading="lazy" alt="Kerala Cherai Alleppey Beach Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Kerala Beach & Backwaters');" />
+            <img src="./assets/images/dest-wayanad.webp" width="400" height="250" loading="lazy" alt="Kerala Cherai Alleppey Beach Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Kerala Beach & Backwaters');" />
             <span class="package-badge-category">Beaches & Backwaters</span>
             <span class="package-duration-pill">⏱️ 2 Days / 1 Night</span>
           </div>
@@ -1068,7 +1068,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-kerala-coastal.html" class="package-view-btn" aria-label="View details for Kerala Coastal and Beach Special Tour">View Details →</a>
@@ -1079,7 +1079,7 @@
         <!-- Package 7: Pilgrimage & Heritage Special -->
         <div class="tour-package-card reveal delay-1">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-madurai.webp" width="400" height="250" loading="lazy" alt="Guruvayur Madurai Trichy Temple Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Guruvayur Madurai Pilgrimage');" />
+            <img src="./assets/images/dest-madurai.webp" width="400" height="250" loading="lazy" alt="Guruvayur Madurai Trichy Temple Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Guruvayur Madurai Pilgrimage');" />
             <span class="package-badge-category">Heritage Pilgrimage</span>
             <span class="package-duration-pill">⏱️ 2 Days / 1 Night</span>
           </div>
@@ -1094,7 +1094,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-pilgrimage.html" class="package-view-btn" aria-label="View details for Guruvayur, Madurai and Trichy Pilgrimage Tour">View Details →</a>
@@ -1105,7 +1105,7 @@
         <!-- Package 8: Kanyakumari Sunrise Tour -->
         <div class="tour-package-card reveal delay-2">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-mysore.webp" width="400" height="250" loading="lazy" alt="Kanyakumari Sunrise Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Kanyakumari Sunrise Tour');" />
+            <img src="./assets/images/dest-mysore.webp" width="400" height="250" loading="lazy" alt="Kanyakumari Sunrise Cab Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Kanyakumari Sunrise Tour');" />
             <span class="package-badge-category">Southern Coast Special</span>
             <span class="package-duration-pill">⏱️ 2 Days / 1 Night</span>
           </div>
@@ -1120,7 +1120,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-kanyakumari.html" class="package-view-btn" aria-label="View details for Kanyakumari Sunrise and Coastal Tour">View Details →</a>
@@ -1131,7 +1131,7 @@
         <!-- Package 9: Wildlife & Safari Adventure -->
         <div class="tour-package-card reveal delay-3">
           <div class="package-img-wrap">
-            <img src="./public/assets/images/dest-valparai.webp" width="400" height="250" loading="lazy" alt="Mudumalai Wayanad Calicut Safari Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Mudumalai Wayanad Safari');" />
+            <img src="./assets/images/dest-valparai.webp" width="400" height="250" loading="lazy" alt="Mudumalai Wayanad Calicut Safari Tour" referrerpolicy="no-referrer" onerror="window.handleImgError(this, 'Mudumalai Wayanad Safari');" />
             <span class="package-badge-category">Wildlife & Safari</span>
             <span class="package-duration-pill">⏱️ 2 Days / 1 Night</span>
           </div>
@@ -1146,7 +1146,7 @@
             </ul>
             <div class="package-footer-bar">
               <div class="package-price-wrap">
-                <span class="package-price-label">Starting Tariff</span>
+                <span class="package-price-label">Fare Quote</span>
                 <span class="package-price-val">Request quote</span>
               </div>
               <a href="./tour-wildlife-safari.html" class="package-view-btn" aria-label="View details for Mudumalai and Wayanad Safari Tour">View Details →</a>
@@ -1171,7 +1171,7 @@
         <article class="blog-card reveal delay-1">
           <div class="blog-img-box">
             <img 
-              src="./public/assets/images/blog-ooty.webp" width="400" height="250" loading="lazy" 
+              src="./assets/images/blog-ooty.webp" width="400" height="250" loading="lazy" 
               alt="Coimbatore to Ooty Cab Travel Guide"
               referrerpolicy="no-referrer"
               onerror="window.handleImgError(this, 'Ooty Travel Guide');"
@@ -1199,7 +1199,7 @@
         <article class="blog-card reveal delay-2">
           <div class="blog-img-box">
             <img 
-              src="./public/assets/images/blog-tips.webp" width="400" height="250" loading="lazy" 
+              src="./assets/images/blog-tips.webp" width="400" height="250" loading="lazy" 
               alt="Coimbatore Airport Taxi Booking"
               referrerpolicy="no-referrer"
               onerror="window.handleImgError(this, 'Airport Taxi Guide');"
@@ -1227,7 +1227,7 @@
         <article class="blog-card reveal delay-3">
           <div class="blog-img-box">
             <img 
-              src="./public/assets/images/fleet-sedan.webp" width="400" height="250" loading="lazy" 
+              src="./assets/images/fleet-sedan.webp" width="400" height="250" loading="lazy" 
               alt="Oneway Cabs vs Round Trip"
               referrerpolicy="no-referrer"
               onerror="window.handleImgError(this, 'Oneway Cabs Guide');"
@@ -1242,7 +1242,7 @@
             </div>
             <h3 class="blog-card-title"><a href="./blog-oneway-vs-round.html" style="color:inherit; text-decoration:none;">One-Way Cabs vs Round-Trip Travel: Choosing the Right Trip</a></h3>
             <p class="blog-excerpt">
-              Why pay return kilometer charges when staying in Chennai, Tirupur, or Erode? Compare Oneway fixed billing against traditional daily taxi rentals.
+              Compare one-way and round-trip travel options, and learn which trip details are needed for a current vehicle-specific quote.
             </p>
             <a href="./blog-oneway-vs-round.html" class="blog-read-btn" aria-label="Read full article on Oneway Cabs vs Round Trip Travel">
               <span>Read Full Article</span>
@@ -1255,7 +1255,7 @@
         <article class="blog-card reveal delay-4">
           <div class="blog-img-box">
             <img 
-              src="./public/assets/images/blog-valparai.webp" width="400" height="250" loading="lazy" 
+              src="./assets/images/blog-valparai.webp" width="400" height="250" loading="lazy" 
               alt="Scenic Hill Drives from Coimbatore"
               referrerpolicy="no-referrer"
               onerror="window.handleImgError(this, 'Valparai Hill Drives');"
@@ -1384,7 +1384,7 @@
             <span>GET <span style="color:var(--brand-yellow)">CABS</span></span>
           </a>
           <p style="margin-top:14px; line-height:1.7;">
-            Get Cabs is Coimbatore’s reliable taxi service offering Local Rides, Oneway Intercity Cabs, Outstation Trips, and Hourly Rental Packages.
+            Get Cabs supports local rides, one-way intercity journeys, outstation trips and hourly rental enquiries from Coimbatore. Vehicle availability and fares are confirmed before booking.
           </p>
         </div>
 
@@ -1413,7 +1413,7 @@
           <p style="margin-bottom:8px;">📍 <strong>Service Area:</strong> Coimbatore City, Airport and outstation destinations</p>
           <p style="margin-bottom:8px;">📞 24/7 Hotline: <a href="tel:+919894020156" style="color:var(--brand-yellow); font-weight:800;">9894020156</a></p>
           <p style="margin-bottom:8px;">✉️ Email: <a href="mailto:booking@getcabs.in" style="color:#cbd5e1;">booking@getcabs.in</a></p>
-          <p style="margin-bottom:8px;">🕒 Operating Hours: 24 Hours / 7 Days</p>
+          <p style="margin-bottom:8px;">🕒 </p>
         </div>
       </div>
 
@@ -1436,21 +1436,21 @@
     <div class="modal-content-card">
       <button class="modal-close-btn" id="modal-close">✕</button>
       <div style="font-size:3.2rem; margin-bottom:8px;">🚕</div>
-      <h3 style="font-size:1.6rem; font-weight:900; color:var(--brand-dark);">Get Cabs Reservation Received!</h3>
+      <h3 style="font-size:1.6rem; font-weight:900; color:var(--brand-dark);">Review Your Trip Enquiry</h3>
       <p style="color:var(--text-muted); font-size:0.95rem;">
-        Thank you for choosing Get Cabs.
+        Review your trip details below. You can send this enquiry to Get Cabs on WhatsApp or call our team for booking support.
       </p>
 
-      <div id="modal-details-body">
+      <div id="modal-details-body" aria-live="polite">
         <!-- Dynamic Content Injected via script.js -->
       </div>
 
       <div id="modal-actions" style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-        <a id="modal-whatsapp-btn" href="https://wa.me/919894020156" target="_blank" class="btn" style="background:#25D366; color:#ffffff; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px; font-size:1.05rem;">
+        <a id="modal-whatsapp-btn" href="https://wa.me/919894020156" target="_blank" rel="noopener" class="btn" style="background:#25D366; color:#ffffff; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px; font-size:1.05rem;">
           💬 Share Booking Details on WhatsApp
         </a>
         <a id="modal-call-btn" href="tel:+919894020156" class="btn btn-red" style="font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px; font-size:1.05rem;">
-          📞 Call Now to Confirm (9894020156)
+          📞 Call Get Cabs (9894020156)
         </a>
       </div>
     </div>
@@ -1476,7 +1476,7 @@
     <div class="spinning-call-wrapper" title="Call Get Cabs 9894020156">
       <svg viewBox="0 0 100 100" class="spinning-text-svg">
         <path id="spinPath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
-        <text><textPath href="#spinPath">• CALL NOW • GET CABS • 9894020156 • 24x7 TAXI </textPath></text>
+        <text><textPath href="#spinPath">• CALL NOW • GET CABS • 9894020156 • 24/7 PHONE SUPPORT </textPath></text>
       </svg>
       <a href="tel:+919894020156" class="inner-call-btn" aria-label="Call 9894020156">
         📞

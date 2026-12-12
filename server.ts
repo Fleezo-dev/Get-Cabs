@@ -1,6 +1,5 @@
 import express from "express";
 import path from "path";
-import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
@@ -8,13 +7,10 @@ import { getCabsTariffs } from "./src/pricing/getcabs-tariffs";
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const app = express();
 const PORT = 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
 // Lazy-init Gemini Client
 let genAIClient: GoogleGenAI | null = null;
@@ -125,9 +121,13 @@ app.get("/api/tariffs/status", (_req, res) => {
 // AI Chatbot Assistant API with Gemini & Google Search Grounding
 app.post("/api/chat", async (req, res) => {
   try {
-    const { message, history } = req.body;
-    if (!message || typeof message !== "string") {
+    const { message, history } = req.body ?? {};
+    if (typeof message !== "string" || !message.trim()) {
       res.status(400).json({ error: "Message is required" });
+      return;
+    }
+    if (message.length > 1500) {
+      res.status(413).json({ error: "Message is too long. Please keep it under 1,500 characters." });
       return;
     }
 
@@ -154,12 +154,16 @@ Keep replies concise, helpful, and clear. Always include [Call / WhatsApp 989402
     // Prepare contents
     const contents: any[] = [];
     if (Array.isArray(history) && history.length > 0) {
+      // Accept only plain-text user/model turns. Never forward arbitrary roles or
+      // caller-supplied multimodal/tool parts into the model request.
       for (const h of history.slice(-8)) {
-        if (h.role && h.parts) {
-          contents.push({
-            role: h.role === 'assistant' ? 'model' : h.role,
-            parts: h.parts
-          });
+        if (!h || (h.role !== "user" && h.role !== "model") || !Array.isArray(h.parts)) continue;
+        const textParts = h.parts
+          .filter((part: any) => part && typeof part.text === "string")
+          .map((part: any) => ({ text: part.text.slice(0, 1500) }))
+          .filter((part: { text: string }) => part.text.trim().length > 0);
+        if (textParts.length > 0) {
+          contents.push({ role: h.role, parts: textParts });
         }
       }
     }

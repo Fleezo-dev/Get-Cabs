@@ -125,12 +125,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   updateAllEstimates();
 
-  // 4. Booking Submission & Modal Popup
+  // 4. Booking enquiry review and WhatsApp hand-off.
   const forms = [
     { id: 'form-local', type: 'Local Ride' },
-    { id: 'form-oneway', type: 'Oneway Ride' },
-    { id: 'form-outstation', type: 'Outstation Travel' },
-    { id: 'form-hourly', type: 'Hourly Package Rental' }
+    { id: 'form-oneway', type: 'One-Way Trip' },
+    { id: 'form-outstation', type: 'Outstation Round Trip' },
+    { id: 'form-hourly', type: 'Hourly Rental' }
   ];
 
   const modalOverlay = document.getElementById('booking-modal');
@@ -139,86 +139,116 @@ document.addEventListener('DOMContentLoaded', function () {
 
   forms.forEach(item => {
     const formEl = document.getElementById(item.id);
-    if (formEl) {
-      formEl.addEventListener('submit', function (e) {
-        e.preventDefault();
+    if (!formEl) return;
 
-        // Extract values dynamically
-        let pickup = formEl.querySelector('[data-field="pickup"]')?.value || 'Coimbatore Gandhipuram';
-        let drop = formEl.querySelector('[data-field="drop"]')?.value || 'Coimbatore Airport CJB';
-        let date = formEl.querySelector('[data-field="date"]')?.value || 'Today';
-        let time = formEl.querySelector('[data-field="time"]')?.value || 'Immediate';
-        let phone = formEl.querySelector('[data-field="phone"]')?.value || '9894020156';
-        let fare = 'Fare to be confirmed by Get Cabs';
-
-        if (modalDetails) {
-          // Build the booking summary with DOM nodes and textContent.
-          // Customer-entered locations and contact details must never be parsed as HTML.
-          const summary = document.createElement('div');
-          summary.style.cssText = 'text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;';
-
-          const addSummaryRow = (label, value, emphasize = false) => {
-            const row = document.createElement('p');
-            row.style.marginBottom = '6px';
-            const heading = document.createElement('strong');
-            heading.textContent = label + ': ';
-            const content = document.createElement('span');
-            content.textContent = value;
-            if (emphasize) content.style.cssText = 'color:#d90429; font-weight:700;';
-            row.append(heading, content);
-            summary.appendChild(row);
-          };
-
-          addSummaryRow('Booking Type', item.type, true);
-          addSummaryRow('Pickup Location', pickup);
-          addSummaryRow('Drop Location / Destination', drop);
-          addSummaryRow('Date & Time', `${date} at ${time}`);
-          addSummaryRow('Customer Phone', phone);
-          addSummaryRow('Fare', fare, true);
-
-          const notice = document.createElement('p');
-          notice.style.cssText = 'font-size:0.875rem; color:#065f46; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;';
-          notice.textContent = 'This is a booking enquiry, not a confirmed booking. Send the request on WhatsApp and our team will contact you to confirm cab availability, pickup details and fare. For phone booking support, call 9894020156.';
-          modalDetails.replaceChildren(summary, notice);
-
-          // Dynamic WhatsApp link with formatted booking message
-          const waMsg = encodeURIComponent(
-            `*🚕 GET CABS - BOOKING REQUEST*\n\n` +
-            `• *Booking Type:* ${item.type}\n` +
-            `• *Pickup:* ${pickup}\n` +
-            `• *Drop:* ${drop}\n` +
-            `• *Date & Time:* ${date} ${time !== 'Immediate' ? 'at ' + time : ''}\n` +
-            `• *Phone:* ${phone}\n` +
-            `• *Fare:* To be confirmed by Get Cabs\n\n` +
-            `Please check cab availability and confirm my booking details and fare.`
-          );
-          const waBtn = document.getElementById('modal-whatsapp-btn');
-          if (waBtn) {
-            waBtn.href = `https://wa.me/919894020156?text=${waMsg}`;
-          }
-
-          // Trigger Google Ads & Analytics conversion event
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', {
-              event_category: 'Cab Booking',
-              event_label: item.type,
-              value: parseInt((fare || '').replace(/\D/g, '')) || 0,
-              currency: 'INR'
-            });
-            window.gtag('event', 'conversion', {
-              send_to: 'AW-18362358549'
-            });
-          }
-        }
-
-        if (modalOverlay) {
-          modalOverlay.classList.add('active');
-        }
-      });
+    if (item.id === 'form-outstation') {
+      const startDateInput = document.getElementById('outstation-start-date');
+      const returnDateInput = document.getElementById('outstation-return-date');
+      const clearReturnDateError = () => returnDateInput?.setCustomValidity('');
+      returnDateInput?.addEventListener('input', clearReturnDateError);
+      startDateInput?.addEventListener('change', clearReturnDateError);
     }
+
+    formEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!formEl.reportValidity()) return;
+
+      const pickup = formEl.querySelector('[data-field="pickup"]')?.value.trim() || '';
+      const drop = formEl.querySelector('[data-field="drop"]')?.value.trim() || '';
+      const travelDate = formEl.querySelector('[data-field="date"]')?.value || '';
+      const phone = formEl.querySelector('[data-field="phone"]')?.value.trim() || '';
+      const vehicleSelect = formEl.querySelector('select[id$="-cab-type"]');
+      const vehicle = vehicleSelect?.selectedOptions?.[0]?.textContent.trim() || '';
+      const extraDetails = [];
+
+      if (vehicle) extraDetails.push(['Vehicle', vehicle]);
+
+      if (item.id === 'form-outstation') {
+        const returnDate = document.getElementById('outstation-return-date')?.value || '';
+        const hillRoute = document.getElementById('outstation-is-hills')?.selectedOptions?.[0]?.textContent.trim() || '';
+        if (returnDate && travelDate && returnDate < travelDate.slice(0, 10)) {
+          const returnInput = document.getElementById('outstation-return-date');
+          if (returnInput) {
+            returnInput.setCustomValidity('Return date must be the same as or later than the start date.');
+            returnInput.reportValidity();
+          }
+          return;
+        }
+        if (returnDate) extraDetails.push(['Return Date', returnDate]);
+        if (hillRoute) extraDetails.push(['Hill Route', hillRoute]);
+      }
+
+      if (item.id === 'form-hourly') {
+        const duration = document.getElementById('hourly-pkg-select')?.selectedOptions?.[0]?.textContent.trim() || '';
+        const instructions = document.getElementById('hourly-instructions')?.value.trim() || '';
+        if (duration) extraDetails.push(['Rental Duration', duration]);
+        if (instructions) extraDetails.push(['Special Instructions', instructions]);
+      }
+
+      const fare = 'To be confirmed by Get Cabs';
+
+      if (modalDetails) {
+        const summary = document.createElement('div');
+        summary.style.cssText = 'text-align:left; background:#f9fafb; padding:18px; border-radius:10px; margin:16px 0; border:1px solid #e5e7eb; font-size:0.95rem;';
+
+        const addSummaryRow = (label, value, emphasize = false) => {
+          if (!value) return;
+          const row = document.createElement('p');
+          row.style.marginBottom = '6px';
+          const heading = document.createElement('strong');
+          heading.textContent = label + ': ';
+          const content = document.createElement('span');
+          content.textContent = value;
+          if (emphasize) content.style.cssText = 'color:#d90429; font-weight:700;';
+          row.append(heading, content);
+          summary.appendChild(row);
+        };
+
+        addSummaryRow('Trip Type', item.type, true);
+        addSummaryRow('Pickup Location', pickup);
+        addSummaryRow('Destination', drop);
+        addSummaryRow('Travel Date / Start Date & Time', travelDate);
+        addSummaryRow('Customer Mobile', phone);
+        extraDetails.forEach(([label, value]) => addSummaryRow(label, value));
+        addSummaryRow('Fare', fare, true);
+
+        const notice = document.createElement('p');
+        notice.style.cssText = 'font-size:0.875rem; color:#7c2d12; background:#fff7ed; padding:12px; border-radius:8px; font-weight:600;';
+        notice.textContent = 'This enquiry has not been sent and your trip is not booked yet. Tap “Share Booking Details on WhatsApp” to send these details to Get Cabs, or call 9894020156 for 24/7 phone booking support.';
+        modalDetails.replaceChildren(summary, notice);
+
+        const messageLines = [
+          '*🚕 GET CABS - TRIP ENQUIRY*',
+          '',
+          `• *Trip Type:* ${item.type}`,
+          pickup ? `• *Pickup:* ${pickup}` : '',
+          drop ? `• *Destination:* ${drop}` : '',
+          travelDate ? `• *Travel Date / Start:* ${travelDate}` : '',
+          `• *Mobile:* ${phone}`,
+          ...extraDetails.map(([label, value]) => `• *${label}:* ${value}`),
+          `• *Fare:* ${fare}`,
+          '',
+          'Please check vehicle availability and confirm the trip details and final fare. This is an enquiry, not a confirmed booking.'
+        ].filter(Boolean);
+        const waMsg = encodeURIComponent(messageLines.join('\n'));
+        const waBtn = document.getElementById('modal-whatsapp-btn');
+        if (waBtn) waBtn.href = `https://wa.me/919894020156?text=${waMsg}`;
+
+        // Opening the review modal is not a lead conversion. Phone/WhatsApp clicks
+        // are tracked separately after the customer chooses a contact action.
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'booking_enquiry_reviewed', {
+            event_category: 'Cab Booking',
+            event_label: item.type
+          });
+        }
+      }
+
+      if (modalOverlay) modalOverlay.classList.add('active');
+    });
   });
 
-  // Track Phone Calls & WhatsApp Clicks across all CTA buttons
+    // Track Phone Calls & WhatsApp Clicks across all CTA buttons
   document.addEventListener('click', function (e) {
     const target = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
     if (!target) return;
@@ -429,7 +459,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Ooty Hill Guide',
       date: 'July 2026',
       readTime: '5 min read',
-      img: './public/assets/images/blog-ooty.png',
+      img: './assets/images/blog-ooty.png',
       content: `
         <div class="blog-full-article">
           <div class="blog-hero-header">
@@ -440,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
 
-          <img src="./public/assets/images/blog-ooty.png" alt="Coimbatore to Ooty Cab Travel" class="blog-featured-img" onerror="this.onerror=null; this.src='./public/assets/images/dest-ooty.png';" />
+          <img src="./assets/images/blog-ooty.png" alt="Coimbatore to Ooty Cab Travel" class="blog-featured-img" onerror="this.onerror=null; this.src='./assets/images/dest-ooty.png';" />
 
           <p>Ooty, known as the <em>Queen of Hill Stations</em>, is located just 85 KM from Coimbatore city. Traveling by cab from Coimbatore to Ooty gives you the flexibility to enjoy breathtaking viewpoints along the Mettupalayam and Coonoor ghat road with 36 hairpin curves.</p>
 
@@ -475,35 +505,35 @@ document.addEventListener('DOMContentLoaded', function () {
       `
     },
     'airport-guide': {
-      title: 'Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry',
+      title: 'Coimbatore Airport Taxi Booking & Fare Enquiry',
       category: 'Airport Taxi',
       date: 'July 2026',
       readTime: '4 min read',
-      img: './public/assets/images/blog-tips.png',
+      img: './assets/images/blog-tips.png',
       content: `
         <div class="blog-full-article">
           <div class="blog-hero-header">
             <span class="blog-tag-badge" style="position:static; display:inline-block; margin-bottom:12px;">Airport Taxi</span>
-            <h1>Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry</h1>
+            <h1>Coimbatore Airport Taxi Booking & Fare Enquiry</h1>
             <div class="blog-meta-info" style="font-size:0.9rem;">
-              <span>📅 July 2026</span> • <span>⏱️ 4 min read</span> • <span>✍️ Get Cabs Dispatch Desk</span>
+              <span>📅 July 2026</span> • <span>⏱️ 4 min read</span> • <span>✍️ Get Cabs</span>
             </div>
           </div>
 
-          <img src="./public/assets/images/blog-tips.png" alt="Coimbatore Airport Taxi Service" class="blog-featured-img" onerror="this.onerror=null; this.src='./public/assets/images/dest-ooty.png';" />
+          <img src="./assets/images/blog-tips.png" alt="Coimbatore Airport Taxi Service" class="blog-featured-img" onerror="this.onerror=null; this.src='./assets/images/dest-ooty.png';" />
 
-          <p>Coimbatore International Airport (CJB) located in Peelamedu connects thousands of business and leisure travelers daily. Getting a reliable taxi with zero surge pricing is crucial for early morning or late night flights.</p>
+          <p>Coimbatore International Airport (CJB) serves business and leisure travellers. Share your pickup time, destination and vehicle preference with Get Cabs to request an airport transfer quote.</p>
 
           <h3>Why Choose Get Cabs for Airport Transfers?</h3>
           <ul style="margin-left:20px; line-height:1.8;">
-            <li><strong>10-Minute Instant Dispatch:</strong> Our cabs are stationed near Peelamedu, Hopes College, Gandhipuram, and RS Puram.</li>
-            <li><strong>Zero Surge Fees:</strong> Unlike app aggregators, Get Cabs confirms the applicable fare with customers before booking.</li>
-            <li><strong>Flight Delay Monitoring:</strong> Provide your flight number and our driver waits for you at the CJB arrival gate without extra waiting penalties.</li>
+            <li><strong>Availability check:</strong> Our team checks vehicle availability for your requested pickup time.</li>
+            <li><strong>Fare confirmation:</strong> The trip-specific fare and applicable inclusions are confirmed before booking.</li>
+            <li><strong>Flight details:</strong> Share your flight number and estimated arrival time when requesting an airport pickup.</li>
           </ul>
 
           <div class="blog-cta-banner">
-            <h3>Need an Immediate Airport Pickup or Drop?</h3>
-            <p style="margin-bottom:16px;">Call our 24/7 hotline <strong>9894020156</strong> for immediate vehicle assignment in under 10 minutes!</p>
+            <h3>Need an Airport Pickup or Drop?</h3>
+            <p style="margin-bottom:16px;">Call 9894020156 for 24/7 phone booking support. Vehicle availability and pickup arrangements are confirmed for each enquiry.</p>
             <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156 Now</a>
           </div>
         </div>
@@ -514,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Fare Hacks',
       date: 'July 2026',
       readTime: '6 min read',
-      img: './public/assets/images/fleet-sedan.png',
+      img: './assets/images/fleet-sedan.png',
       content: `
         <div class="blog-full-article">
           <div class="blog-hero-header">
@@ -525,7 +555,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
 
-          <img src="./public/assets/images/fleet-sedan.png" alt="Oneway Cabs Coimbatore" class="blog-featured-img" onerror="this.onerror=null; this.src='./public/assets/images/dest-ooty.png';" />
+          <img src="./assets/images/fleet-sedan.png" alt="Oneway Cabs Coimbatore" class="blog-featured-img" onerror="this.onerror=null; this.src='./assets/images/dest-ooty.png';" />
 
           <p>Outstation billing can vary by route and trip type. Get Cabs confirms the fare basis and any return-leg treatment in writing before booking.</p>
 
@@ -546,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Outstation Tours',
       date: 'July 2026',
       readTime: '5 min read',
-      img: './public/assets/images/blog-valparai.png',
+      img: './assets/images/blog-valparai.png',
       content: `
         <div class="blog-full-article">
           <div class="blog-hero-header">
@@ -557,7 +587,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
 
-          <img src="./public/assets/images/blog-valparai.png" alt="Hill Drives Outstation Cabs" class="blog-featured-img" onerror="this.onerror=null; this.src='./public/assets/images/dest-ooty.png';" />
+          <img src="./assets/images/blog-valparai.png" alt="Hill Drives Outstation Cabs" class="blog-featured-img" onerror="this.onerror=null; this.src='./assets/images/dest-ooty.png';" />
 
           <p>Coimbatore is surrounded by Western Ghats mountain destinations. Hiring an experienced hill station driver ensures comfort, safety, and smooth navigation through foggy hairpin bends.</p>
 
@@ -678,16 +708,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="contact-card-box">
             <h3 style="margin-top:0;">1. How fast can I get a cab in Coimbatore?</h3>
-            <p>Our cabs are stationed across Gandhipuram, Peelamedu, RS Puram, Saravanampatti, Singanallur, and Coimbatore Airport. Standard pickup time is 5 to 10 minutes!</p>
+            <p>Pickup time and vehicle availability depend on the requested location and time. Contact our team to check availability.</p>
 
             <h3>2. How are Oneway Intercity fares calculated?</h3>
             <p>One-way fare basis, any return-leg treatment and driver allowance are confirmed in the written quote before booking.</p>
 
             <h3>3. Are there extra night surge charges for city local rides?</h3>
-            <p>No! Get Cabs does NOT charge night surge multipliers for local city transfers in Coimbatore.</p>
+            <p>Contact our team for the current local fare and any applicable time-based terms before booking.</p>
 
             <h3>4. Can I book an Innova Crysta for an Ooty family trip?</h3>
-            <p>Yes! We specialize in Innova Crysta and Ertiga SUV hill station trips with experienced hill mountain drivers.</p>
+            <p>Ask our team about available vehicle options for your requested hill-station trip.</p>
 
             <h3>5. How do I book instantly?</h3>
             <p>Call our 24/7 hotline directly at <strong style="color:var(--brand-red);">9894020156</strong> or fill out the booking form on the main page.</p>
@@ -700,23 +730,23 @@ document.addEventListener('DOMContentLoaded', function () {
       content: `
         <div class="policy-doc">
           <h2>Contact Us - Get Cabs</h2>
-          <p>We are available 24 hours a day, 7 days a week to assist your travel needs.</p>
+          <p>Our phone line provides 24/7 booking support. Vehicle availability and trip arrangements are confirmed for each enquiry.</p>
 
           <div class="contact-info-list">
             <div class="contact-item">
               <div class="contact-icon">📞</div>
               <div>
-                <strong>24/7 Hotline</strong>
+                <strong>24/7 Phone Booking Support</strong>
                 <div style="font-size:1.1rem; color:var(--brand-red); font-weight:800; margin-top:2px;">9894020156</div>
-                <div style="font-size:0.8rem; color:var(--text-muted);">Instant Call Booking</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Call for booking support</div>
               </div>
             </div>
 
             <div class="contact-item">
               <div class="contact-icon">📍</div>
               <div>
-                <strong>Coimbatore Dispatch Office</strong>
-                <div style="font-size:0.9rem; margin-top:2px;">Gandhipuram Taxi Stand & Peelamedu Airport Rd, Coimbatore - 641001</div>
+                <strong>Service Area</strong>
+                <div style="font-size:0.9rem; margin-top:2px;">Coimbatore and outstation destinations</div>
               </div>
             </div>
 
@@ -732,14 +762,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="contact-card-box" style="margin-top:24px;">
             <h3>Send Direct Message / Query</h3>
-            <form id="direct-contact-form" onsubmit="event.preventDefault(); alert('Thank you! Get Cabs team will call you back at 9894020156 shortly.');">
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px;">
-                <input type="text" placeholder="Your Name" required style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; width:100%;" />
-                <input type="tel" placeholder="Your Phone Number" required style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; width:100%;" />
-              </div>
-              <textarea placeholder="Trip requirements or questions..." rows="4" required style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; width:100%; margin-bottom:12px;"></textarea>
-              <button type="submit" class="btn btn-red" style="padding:10px 24px;">Submit Direct Query</button>
-            </form>
+            <div class="direct-contact-form-note">Send your trip requirements through WhatsApp or call our 24/7 phone booking support.</div>
+              <p style="margin-top:12px;"><a class="btn btn-red" href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer">Send enquiry on WhatsApp</a></p>
           </div>
         </div>
       `
@@ -774,11 +798,11 @@ document.addEventListener('DOMContentLoaded', function () {
           <h2>Coimbatore Oneway Taxi Service</h2>
           <p>The fare basis and any return-leg treatment are explained in the written quote before booking.</p>
           <div class="policy-highlight-box">
-            🚕 All Oneway fares include vehicle rate and transparent per-KM billing with zero hidden extras.
+            🚕 One-way fare basis, driver allowance and any applicable extras are confirmed in the written quote.
           </div>
           <div style="margin-top:20px; text-align:center;">
-            <p>Use our main page Oneway Fare Calculator for live instant price estimates.</p>
-            <a href="tel:+919894020156" class="btn btn-red" style="padding:12px 28px; font-size:1rem; margin-top:10px; display:inline-block;">📞 Call 9894020156 for Instant Oneway Booking</a>
+            <p>Share your route, travel date and vehicle preference to request a current quote.</p>
+            <a href="tel:+919894020156" class="btn btn-red" style="padding:12px 28px; font-size:1rem; margin-top:10px; display:inline-block;">📞 Call 9894020156 for One-Way Booking Support</a>
           </div>
         </div>
       `
@@ -812,7 +836,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: 'Full Day / 2 Days',
       distance: '85 KM to Ooty (3 Hours Drive)',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-ooty.png',
+      img: './assets/images/dest-ooty.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -842,14 +866,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="guide-section-box">
             <h3>🛣️ Road Conditions, Curves & Hairpin Bends</h3>
-            <div class="road-bends-warning">
-              ⚠️ <strong>36 Hairpin Curves Warning:</strong> The Mettupalayam to Coonoor/Ooty ghat road features 36 sharp hairpin bends with steep gradient climbs.
-            </div>
+            <p class="road-bends-warning">Hill-road conditions, visibility and traffic can change with weather and local restrictions. Check current conditions before departure and allow extra travel time.</p>
             <p><strong>Driving Tips & Road Notes:</strong></p>
             <ul style="margin-left:20px; line-height:1.8;">
-              <li>Roads are freshly paved bitumen tar, equipped with convex safety mirrors and reflective cat-eyes.</li>
-              <li>Morning mist and afternoon fog are common around Wellington and Doddabetta Peak; all Get Cabs vehicles come equipped with high-intensity fog lamps.</li>
-              <li>Our drivers are veteran Nilgiris hill specialists trained in gear braking and mountain right-of-way courtesy.</li>
+              <li>Check current road and weather advisories before travelling through the hills.</li>
+              <li>Allow extra travel time in fog, rain or heavy traffic, and follow local traffic instructions.</li>
+              <li>Confirm vehicle availability and suitability for your route when requesting a quote.</li>
             </ul>
           </div>
 
@@ -911,24 +933,24 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>6 Passengers</td>
                     <td>Request a quote</td>
                     <td>Request a quote</td>
-                    <td>Spacious Boot Space + AC + Hill Specialist</td>
+                    <td>Vehicle and seating details confirmed at enquiry</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
                     <td>7 Passengers</td>
                     <td>Request a quote</td>
                     <td>Request a quote</td>
-                    <td>Reclining Captain Seats + Luxury Suspensions</td>
+                    <td>Vehicle and seating details confirmed at enquiry</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p style="font-size:0.85rem; color:#64748b; margin-top:10px;">*Tolls, state permits (if applicable), and parking fees paid at actuals. Zero hidden surge fees!</p>
+            <p style="font-size:0.85rem; color:#64748b; margin-top:10px;">Tolls, permits and parking are clarified in the trip-specific quote.</p>
           </div>
 
           <div class="blog-cta-banner" style="margin-top:24px;">
             <h3>Book Your Ooty, Coonoor & Kotagiri Cab Tour</h3>
-            <p style="margin-bottom:16px;">Call Get Cabs 24/7 hotline or message on WhatsApp for instant booking confirmation!</p>
+            <p style="margin-bottom:16px;">Call for 24/7 phone booking support or send a WhatsApp enquiry. Availability and trip details are confirmed before booking.</p>
             <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
               <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156</a>
               <a href="https://wa.me/919894020156?text=Hi%20Get%20Cabs,%20I%20want%20to%20book%20Ooty%20Tour%20Package" target="_blank" class="btn btn-red" style="padding:12px 24px; background:#25d366; border-color:#25d366;">💬 WhatsApp Booking</a>
@@ -943,7 +965,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: '2 Days / 1 Night',
       distance: '160 KM (4.5 Hours Drive)',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-munnar.png',
+      img: './assets/images/dest-munnar.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1065,7 +1087,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: 'Full Day / 2 Days',
       distance: '175 KM (4.5 Hours Drive)',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-kodaikanal.png',
+      img: './assets/images/dest-kodaikanal.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1179,7 +1201,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: 'Full Day Tour',
       distance: '195 KM (4 Hours Drive)',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-coonoor.png',
+      img: './assets/images/dest-coonoor.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1282,7 +1304,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: 'Half Day / Full Day',
       distance: '30 KM from City (45 Mins)',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-adiyogi.png',
+      img: './assets/images/dest-adiyogi.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1389,7 +1411,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: '2 Days / 1 Night',
       distance: '140 KM to 220 KM',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-wayanad.png',
+      img: './assets/images/dest-wayanad.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1417,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="guide-section-box">
             <h3>🛣️ Road Conditions & Highway Profile</h3>
-            <p>Pristine 4-lane NH 544 express highway via Walayar checkpost. Smooth flat road with zero hairpin curves. All Get Cabs vehicles carry valid Kerala State Tourist Taxi Entry Permits.</p>
+            <p>The route commonly uses NH 544 via Walayar. Route conditions and any required state permits depend on the trip and vehicle; applicable permit requirements are confirmed before booking.</p>
           </div>
 
           <div class="guide-section-box">
@@ -1485,7 +1507,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: '2 Days / 1 Night',
       distance: '140 KM to 215 KM',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-madurai.png',
+      img: './assets/images/dest-madurai.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1580,7 +1602,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: '2 Days / 1 Night',
       distance: '400 KM (6.5 Hours Drive)',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-mysore.png',
+      img: './assets/images/dest-mysore.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -1664,7 +1686,7 @@ document.addEventListener('DOMContentLoaded', function () {
       duration: '2 Days / 1 Night',
       distance: '115 KM to 200 KM',
       startingPrice: 'Request a quote',
-      img: './public/assets/images/dest-valparai.png',
+      img: './assets/images/dest-valparai.png',
       content: `
         <div class="tour-detail-container">
           <div class="tour-hero-header">
@@ -2087,52 +2109,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('ooty') || query.includes('nilgiri') || query.includes('coonoor')) {
       return `
-        <strong>🚕 Coimbatore to Ooty / Coonoor Cab Details:</strong><br>
-        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (87 KM net drop)<br>
-        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (70 KM net drop)<br>
-        • <strong>AC Vehicle:</strong> Mandatory AC enabled for all trips.<br>
-        • <strong>Driver:</strong> Expert Nilgiris hill road drivers included.<br><br>
+        <strong>🚕 Coimbatore to Ooty / Coonoor travel enquiry:</strong><br>
+        Share your travel date, pickup, destination, vehicle preference and whether you need a one-way or return trip. Our team will check availability and confirm the trip-specific fare and inclusions before booking.<br><br>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
           <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;">📞 Call 9894020156</a>
-          <button class="btn btn-yellow" style="padding:6px 12px; font-size:0.78rem;" onclick="window.prefillForm('Coimbatore', 'Ooty Bus Stand', 'oneway')">🚖 Pre-Fill Booking</button>
+          <button class="btn btn-yellow" style="padding:6px 12px; font-size:0.78rem;" onclick="window.prefillForm('Coimbatore', 'Ooty Bus Stand', 'oneway')">🚖 Start Enquiry</button>
         </div>
       `;
     }
 
     if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
       return `
-        <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
-        • <strong>Airport to Tiruppur:</strong> Quote on request (46 KM)<br>
-        • <strong>Airport to Palakkad:</strong> Quote on request (61 KM)<br>
-        • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
-        • <strong>Flight Delay Tracking:</strong> Driver waits at arrival hall with zero extra penalty.<br><br>
-        <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Book 24/7 Airport Taxi</a>
+        <strong>✈️ Coimbatore Airport Taxi Enquiry:</strong><br>
+        Share your flight details, requested pickup time, destination and vehicle preference. Our team will check availability and confirm the pickup arrangement and fare before booking.<br><br>
+        <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Call 9894020156 for Booking Support</a>
       `;
     }
 
     if (query.includes('tariff') || query.includes('rate') || query.includes('price') || query.includes('cost') || query.includes('charge') || query.includes('local')) {
       return `
-        <strong>📊 Get Cabs Official Fare Card:</strong><br>
-        • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
-        • <strong>1 Hour Rental:</strong> Quote on request (includes 10 KM free, extra KM @ Quote on request).<br>
-        • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
-        
-        • <strong>One-way drops:</strong> Request a current route and vehicle-specific quote from Get Cabs. confirmed on enquiry.<br><br>
-        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Full Tariff Card</button>
+        <strong>📊 Get Cabs Fare Enquiry:</strong><br>
+        Published fares are currently under review. Share your pickup, destination, travel date, trip type and vehicle preference to receive a current quote. Driver allowance, minimum coverage, tolls, permits, parking and waiting terms will be clarified before booking.<br><br>
+        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Fare Enquiry Details</button>
       `;
     }
 
     if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
       return `
-        <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
-        • <strong>Annur / Isha Yoga:</strong> Quote on request (30-33 KM)<br>
-        • <strong>Mettupalayam:</strong> Quote on request (37 KM)<br>
-        • <strong>Pollachi:</strong> Quote on request (43 KM)<br>
-        • <strong>Tiruppur / Palakkad:</strong> Quote on request (52-55 KM)<br>
-        • <strong>Sathyamangalam:</strong> Quote on request (70 KM)<br>
-        • <strong>Erode:</strong> Quote on request (100 KM)<br>
-        • <strong>Palani:</strong> Quote on request (110 KM)<br><br>
-        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse All Fixed Routes</button>
+        <strong>🗺️ Popular Routes from Coimbatore:</strong><br>
+        Tell us your exact pickup and destination, travel date, trip type and preferred vehicle. Our team will confirm route suitability, availability and a trip-specific quote.<br><br>
+        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse Route Information</button>
       `;
     }
 
@@ -2142,22 +2148,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('contact') || query.includes('number') || query.includes('phone') || query.includes('call') || query.includes('book')) {
       return `
-        <strong>📞 Contact Get Cabs 24/7:</strong><br>
-        • <strong>Hotline:</strong> <a href="tel:9894020156" style="color:var(--brand-red); font-weight:800;">9894020156</a><br>
-        • <strong>WhatsApp:</strong> <a href="https://wa.me/919894020156" target="_blank" style="color:#25d366; font-weight:800;">Chat on WhatsApp</a><br>
-        • <strong>Office:</strong> Gandhipuram & Peelamedu Airport Rd, Coimbatore<br><br>
-        Call <strong>9894020156</strong> for 24/7 phone booking support. Our team will check cab availability and confirm pickup details.
+        <strong>📞 Contact Get Cabs:</strong><br>
+        • <strong>24/7 Phone Booking Support:</strong> <a href="tel:9894020156" style="color:var(--brand-red); font-weight:800;">9894020156</a><br>
+        • <strong>WhatsApp:</strong> <a href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer" style="color:#25d366; font-weight:800;">Chat on WhatsApp</a><br><br>
+        Our team will check vehicle availability and confirm pickup details for your enquiry.
       `;
     }
 
     // Default friendly response
     return `
       I am Get Cabs AI Assistant! I can tell you about:<br>
-      • <strong>Local City Taxi Services (Default AC enabled Mini & Sedan)</strong><br>
-      • <strong>One-way drop fares:</strong> Confirmed individually based on route and vehicle.<br>
-      • <strong>Day rentals:</strong> Package terms and applicable charges are confirmed in the written quote.<br>
-      • <strong>Hourly Rentals (Quote on request with 10 KM free)</strong><br><br>
-      Need a quick quote? Call <strong>9894020156</strong> or ask me a specific route!
+      • <strong>Local taxi enquiries:</strong> Ask our team about available vehicle options.<br>
+      • <strong>One-way and round trips:</strong> Fare basis and trip inclusions are confirmed in a written quote.<br>
+      • <strong>Hourly and day rentals:</strong> Package terms are confirmed for each enquiry.<br><br>
+      Need a quote? Call <strong>9894020156</strong> or share your route and travel date.
     `;
   }
 
