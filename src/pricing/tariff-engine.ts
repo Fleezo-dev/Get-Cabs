@@ -68,7 +68,7 @@ export class TariffConfigurationError extends Error {
 }
 
 const normalizePlace = (value: string): string =>
-  value.trim().toLocaleLowerCase("en-IN").replace(/\\s+/g, " ");
+  value.trim().toLocaleLowerCase("en-IN").replace(/\s+/g, " ");
 
 const isValidAmount = (value: number): boolean =>
   Number.isFinite(value) && value >= 0;
