@@ -5,10 +5,9 @@ on:
   push:
     branches:
       - main
-      - "replica/**"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: get-cabs-ci-${{ github.workflow }}-${{ github.ref }}
@@ -20,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out repository
+      - name: Check out pull request branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -29,10 +30,21 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Regenerate lockfile from package.json
+      - name: Regenerate npm lockfile
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
-      - name: Install exactly from generated lockfile
+      - name: Commit synchronized lockfile to same-repository PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "build: synchronize npm lockfile"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
+
+      - name: Install exactly from lockfile
         run: npm ci --no-audit --no-fund
 
       - name: Typecheck
@@ -43,12 +55,3 @@ jobs:
 
       - name: Production build
         run: npm run build
-
-      - name: Upload regenerated lockfile for review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: get-cabs-regenerated-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 7
