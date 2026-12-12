@@ -126,6 +126,9 @@ function assertPublishedConfig(config: TariffConfig): void {
     throw new TariffConfigurationError("Tariffs are in draft mode and cannot be used for customer quotes.");
   }
   const errors = validateTariffConfig(config);
+  if (config.rates.length === 0 && config.fixedRoutes.length === 0) {
+    errors.push("A published tariff must contain at least one rate or fixed-route override.");
+  }
   if (errors.length) throw new TariffConfigurationError(errors.join(" "));
 }
 
