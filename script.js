@@ -141,6 +141,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const formEl = document.getElementById(item.id);
     if (!formEl) return;
 
+    if (item.id === 'form-outstation') {
+      const startDateInput = document.getElementById('outstation-start-date');
+      const returnDateInput = document.getElementById('outstation-return-date');
+      const clearReturnDateError = () => returnDateInput?.setCustomValidity('');
+      returnDateInput?.addEventListener('input', clearReturnDateError);
+      startDateInput?.addEventListener('change', clearReturnDateError);
+    }
+
     formEl.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!formEl.reportValidity()) return;
@@ -163,7 +171,6 @@ document.addEventListener('DOMContentLoaded', function () {
           if (returnInput) {
             returnInput.setCustomValidity('Return date must be the same as or later than the start date.');
             returnInput.reportValidity();
-            returnInput.addEventListener('change', () => returnInput.setCustomValidity(''), { once: true });
           }
           return;
         }
