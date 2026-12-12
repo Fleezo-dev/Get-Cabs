@@ -443,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="blog-cta-banner">
             <h3>Ready for an Ooty Trip from Coimbatore?</h3>
-            <p style="margin-bottom:16px;">Book a Sedan for ₹2,380 or an Innova SUV for ₹3,800. Driver Batta included with zero hidden costs!</p>
+            <p style="margin-bottom:16px;">Contact Get Cabs with your travel date, route and vehicle preference for a current quote. Applicable trip inclusions will be confirmed before booking.</p>
             <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156 to Book Ooty Cab</a>
           </div>
 
@@ -452,15 +452,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <h3 style="font-size:1.4rem; font-weight:800; margin:24px 0 12px 0; color:var(--brand-dark);">Cab Fare Breakdown (Coimbatore to Ooty)</h3>
           <ul style="margin-left:20px; line-height:1.8;">
-            <li><strong>Oneway Sedan (Dzire / Etios):</strong> ₹2,380 ~ ₹2,560 (85 KM + ₹500 Batta + ₹400 Hill Charge)</li>
-            <li><strong>Oneway SUV (Ertiga / Innova):</strong> ₹3,800 ~ ₹4,100</li>
-            <li><strong>Round Trip (Day Package):</strong> ₹15/KM + ₹500 Driver Batta</li>
+            <li><strong>One-way Sedan (Dzire / Etios):</strong> Fare and any applicable driver allowance or hill-related charges are confirmed in the written quote.</li>
+            <li><strong>One-way SUV (Ertiga / Innova):</strong> Request a vehicle-specific quote.</li>
+            <li><strong>Round Trip:</strong> Distance billing, driver allowance and any minimum coverage are confirmed before booking.</li>
           </ul>
         </div>
       `
     },
     'airport-guide': {
-      title: 'Coimbatore Airport Taxi Booking: Fast 24/7 Pickups & Fixed Fares',
+      title: 'Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry',
       category: 'Airport Taxi',
       date: 'July 2026',
       readTime: '4 min read',
@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="blog-full-article">
           <div class="blog-hero-header">
             <span class="blog-tag-badge" style="position:static; display:inline-block; margin-bottom:12px;">Airport Taxi</span>
-            <h1>Coimbatore Airport Taxi Booking: Fast 24/7 Pickups & Fixed Fares</h1>
+            <h1>Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry</h1>
             <div class="blog-meta-info" style="font-size:0.9rem;">
               <span>📅 July 2026</span> • <span>⏱️ 4 min read</span> • <span>✍️ Get Cabs Dispatch Desk</span>
             </div>
@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <h3>Why Choose Get Cabs for Airport Transfers?</h3>
           <ul style="margin-left:20px; line-height:1.8;">
             <li><strong>10-Minute Instant Dispatch:</strong> Our cabs are stationed near Peelamedu, Hopes College, Gandhipuram, and RS Puram.</li>
-            <li><strong>Zero Surge Fees:</strong> Unlike app aggregators, Get Cabs maintains fixed transparent ₹28/KM pricing 24 hours a day.</li>
+            <li><strong>Zero Surge Fees:</strong> Unlike app aggregators, Get Cabs confirms the applicable fare with customers before booking.</li>
             <li><strong>Flight Delay Monitoring:</strong> Provide your flight number and our driver waits for you at the CJB arrival gate without extra waiting penalties.</li>
           </ul>
 
@@ -495,7 +495,7 @@ document.addEventListener('DOMContentLoaded', function () {
       `
     },
     'oneway-vs-round': {
-      title: 'Oneway Cabs vs Round Trip Travel: Save Up to 40% On Intercity Travel',
+      title: 'One-Way Cabs vs Round-Trip Travel: Choosing the Right Trip',
       category: 'Fare Hacks',
       date: 'July 2026',
       readTime: '6 min read',
@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="blog-full-article">
           <div class="blog-hero-header">
             <span class="blog-tag-badge" style="position:static; display:inline-block; margin-bottom:12px;">Fare Hacks</span>
-            <h1>Oneway Cabs vs Round Trip Travel: Save Up to 40% On Intercity Travel</h1>
+            <h1>One-Way Cabs vs Round-Trip Travel: Choosing the Right Trip</h1>
             <div class="blog-meta-info" style="font-size:0.9rem;">
               <span>📅 July 2026</span> • <span>⏱️ 6 min read</span> • <span>✍️ Get Cabs Billing Team</span>
             </div>
@@ -512,15 +512,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <img src="./public/assets/images/fleet-sedan.png" alt="Oneway Cabs Coimbatore" class="blog-featured-img" onerror="this.onerror=null; this.src='./public/assets/images/dest-ooty.png';" />
 
-          <p>Traditional outstation taxis charge return kilometer fares regardless of whether you need the cab for the journey back. Get Cabs Oneway Intercity Service eliminates return charges completely!</p>
+          <p>Outstation billing can vary by route and trip type. Get Cabs confirms the fare basis and any return-leg treatment in writing before booking.</p>
 
           <h3>Cost Comparison Example: Coimbatore to Tirupur (55 KM)</h3>
-          <p><strong>Traditional Outstation Taxi (Round Trip Charges):</strong> 110 KM @ ₹15/KM + ₹300 Driver Batta = ₹1,950+</p>
-          <p><strong>Get Cabs Oneway Fare:</strong> 55 KM @ ₹28/KM + ₹300 Driver Batta = <strong>₹1,710 ~ ₹1,840</strong> (Save money and pay only for actual distance traveled!)</p>
+          <p><strong>Outstation round-trip quote:</strong> The fare depends on the route, vehicle and trip requirements. Contact Get Cabs for a confirmed quote.</p>
+          <p><strong>Get Cabs one-way quote:</strong> Share your pickup and destination for a current fare confirmation. Any return-leg treatment and driver allowance will be explained before booking.</p>
 
           <div class="blog-cta-banner">
             <h3>Book Your Oneway Cab Today</h3>
-            <p style="margin-bottom:16px;">Oneway drops available from Coimbatore to Chennai, Bangalore, Salem, Erode, Tirupur, Madurai & Kerala.</p>
+            <p style="margin-bottom:16px;">Contact Get Cabs with your route, date and vehicle preference for a current fare quote.</p>
             <a href="tel:9894020156" class="btn btn-yellow" style="padding:12px 24px;">📞 Call 9894020156 to Book</a>
           </div>
         </div>
@@ -610,9 +610,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <h3>1. Booking & Fare Structure</h3>
           <ul>
-            <li><strong>Local Rides:</strong> Transparent ₹28/KM pricing for local city rides without peak surge charges.</li>
-            <li><strong>Oneway Rides:</strong> ₹28/KM + Driver Batta (₹500 for Ooty route, ₹300 for other intercity routes) + ₹400 Hill Charge where applicable.</li>
-            <li><strong>Outstation Round Trip:</strong> Charged at ₹15/KM (up & down cumulative mileage) + ₹300-₹500 daily Driver Batta. Minimum daily mileage benchmark is 250 KM per day as per Tamil Nadu commercial rules.</li>
+            <li><strong>Local Rides:</strong> Contact our team for the current local fare before booking.</li>
+            <li><strong>One-way Rides:</strong> The fare basis, driver allowance and any hill-related charges are confirmed in the written quote.</li>
+            <li><strong>Outstation Round Trip:</strong> Outstation round-trip fare, minimum coverage and driver allowance are confirmed for each trip before booking.</li>
           </ul>
 
           <h3>2. Tolls, Parking & State Permits</h3>
@@ -644,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <h3>1. Cancellation Guidelines</h3>
           <ul>
             <li><strong>Before Driver Dispatch:</strong> Zero cancellation fee.</li>
-            <li><strong>After Driver Arrives at Pickup Location:</strong> If the ride is cancelled after the driver has reached your pickup spot in Coimbatore, a nominal ₹100 driver arrival fee applies.</li>
+            <li><strong>After Driver Arrives at Pickup Location:</strong> If a driver has been dispatched or has arrived, any applicable cancellation or dry-run fee will be communicated before booking.</li>
           </ul>
 
           <h3>2. Pre-Paid & Advance Booking Refunds</h3>
@@ -667,7 +667,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <p>Our cabs are stationed across Gandhipuram, Peelamedu, RS Puram, Saravanampatti, Singanallur, and Coimbatore Airport. Standard pickup time is 5 to 10 minutes!</p>
 
             <h3>2. How are Oneway Intercity fares calculated?</h3>
-            <p>Oneway fares are billed strictly at ₹28 per KM for actual travel distance plus applicable Driver Batta (₹500 for Ooty, ₹300 for non-hill routes). You pay ZERO return charges.</p>
+            <p>One-way fare basis, any return-leg treatment and driver allowance are confirmed in the written quote before booking.</p>
 
             <h3>3. Are there extra night surge charges for city local rides?</h3>
             <p>No! Get Cabs does NOT charge night surge multipliers for local city transfers in Coimbatore.</p>
@@ -731,129 +731,25 @@ document.addEventListener('DOMContentLoaded', function () {
       `
     },
     'tariff': {
-      title: 'Get Cabs Official Tariff Card',
+      title: 'Get Cabs Fare Enquiry',
       content: `
         <div class="policy-doc">
-          <h2>Get Cabs Official Tariff Card</h2>
-          <p style="margin-bottom:16px; color:var(--text-muted);">Transparent, fixed fare structure across local city rides, hourly rentals, and outstation drops in Coimbatore.</p>
-
-          <div class="policy-highlight-box" style="margin-bottom:20px;">
-            ❄️ <strong>Mandatory AC Comfort:</strong> Air Conditioning is enabled by default for all Mini & Sedan rides (unless specifically requested off by the customer).
-          </div>
-
-          <h3 style="color:var(--brand-dark); font-size:1.2rem; margin-bottom:10px;">1. Local City Rides (Mini / Sedan Cabs)</h3>
-          <p style="line-height:1.7; margin-bottom:10px;">Instant local city rides and point-to-point drop services within Coimbatore with verified local professional drivers.</p>
-          <ul style="line-height:1.8; margin-left:20px; margin-bottom:20px;">
-            <li><strong>Standard Transparent Rates:</strong> Fixed upfront taxi pricing with zero surge pricing or meter tampering.</li>
-            <li><strong>District Border Outskirts Surcharge:</strong> Outer area trips include a standard adjustment (+₹100 to ₹150) for areas including <em>Karumathampatti, Karanampettai, Paapampatti, Ganeshapuram / Kovilpalayam, Karamadai, Booluvampatti / Pooluvapatti, Ettimadai, Kinathukadavu</em>.</li>
-          </ul>
-
-          <h3 style="color:var(--brand-dark); font-size:1.2rem; margin-bottom:10px;">2. Hourly & Daily Rental Packages</h3>
-          <ul style="line-height:1.8; margin-left:20px; margin-bottom:20px;">
-            <li><strong>Hourly Rental Package:</strong> <strong style="color:var(--brand-red);">₹350 / Hour</strong> (Includes 10 KM free per hour; Additional distance @ ₹25/KM).</li>
-            <li><strong>Package A (10 Hours / 100 KM Day Package):</strong> <strong style="color:var(--brand-red);">₹3,000 flat</strong> (Extra KM: ₹10/KM).</li>
-            <li><strong>Package B (12 Hours / 100 KM Day Package):</strong> <strong style="color:var(--brand-red);">₹3,500 flat</strong> (Extra time: ₹150/hr for time exceeding 10 hours).</li>
-          </ul>
-
-          <h3 style="color:var(--brand-dark); font-size:1.2rem; margin-bottom:10px;">3. One-Way Drop Tariffs (From Gandhipuram, Ukkadam & Railway Station)</h3>
-          <div style="overflow-x:auto; margin-bottom:20px;">
-            <table class="tariff-table" style="width:100%; border-collapse:collapse; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; font-size:0.95rem;">
-              <thead>
-                <tr style="background:#1e293b; color:#ffffff; text-align:left;">
-                  <th style="padding:10px;">Destination Drop Point</th>
-                  <th style="padding:10px;">Distance</th>
-                  <th style="padding:10px;">Net Drop Fare</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Annur</td><td>30 KM</td><td><strong style="color:var(--brand-red);">₹1,100</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Isha Yoga Center</td><td>33 KM</td><td><strong style="color:var(--brand-red);">₹1,100</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Anaikatti</td><td>30 KM</td><td><strong style="color:var(--brand-red);">₹1,300</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Mettupalayam</td><td>37 KM</td><td><strong style="color:var(--brand-red);">₹1,400</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Palladam / Sirumugai</td><td>39 - 40 KM</td><td><strong style="color:var(--brand-red);">₹1,500</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Avinashi / Pollachi / MTP Vana Bathrakaliamman Kovil</td><td>42 - 43 KM</td><td><strong style="color:var(--brand-red);">₹1,600</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Airport to Tiruppur</td><td>46 KM</td><td><strong style="color:var(--brand-red);">₹1,700</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Puliyampatti</td><td>49 KM</td><td><strong style="color:var(--brand-red);">₹1,800</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Palakkad / Tiruppur Town</td><td>52 - 55 KM</td><td><strong style="color:var(--brand-red);">₹1,900</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Airport to Palakkad</td><td>61 KM</td><td><strong style="color:var(--brand-red);">₹2,200</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Sathyamangalam / Kangeyam / Udumalpet</td><td>70 KM</td><td><strong style="color:var(--brand-red);">₹2,500</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Perundurai / Gobi / Kotagiri / Coonoor</td><td>70 - 83 KM</td><td><strong style="color:var(--brand-red);">₹2,900</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Dharapuram</td><td>85 KM</td><td><strong style="color:var(--brand-red);">₹2,950</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Erode</td><td>100 KM</td><td><strong style="color:var(--brand-red);">₹3,500</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td>Ooty Bus Stand Only</td><td>87 KM</td><td><strong style="color:var(--brand-red);">₹3,500</strong></td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0; background:#f8fafc;"><td>Palani</td><td>110 KM</td><td><strong style="color:var(--brand-red);">₹3,900</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3 style="color:var(--brand-dark); font-size:1.2rem; margin-bottom:10px;">4. Distance-Based Round Trip & Long Drop Rules</h3>
-          <ul style="line-height:1.8; margin-left:20px; margin-bottom:20px;">
-            <li><strong>Oneway drops under 100 KM:</strong> Calculated at round-trip mileage @ <strong>₹17 / KM</strong> (Go + Return).</li>
-            <li><strong>Oneway drops over 130 KM:</strong> Calculated at round-trip mileage @ <strong>₹14 / KM</strong> (Go + Return) plus <strong>₹400 Driver Batta</strong>.</li>
-          </ul>
-
-          <h3 style="color:var(--brand-dark); font-size:1.2rem; margin-bottom:10px;">5. General Exclusions & Rules</h3>
-          <ul style="line-height:1.8; margin-left:20px; margin-bottom:20px;">
-            <li><strong>Tolls, Parking & State Permits:</strong> Toll gate charges, parking fees, and interstate permit fees are not included and must be paid directly by the customer at actuals.</li>
-            <li><strong>Net Driver Rate:</strong> Fares represent net driver earnings with zero driver commissions deducted.</li>
-          </ul>
-
-          <div style="text-align:center; margin-top:24px;">
-            <a href="tel:9894020156" class="btn btn-red" style="padding:12px 28px; font-size:1rem; display:inline-block;">📞 Call 9894020156 to Book Cab</a>
-          </div>
+          <h2>Get Cabs Fare Enquiry</h2>
+          <p>Our published tariff information is being reviewed to ensure every quote is current and vehicle-specific.</p>
+          <p>For an accurate quote, share your pickup, destination, travel date and time, trip type, vehicle preference, passenger count and any return or waiting requirements.</p>
+          <p>Our team will confirm the fare and clarify applicable driver allowance, minimum coverage, tolls, parking, permits and other trip-specific charges before you book.</p>
+          <p><a href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer">Request a quote on WhatsApp</a> or call <a href="tel:9894020156">9894020156</a>.</p>
         </div>
       `
     },
     'popular-routes': {
-      title: 'Popular Routes from Coimbatore (Fixed Fares)',
+      title: 'Popular Routes from Coimbatore',
       content: `
         <div class="policy-doc">
-          <h2>Popular Intercity & Outstation Drop Routes</h2>
-          <p style="margin-bottom:16px;">Fixed net drop rates for Mini & Sedan cabs from Coimbatore hubs.</p>
-
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; margin-top:20px;">
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:16px; border-radius:8px;">
-              <h4 style="font-size:1.1rem; color:var(--brand-dark); margin-bottom:4px;">Coimbatore ➔ Ooty Bus Stand</h4>
-              <p style="font-size:0.85rem; color:var(--text-muted);">87 KM • Nilgiris Hill Route</p>
-              <div style="font-size:1.2rem; color:var(--brand-red); font-weight:800; margin:8px 0;">₹3,500</div>
-              <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.8rem; display:inline-block;">Book Ooty Cab</a>
-            </div>
-
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:16px; border-radius:8px;">
-              <h4 style="font-size:1.1rem; color:var(--brand-dark); margin-bottom:4px;">Coimbatore ➔ Pollachi</h4>
-              <p style="font-size:0.85rem; color:var(--text-muted);">43 KM • Express Corridor</p>
-              <div style="font-size:1.2rem; color:var(--brand-red); font-weight:800; margin:8px 0;">₹1,600</div>
-              <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.8rem; display:inline-block;">Book Pollachi Cab</a>
-            </div>
-
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:16px; border-radius:8px;">
-              <h4 style="font-size:1.1rem; color:var(--brand-dark); margin-bottom:4px;">Coimbatore ➔ Palani</h4>
-              <p style="font-size:0.85rem; color:var(--text-muted);">110 KM • Temple Highway</p>
-              <div style="font-size:1.2rem; color:var(--brand-red); font-weight:800; margin:8px 0;">₹3,900</div>
-              <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.8rem; display:inline-block;">Book Palani Cab</a>
-            </div>
-
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:16px; border-radius:8px;">
-              <h4 style="font-size:1.1rem; color:var(--brand-dark); margin-bottom:4px;">Coimbatore ➔ Erode</h4>
-              <p style="font-size:0.85rem; color:var(--text-muted);">100 KM • Highway Express</p>
-              <div style="font-size:1.2rem; color:var(--brand-red); font-weight:800; margin:8px 0;">₹3,500</div>
-              <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.8rem; display:inline-block;">Book Erode Cab</a>
-            </div>
-
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:16px; border-radius:8px;">
-              <h4 style="font-size:1.1rem; color:var(--brand-dark); margin-bottom:4px;">Coimbatore ➔ Sathyamangalam</h4>
-              <p style="font-size:0.85rem; color:var(--text-muted);">70 KM • Highway Route</p>
-              <div style="font-size:1.2rem; color:var(--brand-red); font-weight:800; margin:8px 0;">₹2,500</div>
-              <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.8rem; display:inline-block;">Book Sathyamangalam Cab</a>
-            </div>
-
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:16px; border-radius:8px;">
-              <h4 style="font-size:1.1rem; color:var(--brand-dark); margin-bottom:4px;">Coimbatore ➔ Coonoor</h4>
-              <p style="font-size:0.85rem; color:var(--text-muted);">70 KM • Hill Route</p>
-              <div style="font-size:1.2rem; color:var(--brand-red); font-weight:800; margin:8px 0;">₹2,900</div>
-              <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.8rem; display:inline-block;">Book Coonoor Cab</a>
-            </div>
-          </div>
+          <h2>Popular Intercity & Outstation Routes</h2>
+          <p>Get Cabs serves popular destinations from Coimbatore across Tamil Nadu, Kerala and Karnataka. Contact our team with your route, travel date, trip type and vehicle preference for a confirmed quote.</p>
+          <p>Driver allowance, minimum coverage, tolls, permits, parking and waiting terms will be clarified before booking.</p>
+          <a href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer">Request a route quote on WhatsApp</a>
         </div>
       `
     },
@@ -862,7 +758,7 @@ document.addEventListener('DOMContentLoaded', function () {
       content: `
         <div class="policy-doc">
           <h2>Coimbatore Oneway Taxi Service</h2>
-          <p>Pay strictly for distance traveled. Zero Return Fare Policy on all standard one-way routes!</p>
+          <p>The fare basis and any return-leg treatment are explained in the written quote before booking.</p>
           <div class="policy-highlight-box">
             🚕 All Oneway fares include vehicle rate and transparent per-KM billing with zero hidden extras.
           </div>
@@ -901,7 +797,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Nilgiris Hill Special',
       duration: 'Full Day / 2 Days',
       distance: '85 KM to Ooty (3 Hours Drive)',
-      startingPrice: '₹2,380',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-ooty.png',
       content: `
         <div class="tour-detail-container">
@@ -916,7 +812,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>2.5 to 3.5 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>36 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6:00 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹2,380 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Quote on request</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -992,22 +888,22 @@ document.addEventListener('DOMContentLoaded', function () {
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>4 Passengers</td>
-                    <td>₹2,380</td>
-                    <td>₹3,800</td>
-                    <td>Driver Batta + Hill Charges Included</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
                     <td>6 Passengers</td>
-                    <td>₹3,800</td>
-                    <td>₹5,500</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious Boot Space + AC + Hill Specialist</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
                     <td>7 Passengers</td>
-                    <td>₹4,800</td>
-                    <td>₹6,800</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Reclining Captain Seats + Luxury Suspensions</td>
                   </tr>
                 </tbody>
@@ -1032,7 +928,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Tea Hills & Waterfalls',
       duration: '2 Days / 1 Night',
       distance: '160 KM (4.5 Hours Drive)',
-      startingPrice: '₹3,800',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-munnar.png',
       content: `
         <div class="tour-detail-container">
@@ -1047,7 +943,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4.5 Hours</span></div>
             <div class="tour-spec-item"><span>Route</span><span>via Udumalpet & Marayoor</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>5:30 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹3,800 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1120,20 +1016,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹3,800</td>
-                    <td>₹6,500</td>
-                    <td>Driver Batta + Kerala Border Permit Included</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹5,800</td>
-                    <td>₹9,500</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater + AC + Mountain Driver</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹7,200</td>
-                    <td>₹12,500</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Captain Seats + Unmatched Comfort</td>
                   </tr>
                 </tbody>
@@ -1154,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Princess of Hills',
       duration: 'Full Day / 2 Days',
       distance: '175 KM (4.5 Hours Drive)',
-      startingPrice: '₹4,200',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-kodaikanal.png',
       content: `
         <div class="tour-detail-container">
@@ -1169,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4.5 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>14 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>5:30 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹4,200 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1235,20 +1131,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹4,200</td>
-                    <td>₹6,800</td>
-                    <td>Driver Batta + Hill Charges Included</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹6,200</td>
-                    <td>₹9,800</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>6 Passenger Seats + Luggage Carrier</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹7,800</td>
-                    <td>₹12,800</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Luxury Leather Interiors + Smooth Suspension</td>
                   </tr>
                 </tbody>
@@ -1268,7 +1164,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Weekend Hill Gateway',
       duration: 'Full Day Tour',
       distance: '195 KM (4 Hours Drive)',
-      startingPrice: '₹4,800',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-coonoor.png',
       content: `
         <div class="tour-detail-container">
@@ -1283,7 +1179,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>20 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6:00 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹4,800 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1341,17 +1237,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹4,800</td>
-                    <td>Driver Batta + Hill Charges Included</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹6,800</td>
+                    <td>Request a quote</td>
                     <td>6-Seater Family Comfort</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹8,500</td>
+                    <td>Request a quote</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -1371,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Spiritual & Wellness',
       duration: 'Half Day / Full Day',
       distance: '30 KM from City (45 Mins)',
-      startingPrice: '₹1,200',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-adiyogi.png',
       content: `
         <div class="tour-detail-container">
@@ -1386,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Drive Time</span><span>45 Minutes</span></div>
             <div class="tour-spec-item"><span>Road</span><span>Flat Asphalt Road</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6 AM or 3 PM</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹1,200 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1448,18 +1344,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹1,200</td>
-                    <td>₹1,800</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹1,800</td>
-                    <td>₹2,600</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹2,400</td>
-                    <td>₹3,400</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                   </tr>
                 </tbody>
               </table>
@@ -1478,7 +1374,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Beaches & Backwaters',
       duration: '2 Days / 1 Night',
       distance: '140 KM to 220 KM',
-      startingPrice: '₹4,500',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-wayanad.png',
       content: `
         <div class="tour-detail-container">
@@ -1492,7 +1388,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Chavakkad, Cherai, Kochi, Alleppey</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 5 Hours</span></div>
             <div class="tour-spec-item"><span>Highway</span><span>NH 544 Express Highway</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹4,500 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1541,20 +1437,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹4,500</td>
-                    <td>₹8,500</td>
-                    <td>Driver Batta + Kerala Tax Permit Included</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹6,800</td>
-                    <td>₹11,800</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater + AC</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹8,800</td>
-                    <td>₹15,200</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Reclining Captain Chairs + Highway Luxury</td>
                   </tr>
                 </tbody>
@@ -1574,7 +1470,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Heritage Pilgrimage',
       duration: '2 Days / 1 Night',
       distance: '140 KM to 215 KM',
-      startingPrice: '₹3,800',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-madurai.png',
       content: `
         <div class="tour-detail-container">
@@ -1588,7 +1484,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Guruvayur, Madurai, Trichy</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 4 Hours per Sector</span></div>
             <div class="tour-spec-item"><span>Highways</span><span>NH 44 & NH 83 Expressways</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹3,800 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1636,20 +1532,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹3,800</td>
-                    <td>₹8,800</td>
-                    <td>Driver Allowance Included</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹5,500</td>
-                    <td>₹12,500</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater Family Car</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹7,200</td>
-                    <td>₹16,200</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -1669,7 +1565,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Southern Coast Special',
       duration: '2 Days / 1 Night',
       distance: '400 KM (6.5 Hours Drive)',
-      startingPrice: '₹10,500',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-mysore.png',
       content: `
         <div class="tour-detail-container">
@@ -1683,7 +1579,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Total Distance</span><span>400 KM (One Way)</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>6.5 Hours</span></div>
             <div class="tour-spec-item"><span>Highway</span><span>NH 44 North-South Corridor</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹10,500 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1723,17 +1619,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹10,500</td>
-                    <td>Driver Batta + Toll Assistance Included</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and toll terms as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹14,800</td>
+                    <td>Request a quote</td>
                     <td>6 Passenger Seats + Luggage Carrier</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹18,500</td>
+                    <td>Request a quote</td>
                     <td>Captain Chairs + Highway Comfort</td>
                   </tr>
                 </tbody>
@@ -1753,7 +1649,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Wildlife & Safari',
       duration: '2 Days / 1 Night',
       distance: '115 KM to 200 KM',
-      startingPrice: '₹4,200',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-valparai.png',
       content: `
         <div class="tour-detail-container">
@@ -1767,7 +1663,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Mudumalai, Masinagudi, Wayanad, Calicut</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 5.5 Hours</span></div>
             <div class="tour-spec-item"><span>Night Ban</span><span>9:00 PM – 6:00 AM (Forest)</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>₹4,200 Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1818,20 +1714,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>₹4,200</td>
-                    <td>₹9,200</td>
-                    <td>Driver Batta + Forest Permit Included</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
+                    <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>₹6,500</td>
-                    <td>₹12,800</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater + AC + Jungle Driver</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>₹8,500</td>
-                    <td>₹16,500</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -2132,8 +2028,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (query.includes('ooty') || query.includes('nilgiri') || query.includes('coonoor')) {
       return `
         <strong>🚕 Coimbatore to Ooty / Coonoor Cab Details:</strong><br>
-        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">₹3,500</strong> (87 KM net drop)<br>
-        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">₹2,800</strong> (70 KM net drop)<br>
+        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (87 KM net drop)<br>
+        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">Quote on request</strong> (70 KM net drop)<br>
         • <strong>AC Vehicle:</strong> Mandatory AC enabled for all trips.<br>
         • <strong>Driver:</strong> Expert Nilgiris hill road drivers included.<br><br>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
@@ -2146,8 +2042,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
       return `
         <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
-        • <strong>Airport to Tiruppur:</strong> ₹1,700 (46 KM)<br>
-        • <strong>Airport to Palakkad:</strong> ₹2,200 (61 KM)<br>
+        • <strong>Airport to Tiruppur:</strong> Quote on request (46 KM)<br>
+        • <strong>Airport to Palakkad:</strong> Quote on request (61 KM)<br>
         • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
         • <strong>Flight Delay Tracking:</strong> Driver waits at arrival hall with zero extra penalty.<br><br>
         <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Book 24/7 Airport Taxi</a>
@@ -2158,10 +2054,10 @@ document.addEventListener('DOMContentLoaded', function () {
       return `
         <strong>📊 Get Cabs Official Fare Card:</strong><br>
         • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
-        • <strong>1 Hour Rental:</strong> ₹350/hr (includes 10 KM free, extra KM @ ₹25/KM).<br>
-        • <strong>10 Hrs / 100 KM Day Package A:</strong> ₹3,000 (Extra KM ₹10).<br>
-        • <strong>12 Hrs / 100 KM Day Package B:</strong> ₹3,500 (Extra hr ₹150).<br>
-        • <strong>Fixed Oneway Drops:</strong> Annur/Isha ₹1,100, MTP ₹1,400, Pollachi ₹1,600, Tiruppur ₹1,900, Erode ₹3,500, Ooty Bus Stand ₹3,500, Palani ₹3,900.<br><br>
+        • <strong>1 Hour Rental:</strong> Quote on request (includes 10 KM free, extra KM @ Quote on request).<br>
+        • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
+        
+        • <strong>One-way drops:</strong> Request a current route and vehicle-specific quote from Get Cabs. confirmed on enquiry.<br><br>
         <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Full Tariff Card</button>
       `;
     }
@@ -2169,13 +2065,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
       return `
         <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
-        • <strong>Annur / Isha Yoga:</strong> ₹1,100 (30-33 KM)<br>
-        • <strong>Mettupalayam:</strong> ₹1,400 (37 KM)<br>
-        • <strong>Pollachi:</strong> ₹1,600 (43 KM)<br>
-        • <strong>Tiruppur / Palakkad:</strong> ₹1,900 (52-55 KM)<br>
-        • <strong>Sathyamangalam:</strong> ₹2,500 (70 KM)<br>
-        • <strong>Erode:</strong> ₹3,500 (100 KM)<br>
-        • <strong>Palani:</strong> ₹3,900 (110 KM)<br><br>
+        • <strong>Annur / Isha Yoga:</strong> Quote on request (30-33 KM)<br>
+        • <strong>Mettupalayam:</strong> Quote on request (37 KM)<br>
+        • <strong>Pollachi:</strong> Quote on request (43 KM)<br>
+        • <strong>Tiruppur / Palakkad:</strong> Quote on request (52-55 KM)<br>
+        • <strong>Sathyamangalam:</strong> Quote on request (70 KM)<br>
+        • <strong>Erode:</strong> Quote on request (100 KM)<br>
+        • <strong>Palani:</strong> Quote on request (110 KM)<br><br>
         <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse All Fixed Routes</button>
       `;
     }
@@ -2184,7 +2080,7 @@ document.addEventListener('DOMContentLoaded', function () {
       openDiscountModal();
       return `
         <strong>🎁 Spin & Win Discount Unlocked!</strong><br>
-        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>₹100 Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
+        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>Quote on request Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
       `;
     }
 
@@ -2202,9 +2098,9 @@ document.addEventListener('DOMContentLoaded', function () {
     return `
       I am Get Cabs AI Assistant! I can tell you about:<br>
       • <strong>Local City Taxi Services (Default AC enabled Mini & Sedan)</strong><br>
-      • <strong>Fixed Oneway Drop Rates (Ooty ₹3,500, Pollachi ₹1,600, Palani ₹3,900, Isha ₹1,100, Erode ₹3,500)</strong><br>
-      • <strong>Day Rental Packages (10 Hrs / 100 KM @ ₹3,000, 12 Hrs @ ₹3,500)</strong><br>
-      • <strong>Hourly Rentals (₹350/hr with 10 KM free)</strong><br><br>
+      • <strong>One-way drop fares:</strong> Confirmed individually based on route and vehicle.<br>
+      • <strong>Day rentals:</strong> Package terms and applicable charges are confirmed in the written quote.<br>
+      • <strong>Hourly Rentals (Quote on request with 10 KM free)</strong><br><br>
       Need a quick quote? Call <strong>9894020156</strong> or ask me a specific route!
     `;
   }
@@ -2249,7 +2145,7 @@ document.addEventListener('DOMContentLoaded', function () {
     spinWheelBtn.addEventListener('click', function() {
       if (hasSpun) {
         if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎁 You already won! Use Coupon Code <strong style="color:var(--brand-red);">GET100</strong> for ₹100 Off.';
+          wheelResultMsg.innerHTML = '🎁 You already won! Use Coupon Code <strong style="color:var(--brand-red);">GET100</strong> for Quote on request Off.';
         }
         return;
       }
@@ -2267,7 +2163,7 @@ document.addEventListener('DOMContentLoaded', function () {
         spinWheelBtn.disabled = false;
         spinWheelBtn.textContent = '🎉 Coupon Code: GET100 Applied!';
         if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat ₹100 Off on Oneway Ride!). Call 9894020156 or book now.';
+          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat Quote on request Off on Oneway Ride!). Call 9894020156 or book now.';
         }
       }, 4000);
     });
