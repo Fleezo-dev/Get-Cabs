@@ -460,7 +460,7 @@ document.addEventListener('DOMContentLoaded', function () {
       `
     },
     'airport-guide': {
-      title: 'Coimbatore Airport Taxi Booking: Fast 24/7 Pickups & Fixed Fares',
+      title: 'Coimbatore Airport Taxi Booking: 24/7 Pickups & Fare Enquiry',
       category: 'Airport Taxi',
       date: 'July 2026',
       readTime: '4 min read',
@@ -495,7 +495,7 @@ document.addEventListener('DOMContentLoaded', function () {
       `
     },
     'oneway-vs-round': {
-      title: 'Oneway Cabs vs Round Trip Travel: Save Up to 40% On Intercity Travel',
+      title: 'One-Way Cabs vs Round-Trip Travel: Choosing the Right Trip',
       category: 'Fare Hacks',
       date: 'July 2026',
       readTime: '6 min read',
@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <img src="./public/assets/images/fleet-sedan.png" alt="Oneway Cabs Coimbatore" class="blog-featured-img" onerror="this.onerror=null; this.src='./public/assets/images/dest-ooty.png';" />
 
-          <p>Traditional outstation taxis charge return kilometer fares regardless of whether you need the cab for the journey back. Get Cabs Oneway Intercity Service eliminates return charges completely!</p>
+          <p>Outstation billing can vary by route and trip type. Get Cabs confirms the fare basis and any return-leg treatment in writing before booking.</p>
 
           <h3>Cost Comparison Example: Coimbatore to Tirupur (55 KM)</h3>
           <p><strong>Outstation round-trip quote:</strong> The fare depends on the route, vehicle and trip requirements. Contact Get Cabs for a confirmed quote.</p>
@@ -758,7 +758,7 @@ document.addEventListener('DOMContentLoaded', function () {
       content: `
         <div class="policy-doc">
           <h2>Coimbatore Oneway Taxi Service</h2>
-          <p>Pay strictly for distance traveled. Zero Return Fare Policy on all standard one-way routes!</p>
+          <p>The fare basis and any return-leg treatment are explained in the written quote before booking.</p>
           <div class="policy-highlight-box">
             🚕 All Oneway fares include vehicle rate and transparent per-KM billing with zero hidden extras.
           </div>
@@ -890,7 +890,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>4 Passengers</td>
                     <td>Quote on request</td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Hill Charges Included</td>
+                    <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1018,7 +1018,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Kerala Border Permit Included</td>
+                    <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1133,7 +1133,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Hill Charges Included</td>
+                    <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1238,7 +1238,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Hill Charges Included</td>
+                    <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1439,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Kerala Tax Permit Included</td>
+                    <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1534,7 +1534,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
                     <td>Quote on request</td>
-                    <td>Driver Allowance Included</td>
+                    <td>Driver allowance as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1620,7 +1620,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Toll Assistance Included</td>
+                    <td>Driver allowance and toll terms as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
@@ -1716,7 +1716,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>Quote on request</td>
                     <td>Quote on request</td>
-                    <td>Driver Batta + Forest Permit Included</td>
+                    <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
