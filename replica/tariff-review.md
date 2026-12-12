@@ -11,18 +11,18 @@ This worksheet records the latest known internal figures as a starting point. It
 | Local | Mini | ₹80 | ₹28/km | Not specified |
 | Local | Sedan | ₹80 | ₹28/km | Not specified |
 | Local | SUV | ₹100 | ₹45/km | Not specified |
-| Round trip | Sedan | ₹500 | ₹14/km | 250 km minimum coverage |
-| Round trip | SUV | ₹500 | ₹20/km | 250 km minimum coverage |
+| One-way drop | Sedan | ₹0 | ₹16/km + ₹500 driver allowance | 130 km minimum coverage |\n| Round trip | Sedan | ₹500 | ₹14/km | 250 km minimum coverage |
+| One-way drop | SUV | ₹0 | ₹20/km + ₹500 driver allowance | 130 km minimum coverage |\n| Round trip | SUV | ₹500 | ₹20/km | 250 km minimum coverage |
 
-These five working entries are placed in the TypeScript configuration for validation and test coverage only. They cannot produce a public quote while the status remains draft.
+These seven working entries are placed in the TypeScript configuration for validation and test coverage only. They cannot produce a public quote while the status remains draft.
 
 ## Rules needing confirmation before publication
 
-1. **One-way rates conflict.** A later vehicle-wise working table was ₹300 base + ₹28/km for Sedan and ₹340 base + ₹45/km for SUV. Earlier instructions also distinguished a specifically requested one-way drop at ₹16/km from a general outstation enquiry (even if it is one-way) at ₹30/km plus driver allowance. These rules are not equivalent. No one-way rate is activated in the config.
+1. **One-way drop — latest instruction:** Do not use the earlier general outstation enquiry pricing or the older vehicle-wise table (Sedan ₹300 + ₹28/km; SUV ₹340 + ₹45/km). The new one-way drop rules are Sedan ₹16/km + fixed ₹500 driver allowance, SUV ₹20/km + fixed ₹500 driver allowance, with a 130 km minimum billable distance for both. The calculator adds the fixed allowance internally to the quote total; it is not a separate customer-facing line item by default.
 2. **Hourly rental.** Earlier working figure: ₹350/hour including 10 km, then ₹20/km beyond that. Confirm whether this is still current and how extra time is billed.
 3. **Day rental.** Earlier working figure: ₹2,000/day + ₹12/km with 100 km minimum coverage. Confirm whether the distance rate is additional to the daily amount, the number of hours included, and extra-hour charges.
 4. **Local waiting.** ₹2/minute was previously specified for Local Normal and Local Minimum Bill. Confirm which vehicle classes and local products this applies to, and whether any grace period exists.
-5. **Round-trip driver allowance.** Confirm the amount and whether it is per calendar day. It is not included in the distance formula.
+5. **One-way driver allowance** is set to a fixed ₹500 for Sedan and SUV in this draft. **Round-trip driver allowance** still needs confirmation of amount and whether it is per calendar day; it is not included in the distance formula.
 6. **Tolls, permits and parking.** Confirm that these remain separate at actuals and define how they appear in the final customer quote.
 7. **Minimum coverage.** Confirm the 250 km round-trip minimum is per day and how multi-day trips are counted.
 8. **Fixed route overrides.** Supply the exact origin, destination, service, vehicle class and approved customer total for every exception. No historic website fare has been imported.
@@ -34,7 +34,7 @@ Do not change `status` to `published` until the business confirms the open rules
 
 ## Calculation notes
 
-- The engine calculates a distance-based subtotal only.
+- The engine calculates a distance-based fare and adds an explicitly configured fixed driver allowance to the quote total. The internal breakdown retains the allowance for audit but customer UI should not automatically itemise it.
 - Waiting, driver allowance, tolls, permits, parking and other extras are not automatically added.
 - The internal calculation breakdown must not be exposed as a customer-facing itemisation without separate approval.
 - No automatic/default tariff may be substituted for a missing vehicle/service rate.
