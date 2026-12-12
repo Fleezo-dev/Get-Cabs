@@ -35,7 +35,7 @@ test("public tariff config stays draft and blocks quote generation", () => {
 
 test("draft configuration has valid unique working entries", () => {
   assert.deepEqual(validateTariffConfig(getCabsTariffs), []);
-  assert.equal(getCabsTariffs.rates.length, 5);
+  assert.equal(getCabsTariffs.rates.length, 7);
   assert.equal(getCabsTariffs.fixedRoutes.length, 0);
 });
 
@@ -93,6 +93,31 @@ test("negative or non-finite distance is rejected", () => {
       /Distance must be a non-negative number/,
     );
   }
+});
+
+
+test("one-way sedan applies 130 km minimum plus fixed driver allowance", () => {
+  const quote = calculateFare(publishedFixture, {
+    ...input,
+    service: "one-way",
+    vehicle: "sedan",
+    distanceKm: 80,
+  });
+  assert.equal(quote.total, 2580);
+  assert.equal(quote.internalBreakdown.billableKm, 130);
+  assert.equal(quote.internalBreakdown.driverAllowance, 500);
+});
+
+test("one-way SUV applies its per-km rate plus fixed driver allowance", () => {
+  const quote = calculateFare(publishedFixture, {
+    ...input,
+    service: "one-way",
+    vehicle: "suv",
+    distanceKm: 150,
+  });
+  assert.equal(quote.total, 3500);
+  assert.equal(quote.internalBreakdown.billableKm, 150);
+  assert.equal(quote.internalBreakdown.driverAllowance, 500);
 });
 
 test("duplicate service/vehicle rates are rejected", () => {
