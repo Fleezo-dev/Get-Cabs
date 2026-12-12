@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (item.id === 'form-outstation') {
         const returnDate = document.getElementById('outstation-return-date')?.value || '';
         const hillRoute = document.getElementById('outstation-is-hills')?.selectedOptions?.[0]?.textContent.trim() || '';
-        if (returnDate && travelDate && returnDate < travelDate) {
+        if (returnDate && travelDate && returnDate < travelDate.slice(0, 10)) {
           const returnInput = document.getElementById('outstation-return-date');
           if (returnInput) {
             returnInput.setCustomValidity('Return date must be the same as or later than the start date.');
