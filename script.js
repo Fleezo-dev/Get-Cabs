@@ -2437,7 +2437,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 14. OpenStreetMap / Nominatim Address Autocomplete Engine (100% Free, No API Key Required)
+  // 14. Address Autocomplete
   function initAddressAutocomplete() {
     const selector = '#local-pickup, #local-drop, #oneway-pickup, #outstation-pickup, #outstation-drop, [data-field="pickup"], [data-field="drop"]';
     const inputs = document.querySelectorAll(selector);
@@ -2472,81 +2472,102 @@ document.addEventListener('DOMContentLoaded', function () {
       input.dataset.autocompleteBound = "true";
 
       const parent = input.parentNode;
-      if (parent) {
-        parent.style.position = 'relative';
-      }
+      if (parent) parent.style.position = 'relative';
 
       const listContainer = document.createElement('div');
       listContainer.className = 'autocomplete-dropdown';
-      listContainer.style.cssText = 'position:absolute; top:100%; left:0; right:0; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 10px 25px rgba(0,0,0,0.15); z-index:1000; max-height:220px; overflow-y:auto; display:none; margin-top:4px;';
-      
-      if (parent) {
-        parent.appendChild(listContainer);
-      }
+      listContainer.setAttribute('role', 'listbox');
+      listContainer.style.cssText = 'position:absolute; top:100%; left:0; right:0; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 10px 25px rgba(0,0,0,0.15); z-index:1000; max-height:220px; overflow-y:auto; margin-top:4px;';
+
+      if (parent) parent.appendChild(listContainer);
 
       let debounceTimer;
+      let requestController;
+
+      const hideSuggestions = () => {
+        listContainer.classList.remove('open');
+        listContainer.replaceChildren();
+      };
 
       input.addEventListener('input', function() {
         const query = this.value.trim();
         clearTimeout(debounceTimer);
+        if (requestController) requestController.abort();
 
         if (query.length < 2) {
-          listContainer.style.display = 'none';
-          listContainer.innerHTML = '';
+          hideSuggestions();
           return;
         }
 
         const matchedLocal = LOCAL_SUGGESTIONS.filter(item =>
           item.toLowerCase().includes(query.toLowerCase())
         );
-
         renderSuggestions(matchedLocal);
 
         debounceTimer = setTimeout(() => {
-          // Query server places autocomplete proxy
-          fetch(`/api/autocomplete?input=${encodeURIComponent(query)}`)
-            .then(res => res.json())
+          requestController = new AbortController();
+          fetch(`/api/autocomplete?input=${encodeURIComponent(query)}`, {
+            signal: requestController.signal
+          })
+            .then(response => {
+              if (!response.ok) throw new Error('Autocomplete request failed');
+              return response.json();
+            })
             .then(data => {
-              if (data && data.suggestions && data.suggestions.length > 0) {
+              // Ignore a late response if the user has already changed the query.
+              if (input.value.trim() !== query) return;
+              if (data && Array.isArray(data.suggestions) && data.suggestions.length > 0) {
                 const combined = Array.from(new Set([...matchedLocal, ...data.suggestions]));
                 renderSuggestions(combined);
               }
             })
-            .catch(() => {});
+            .catch(error => {
+              if (error.name !== 'AbortError') {
+                // Local suggestions remain available if the network lookup fails.
+              }
+            });
         }, 250);
       });
 
       function renderSuggestions(items) {
-        if (!items || items.length === 0) {
-          listContainer.style.display = 'none';
-          listContainer.innerHTML = '';
+        if (!Array.isArray(items) || items.length === 0) {
+          hideSuggestions();
           return;
         }
 
-        listContainer.innerHTML = items.slice(0, 6).map(item => `
-          <div class="autocomplete-item" style="padding:10px 14px; cursor:pointer; font-size:0.88rem; color:#1e293b; border-bottom:1px solid #f1f5f9;">
-            📍 <strong>${item}</strong>
-          </div>
-        `).join('');
+        listContainer.replaceChildren();
+        items.slice(0, 6).forEach(item => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'autocomplete-item';
+          option.setAttribute('role', 'option');
+          option.style.width = '100%';
+          option.style.textAlign = 'left';
+          option.style.background = '#ffffff';
+          option.style.border = '0';
+          option.style.font = 'inherit';
+          option.textContent = `📍 ${String(item)}`;
 
-        listContainer.style.display = 'block';
-
-        const itemEls = listContainer.querySelectorAll('.autocomplete-item');
-        itemEls.forEach((el, idx) => {
-          el.addEventListener('click', function(e) {
-            e.stopPropagation();
-            input.value = items[idx];
-            listContainer.style.display = 'none';
+          option.addEventListener('click', function(event) {
+            event.stopPropagation();
+            input.value = String(item);
+            hideSuggestions();
             input.dispatchEvent(new Event('input', { bubbles: true }));
             input.dispatchEvent(new Event('change', { bubbles: true }));
           });
+
+          listContainer.appendChild(option);
         });
+
+        listContainer.classList.add('open');
       }
 
-      document.addEventListener('click', function(e) {
-        if (parent && !parent.contains(e.target)) {
-          listContainer.style.display = 'none';
-        }
+      document.addEventListener('click', function(event) {
+        if (parent && !parent.contains(event.target)) hideSuggestions();
+      });
+
+      input.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') hideSuggestions();
       });
     });
   }
