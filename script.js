@@ -85,13 +85,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 3. Customer fare estimates remain disabled until the tariff configuration is published.
   // The public tariff file is intentionally in draft; never show guessed or legacy prices.
+  let tariffQuoteAvailable = false;
+
   function updateAllEstimates() {
-    const quoteMessage = 'Contact us for a confirmed fare';
+    const quoteMessage = tariffQuoteAvailable
+      ? 'Contact us for a confirmed fare'
+      : 'Fare confirmation by our team';
     ['local-fare-display', 'oneway-fare-display', 'outstation-fare-display', 'hourly-fare-display'].forEach(id => {
       const display = document.getElementById(id);
       if (display) display.textContent = quoteMessage;
     });
   }
+
+  // Read publication state from the central tariff configuration on the server.
+  fetch('/api/tariffs/status')
+    .then(response => response.ok ? response.json() : null)
+    .then(status => {
+      tariffQuoteAvailable = Boolean(status && status.quoteAvailable);
+      updateAllEstimates();
+    })
+    .catch(() => updateAllEstimates());
 
   // Attach dynamic input event listeners for live price updates & auto hill detection
   const calcInputs = [
