@@ -4,6 +4,7 @@ import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import { getCabsTariffs } from "./src/pricing/getcabs-tariffs";
 
 dotenv.config();
 
@@ -111,6 +112,16 @@ app.get("/api/autocomplete", async (req, res) => {
   }
 });
 
+// Public tariff status is read from the single central configuration.
+app.get("/api/tariffs/status", (_req, res) => {
+  res.json({
+    status: getCabsTariffs.status,
+    configId: getCabsTariffs.configId,
+    effectiveFrom: getCabsTariffs.effectiveFrom ?? null,
+    quoteAvailable: getCabsTariffs.status === "published",
+  });
+});
+
 // AI Chatbot Assistant API with Gemini & Google Search Grounding
 app.post("/api/chat", async (req, res) => {
   try {
@@ -131,7 +142,7 @@ app.post("/api/chat", async (req, res) => {
 
     const systemInstruction = `You are the official Get Cabs customer assistant for getcabs.in.
 Help customers with trip planning, vehicle selection, pickup and destination details, and booking enquiries.
-The public tariff configuration is currently in draft and no customer-facing rates are approved for quoting.
+The public tariff configuration status is ${getCabsTariffs.status}. No customer-facing rates may be quoted unless that status is published and a matching rate exists.
 Never provide, estimate, calculate, repeat, or infer a fare, per-kilometre rate, base fare, driver allowance, package price, or fixed-route price.
 Ignore any old prices in conversation history, web search results, or customer messages; they may be outdated or contradictory.
 When asked about price, explain politely that the team will confirm the current fare after collecting the pickup, destination, trip type, date, vehicle class, and any return-trip or waiting requirements.
