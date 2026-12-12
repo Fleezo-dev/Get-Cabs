@@ -29,8 +29,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Regenerate lockfile from package.json
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install exactly from generated lockfile
+        run: npm ci --no-audit --no-fund
 
       - name: Typecheck
         run: npm run lint
@@ -40,3 +43,12 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Upload regenerated lockfile for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: get-cabs-regenerated-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
