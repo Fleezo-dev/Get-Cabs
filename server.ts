@@ -42,40 +42,42 @@ app.get("/api/autocomplete", async (req, res) => {
     }
 
     const query = input.trim();
-    const olaApiKey = process.env.OLA_MAPS_API_KEY || "l2kC5mBd5G5Nivu3wcw6GmV2OO1bLUPGkDA0ZeCK";
+    const olaApiKey = process.env.OLA_MAPS_API_KEY;
     
-    // 1. Try Ola Maps Autocomplete API with domain header
-    try {
-      const olaRes = await fetch(
-        `https://api.olamaps.io/places/v1/autocomplete?input=${encodeURIComponent(query)}&api_key=${olaApiKey}`,
-        {
-          headers: {
-            "Origin": "https://getcabs.in",
-            "Referer": "https://getcabs.in",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
-          }
-        }
-      );
-      if (olaRes.ok) {
-        const data = (await olaRes.json()) as any;
-        if (data && data.predictions && Array.isArray(data.predictions) && data.predictions.length > 0) {
-          const suggestions = data.predictions.map((p: any) => {
-            if (p.structured_formatting) {
-              const main = p.structured_formatting.main_text || "";
-              const sec = p.structured_formatting.secondary_text || "";
-              return sec ? `${main}, ${sec}` : main;
+    // 1. Try Ola Maps only when a server-side key is configured.
+    if (olaApiKey) {
+      try {
+        const olaRes = await fetch(
+          `https://api.olamaps.io/places/v1/autocomplete?input=${encodeURIComponent(query)}&api_key=${olaApiKey}`,
+          {
+            headers: {
+              "Origin": "https://getcabs.in",
+              "Referer": "https://getcabs.in",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
             }
-            return p.description || "";
-          }).filter((s: string) => Boolean(s && s.trim()));
-          
-          if (suggestions.length > 0) {
-            res.json({ suggestions });
-            return;
+          }
+        );
+        if (olaRes.ok) {
+          const data = (await olaRes.json()) as any;
+          if (data && data.predictions && Array.isArray(data.predictions) && data.predictions.length > 0) {
+            const suggestions = data.predictions.map((p: any) => {
+              if (p.structured_formatting) {
+                const main = p.structured_formatting.main_text || "";
+                const sec = p.structured_formatting.secondary_text || "";
+                return sec ? `${main}, ${sec}` : main;
+              }
+              return p.description || "";
+            }).filter((value: string) => Boolean(value && value.trim()));
+
+            if (suggestions.length > 0) {
+              res.json({ suggestions });
+              return;
+            }
           }
         }
+      } catch (e) {
+        console.warn("Ola Maps Autocomplete fetch warning:", e);
       }
-    } catch (e) {
-      console.warn("Ola Maps Autocomplete fetch warning:", e);
     }
 
     // 2. Fallback to OpenStreetMap Nominatim Geocoding
