@@ -8,13 +8,12 @@ import type { TariffConfig } from "./tariff-engine";
  * publication. Keep status="draft" until every open item in
  * replica/tariff-review.md has been confirmed.
  *
- * Intentionally not configured yet:
- * - One-way: current vehicle-wise figures conflict with earlier special
- *   one-way vs general outstation enquiry rules.
- * - Hourly/day rental: duration, included-distance and excess-time rules need
- *   explicit modelling and confirmation before they can be calculated safely.
- * - Waiting, driver allowance, tolls, permits and parking: not silently
- *   included in distance rates.
+ * One-way uses the newly specified per-kilometre rate, 130 km minimum and
+ * fixed ₹500 driver allowance for both Sedan and SUV. This remains unpublished
+ * until the complete tariff sheet and operational extras are approved.
+ *
+ * Hourly/day rental remain unconfigured pending confirmation. Waiting, tolls,
+ * permits and parking are not silently included in distance rates.
  */
 export const getCabsTariffs: TariffConfig = {
   schemaVersion: 1,
@@ -25,6 +24,24 @@ export const getCabsTariffs: TariffConfig = {
     { service: "local", vehicle: "mini", baseFare: 80, includedKm: 0, perKm: 28 },
     { service: "local", vehicle: "sedan", baseFare: 80, includedKm: 0, perKm: 28 },
     { service: "local", vehicle: "suv", baseFare: 100, includedKm: 0, perKm: 45 },
+    {
+      service: "one-way",
+      vehicle: "sedan",
+      baseFare: 0,
+      includedKm: 0,
+      perKm: 16,
+      minimumBillableKm: 130,
+      driverAllowance: 500,
+    },
+    {
+      service: "one-way",
+      vehicle: "suv",
+      baseFare: 0,
+      includedKm: 0,
+      perKm: 20,
+      minimumBillableKm: 130,
+      driverAllowance: 500,
+    },
     {
       service: "round-trip",
       vehicle: "sedan",
