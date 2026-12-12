@@ -797,7 +797,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Nilgiris Hill Special',
       duration: 'Full Day / 2 Days',
       distance: '85 KM to Ooty (3 Hours Drive)',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-ooty.png',
       content: `
         <div class="tour-detail-container">
@@ -888,22 +888,22 @@ document.addEventListener('DOMContentLoaded', function () {
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
                     <td>4 Passengers</td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
                     <td>6 Passengers</td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious Boot Space + AC + Hill Specialist</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
                     <td>7 Passengers</td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Reclining Captain Seats + Luxury Suspensions</td>
                   </tr>
                 </tbody>
@@ -928,7 +928,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Tea Hills & Waterfalls',
       duration: '2 Days / 1 Night',
       distance: '160 KM (4.5 Hours Drive)',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-munnar.png',
       content: `
         <div class="tour-detail-container">
@@ -943,7 +943,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4.5 Hours</span></div>
             <div class="tour-spec-item"><span>Route</span><span>via Udumalpet & Marayoor</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>5:30 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1016,20 +1016,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater + AC + Mountain Driver</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Captain Seats + Unmatched Comfort</td>
                   </tr>
                 </tbody>
@@ -1050,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Princess of Hills',
       duration: 'Full Day / 2 Days',
       distance: '175 KM (4.5 Hours Drive)',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-kodaikanal.png',
       content: `
         <div class="tour-detail-container">
@@ -1065,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4.5 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>14 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>5:30 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1131,20 +1131,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>6 Passenger Seats + Luggage Carrier</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Luxury Leather Interiors + Smooth Suspension</td>
                   </tr>
                 </tbody>
@@ -1164,7 +1164,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Weekend Hill Gateway',
       duration: 'Full Day Tour',
       distance: '195 KM (4 Hours Drive)',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-coonoor.png',
       content: `
         <div class="tour-detail-container">
@@ -1179,7 +1179,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Est. Drive Time</span><span>4 Hours</span></div>
             <div class="tour-spec-item"><span>Ghat Road</span><span>20 Hairpin Bends</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6:00 AM Departure</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1237,17 +1237,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and hill-related charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
                     <td>6-Seater Family Comfort</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -1267,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Spiritual & Wellness',
       duration: 'Half Day / Full Day',
       distance: '30 KM from City (45 Mins)',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-adiyogi.png',
       content: `
         <div class="tour-detail-container">
@@ -1282,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Drive Time</span><span>45 Minutes</span></div>
             <div class="tour-spec-item"><span>Road</span><span>Flat Asphalt Road</span></div>
             <div class="tour-spec-item"><span>Ideal Timing</span><span>6 AM or 3 PM</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1344,18 +1344,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                   </tr>
                 </tbody>
               </table>
@@ -1374,7 +1374,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Beaches & Backwaters',
       duration: '2 Days / 1 Night',
       distance: '140 KM to 220 KM',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-wayanad.png',
       content: `
         <div class="tour-detail-container">
@@ -1388,7 +1388,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Chavakkad, Cherai, Kochi, Alleppey</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 5 Hours</span></div>
             <div class="tour-spec-item"><span>Highway</span><span>NH 544 Express Highway</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1437,20 +1437,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater + AC</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Reclining Captain Chairs + Highway Luxury</td>
                   </tr>
                 </tbody>
@@ -1470,7 +1470,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Heritage Pilgrimage',
       duration: '2 Days / 1 Night',
       distance: '140 KM to 215 KM',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-madurai.png',
       content: `
         <div class="tour-detail-container">
@@ -1484,7 +1484,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Guruvayur, Madurai, Trichy</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 4 Hours per Sector</span></div>
             <div class="tour-spec-item"><span>Highways</span><span>NH 44 & NH 83 Expressways</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1532,20 +1532,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater Family Car</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
@@ -1565,7 +1565,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Southern Coast Special',
       duration: '2 Days / 1 Night',
       distance: '400 KM (6.5 Hours Drive)',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-mysore.png',
       content: `
         <div class="tour-detail-container">
@@ -1579,7 +1579,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Total Distance</span><span>400 KM (One Way)</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>6.5 Hours</span></div>
             <div class="tour-spec-item"><span>Highway</span><span>NH 44 North-South Corridor</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1619,17 +1619,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and toll terms as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
                     <td>6 Passenger Seats + Luggage Carrier</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
                     <td>Captain Chairs + Highway Comfort</td>
                   </tr>
                 </tbody>
@@ -1649,7 +1649,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Wildlife & Safari',
       duration: '2 Days / 1 Night',
       distance: '115 KM to 200 KM',
-      startingPrice: 'Quote on request',
+      startingPrice: 'Request a quote',
       img: './public/assets/images/dest-valparai.png',
       content: `
         <div class="tour-detail-container">
@@ -1663,7 +1663,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="tour-spec-item"><span>Destinations</span><span>Mudumalai, Masinagudi, Wayanad, Calicut</span></div>
             <div class="tour-spec-item"><span>Drive Time</span><span>3.5 to 5.5 Hours</span></div>
             <div class="tour-spec-item"><span>Night Ban</span><span>9:00 PM – 6:00 AM (Forest)</span></div>
-            <div class="tour-spec-item"><span>Base Fare</span><span>Quote on request Onwards</span></div>
+            <div class="tour-spec-item"><span>Fare</span><span>Request a quote</span></div>
           </div>
 
           <div class="guide-section-box">
@@ -1714,20 +1714,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 <tbody>
                   <tr>
                     <td><strong>Sedan (Dzire / Etios)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Driver allowance and permit charges as quoted</td>
                   </tr>
                   <tr>
                     <td><strong>SUV (Maruti Ertiga / XL6)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Spacious 6-Seater + AC + Jungle Driver</td>
                   </tr>
                   <tr>
                     <td><strong>Premium SUV (Innova Crysta)</strong></td>
-                    <td>Quote on request</td>
-                    <td>Quote on request</td>
+                    <td>Request a quote</td>
+                    <td>Request a quote</td>
                     <td>Executive Comfort + Reclining Seats</td>
                   </tr>
                 </tbody>
