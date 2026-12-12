@@ -2,39 +2,51 @@
 
 **Status: NOT APPROVED / NOT PUBLISHED**
 
-This worksheet records the latest known internal figures as a starting point. It is not a customer rate card. The website configuration deliberately remains `status: "draft"`, and the quote engine must reject all customer quote attempts while it remains draft.
+This worksheet records the latest known business instructions. It is not a customer rate card. The website configuration deliberately remains `status: "draft"`, and the quote engine must reject customer quote attempts while it remains draft.
 
-## Working figures to verify
+## Current working figures
 
-| Service | Vehicle | Base | Distance rate | Minimum |
-|---|---|---:|---:|---|
-| Local | Mini | ₹80 | ₹28/km | Not specified |
-| Local | Sedan | ₹80 | ₹28/km | Not specified |
-| Local | SUV | ₹100 | ₹45/km | Not specified |
-| One-way drop | Sedan | ₹0 | ₹16/km + ₹500 driver allowance | 130 km minimum coverage |\n| Round trip | Sedan | ₹500 | ₹14/km | 250 km minimum coverage |
-| One-way drop | SUV | ₹0 | ₹20/km + ₹500 driver allowance | 130 km minimum coverage |\n| Round trip | SUV | ₹500 | ₹20/km | 250 km minimum coverage |
+| Service | Vehicle | Working calculation | Minimum / condition |
+|---|---|---|---|
+| Local | Mini | ₹80 + ₹28/km | No minimum confirmed |
+| Local | Sedan | ₹80 + ₹28/km | No minimum confirmed |
+| Local | SUV | ₹100 + ₹45/km | No minimum confirmed |
+| One-way drop | Sedan | ₹16/km + fixed ₹500 driver allowance | 130 km minimum billable distance |
+| One-way drop | SUV | ₹20/km + fixed ₹500 driver allowance | 130 km minimum billable distance |
+| Round trip | Sedan | ₹500 + ₹14/km | 250 km minimum coverage |
+| Round trip | SUV | ₹500 + ₹20/km | 250 km minimum coverage |
+| Hourly rental | As applicable | ₹350/hour, includes 10 km; ₹20/km beyond included distance | Extra-hour / overtime rule still to confirm |
+| Day rental | As applicable | ₹2,000/day + ₹12/km | 100 km minimum coverage; included hours and extra-hour rule still to confirm |
 
-These seven working entries are placed in the TypeScript configuration for validation and test coverage only. They cannot produce a public quote while the status remains draft.
+These are working figures for internal reconciliation only. The seven local, one-way and round-trip entries currently in the TypeScript configuration are for validation and tests; they cannot produce a public quote while status is draft. Hourly and day-rental figures are documented here but are not configured in the engine.
 
-## Rules needing confirmation before publication
+## Confirmed handling instructions
 
-1. **One-way drop — latest instruction:** Do not use the earlier general outstation enquiry pricing or the older vehicle-wise table (Sedan ₹300 + ₹28/km; SUV ₹340 + ₹45/km). The new one-way drop rules are Sedan ₹16/km + fixed ₹500 driver allowance, SUV ₹20/km + fixed ₹500 driver allowance, with a 130 km minimum billable distance for both. The calculator adds the fixed allowance internally to the quote total; it is not a separate customer-facing line item by default.
-2. **Hourly rental.** Earlier working figure: ₹350/hour including 10 km, then ₹20/km beyond that. Confirm whether this is still current and how extra time is billed.
-3. **Day rental.** Earlier working figure: ₹2,000/day + ₹12/km with 100 km minimum coverage. Confirm whether the distance rate is additional to the daily amount, the number of hours included, and extra-hour charges.
-4. **Local waiting.** ₹2/minute was previously specified for Local Normal and Local Minimum Bill. Confirm which vehicle classes and local products this applies to, and whether any grace period exists.
-5. **One-way driver allowance** is set to a fixed ₹500 for Sedan and SUV in this draft. **Round-trip driver allowance** still needs confirmation of amount and whether it is per calendar day; it is not included in the distance formula.
-6. **Tolls, permits and parking.** Confirm that these remain separate at actuals and define how they appear in the final customer quote.
-7. **Minimum coverage.** Confirm the 250 km round-trip minimum is per day and how multi-day trips are counted.
-8. **Fixed route overrides.** Supply the exact origin, destination, service, vehicle class and approved customer total for every exception. No historic website fare has been imported.
-9. **Vehicle classes.** Confirm whether the local ₹80 + ₹28/km rate applies to both Mini and Sedan, and confirm the applicable SUV category.
+1. **One-way drop:** Use only the latest one-way rules above. Do not revive the earlier general outstation enquiry pricing or old table (Sedan ₹300 + ₹28/km; SUV ₹340 + ₹45/km). The fixed ₹500 driver allowance for Sedan and SUV is included in the calculated quote total and remains an internal breakdown item by default, not a separate customer-facing line.
+2. **Local waiting:** Local Normal and Local Minimum Bill waiting is ₹2 per minute. The exact grace period, if any, and the vehicle/product mapping still need confirmation.
+3. **Outstation waiting:** Add additional waiting manually only when required. Do not add an automatic waiting charge or invent a fixed hourly waiting rate.
+4. **Day-rental CC:** Variable; manage it manually for the particular booking. Do not publish or hardcode a universal fixed CC amount.
+5. **Customer quote display:** Show the final confirmed total and applicable exclusions. Do not expose internal fare arithmetic or the driver-allowance line item by default.
+6. **No default tariff:** If a service/vehicle combination has no approved rate, the system must ask for manual confirmation rather than silently substituting a default.
+
+## Rules still needing confirmation
+
+1. **Round-trip driver allowance:** Confirm the amount, whether it is charged per calendar day, and how partial days are treated. It is not currently included in the configured round-trip formula.
+2. **Round-trip minimum coverage:** Confirm whether the 250 km minimum applies per trip or per day, especially for multi-day trips.
+3. **Hourly rental:** Confirm whether ₹350/hour with 10 km included and ₹20/km beyond is still current, and specify extra-hour / overtime billing.
+4. **Day rental:** Confirm whether ₹2,000/day + ₹12/km with 100 km minimum is still current, how many hours are included per day, and extra-hour billing.
+5. **Local waiting:** Confirm grace period and whether ₹2/minute applies to Mini, Sedan and SUV alike, for both Local Normal and Local Minimum Bill products.
+6. **Tolls, permits and parking:** Confirm that these remain separate at actuals and define how applicable exclusions should appear on the final customer quote.
+7. **Vehicle classes:** Confirm whether the local ₹80 + ₹28/km applies to both Mini and Sedan, and identify the exact SUV category covered by ₹100 + ₹45/km.
+8. **Fixed route overrides:** Supply exact origin, destination, service, vehicle class and approved customer total for every exception. No historic website fare has been imported.
 
 ## Publication gate
 
-Do not change `status` to `published` until the business confirms the open rules, all required vehicle/service combinations exist, fixed-route exceptions are reconciled, and build/typecheck/browser tests pass. A published configuration must be versioned with an effective date.
+Do not change `status` to `published` until all open rules above are confirmed, all required vehicle/service combinations exist, fixed-route exceptions are reconciled, and build/typecheck/browser tests pass. A published configuration must be versioned with an effective date.
 
-## Calculation notes
+## Calculation and implementation notes
 
-- The engine calculates a distance-based fare and adds an explicitly configured fixed driver allowance to the quote total. The internal breakdown retains the allowance for audit but customer UI should not automatically itemise it.
-- Waiting, round-trip driver allowance, tolls, permits, parking and other extras are not automatically added. The configured one-way driver allowance is the exception and is included in the one-way quote total.
+- The engine adds the configured one-way driver allowance to the quote total. The internal breakdown retains the allowance for audit.
+- The current engine does not yet model local waiting, manual outstation waiting, hourly rental or day rental. Do not simulate these with hidden defaults; implement them only after the business rules are confirmed.
+- Tolls, permits, parking and other extras are not automatically added.
 - The internal calculation breakdown must not be exposed as a customer-facing itemisation without separate approval.
-- No automatic/default tariff may be substituted for a missing vehicle/service rate.
