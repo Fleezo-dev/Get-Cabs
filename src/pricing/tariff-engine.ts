@@ -23,6 +23,8 @@ export interface DistanceRate {
   minimumBillableKm?: number;
   /** Optional minimum total fare in INR. */
   minimumFare?: number;
+  /** Fixed driver allowance in INR, included in the quote total but kept internal. */
+  driverAllowance?: number;
 }
 
 export interface FixedRouteOverride {
@@ -56,6 +58,7 @@ export interface FareQuote {
     billableKm?: number;
     includedKm?: number;
     perKm?: number;
+    driverAllowance?: number;
     fixedRoute?: string;
   };
 }
@@ -94,6 +97,9 @@ export function validateTariffConfig(config: TariffConfig): string[] {
     }
     if (rate.minimumFare !== undefined && !isValidAmount(rate.minimumFare)) {
       errors.push(`Invalid minimum fare for ${key}.`);
+    }
+    if (rate.driverAllowance !== undefined && !isValidAmount(rate.driverAllowance)) {
+      errors.push(`Invalid driver allowance for ${key}.`);
     }
   }
 
@@ -182,7 +188,8 @@ export function calculateFare(
   const billableKm = Math.max(input.distanceKm, rate.minimumBillableKm ?? 0);
   const chargeableKm = Math.max(0, billableKm - rate.includedKm);
   const calculated = rate.baseFare + chargeableKm * rate.perKm;
-  const total = Math.max(calculated, rate.minimumFare ?? 0);
+  const fareWithAllowance = calculated + (rate.driverAllowance ?? 0);
+  const total = Math.max(fareWithAllowance, rate.minimumFare ?? 0);
 
   return {
     currency: "INR",
@@ -193,6 +200,7 @@ export function calculateFare(
       billableKm,
       includedKm: rate.includedKm,
       perKm: rate.perKm,
+      driverAllowance: rate.driverAllowance,
     },
   };
 }
