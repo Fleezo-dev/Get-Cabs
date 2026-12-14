@@ -52,3 +52,23 @@ test("Google Routes distance requires a server-side API key", async () => {
     /not configured/,
   );
 });
+
+test("Google Routes distance normalizes network failures", async () => {
+  await assert.rejects(
+    () => getGoogleRouteDistanceKm("A", "B", "test-key", async () => {
+      throw new Error("internal network details");
+    }),
+    (error: unknown) =>
+      error instanceof RouteDistanceError &&
+      /could not be completed/.test(error.message) &&
+      !error.message.includes("internal network details"),
+  );
+});
+
+test("Google Routes distance rejects unreadable JSON responses", async () => {
+  await assert.rejects(
+    () => getGoogleRouteDistanceKm("A", "B", "test-key", async () =>
+      new Response("not-json", { status: 200 })),
+    /unreadable response/,
+  );
+});
