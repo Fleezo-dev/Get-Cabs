@@ -189,7 +189,7 @@ app.post("/api/quotes/estimate", async (req, res) => {
       });
       return;
     }
-    const timeMatch = body.departureAt.match(/T(\\d{2}):(\\d{2})/);
+    const timeMatch = body.departureAt.match(/T(\d{2}):(\d{2})/);
     if (!timeMatch || Number(timeMatch[1]) >= 22) {
       res.status(409).json({
         status: "manual_confirmation",
