@@ -44,10 +44,13 @@ This worksheet records the latest business instructions available on 15 December
 
 - The TypeScript tariff engine is currently an isolated module and is explicitly not wired into the live booking UI.
 - The public booking forms currently collect trip enquiries and send a WhatsApp request with the fare marked for team confirmation. They do not calculate or confirm a fare.
-- The server exposes only `/api/tariffs/status`; there is no customer fare-quote endpoint yet.
+- The server exposes `/api/tariffs/status` and a guarded `POST /api/quotes/estimate` endpoint. The quote endpoint validates the service/vehicle request, obtains server-side Google Routes driving distance, handles round-trip distance in both directions, and returns only the final total (never internal fare components).
 - The public chatbot's offline fallback and legacy tariff/package content previously contained older hardcoded amounts. Those displayed amounts have been replaced with quote-confirmation wording in the shared site script; route/package pricing must be individually re-approved before any figures are reintroduced.
 - The booking form's vehicle values (`prime_sedan`, `prime_suv`, `premium_suv`) do not yet map cleanly to the engine's vehicle classes. Do not enable automated quotes until the mapping is explicitly defined.
-- No automatic fare calculation should be enabled until a trusted route-distance source, vehicle mapping, local time-band rules, waiting/extras handling and end-to-end tests are in place.
+- The Google Routes adapter is implemented but requires a server-side `GOOGLE_MAPS_API_KEY`; it is not called while tariffs are draft. See `replica/route-distance-setup.md` for secure setup.
+- Explicit vehicle mapping is implemented for the quote endpoint: Sedan and Prime Sedan map to Sedan; Prime SUV maps to SUV; Premium SUV remains manual because no separate approved rate exists.
+- Local requests at or after 10 PM remain manual because the night time band is not modelled by the current engine. Hourly/day rentals, waiting charges, and all trip-specific extras remain manual.
+- Automated customer quotes remain disabled because the tariff config is still draft. The endpoint returns `409 TARIFFS_UNPUBLISHED` before making any Google Routes API request. Do not change the status to published until the remaining service rules are implemented, the route key is configured securely, and end-to-end browser/mobile tests pass.
 
 ## Publication gate
 
