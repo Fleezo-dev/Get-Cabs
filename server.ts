@@ -124,8 +124,33 @@ app.get("/api/tariffs/status", (_req, res) => {
   });
 });
 
+// Basic per-process protection against accidental or abusive public route-API usage.
+const quoteRateLimit = new Map<string, { startedAt: number; count: number }>();
+
 // Server-side estimate endpoint. Customer quotes remain disabled until tariffs are explicitly published.
 app.post("/api/quotes/estimate", async (req, res) => {
+  const clientKey = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  let bucket = quoteRateLimit.get(clientKey);
+  if (!bucket || now - bucket.startedAt >= 60_000) {
+    bucket = { startedAt: now, count: 0 };
+  }
+  if (bucket.count >= 12) {
+    res.set("Retry-After", String(Math.max(1, Math.ceil((60_000 - (now - bucket.startedAt)) / 1000))));
+    res.status(429).json({
+      status: "manual_confirmation",
+      code: "QUOTE_RATE_LIMITED",
+      message: "Please contact Get Cabs for a fare confirmation.",
+    });
+    return;
+  }
+  bucket.count += 1;
+  quoteRateLimit.set(clientKey, bucket);
+  if (quoteRateLimit.size > 5000) {
+    for (const [key, value] of quoteRateLimit) {
+      if (now - value.startedAt >= 60_000) quoteRateLimit.delete(key);
+    }
+  }
   const body = req.body as {
     service?: unknown;
     vehicle?: unknown;
