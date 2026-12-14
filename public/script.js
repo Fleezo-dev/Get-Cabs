@@ -2291,88 +2291,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function generateAiResponse(input) {
-    const query = input.toLowerCase();
-
-    if (query.includes('ooty') || query.includes('nilgiri') || query.includes('coonoor')) {
-      return `
-        <strong>🚕 Coimbatore to Ooty / Coonoor Cab Details:</strong><br>
-        • <strong>Ooty Bus Stand Oneway:</strong> <strong style="color:var(--brand-red);">₹3,500</strong> (87 KM net drop)<br>
-        • <strong>Coonoor / Kotagiri Oneway:</strong> <strong style="color:var(--brand-red);">₹2,800</strong> (70 KM net drop)<br>
-        • <strong>AC Vehicle:</strong> Mandatory AC enabled for all trips.<br>
-        • <strong>Driver:</strong> Expert Nilgiris hill road drivers included.<br><br>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-          <a href="tel:9894020156" class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;">📞 Call 9894020156</a>
-          <button class="btn btn-yellow" style="padding:6px 12px; font-size:0.78rem;" onclick="window.prefillForm('Coimbatore', 'Ooty Bus Stand', 'oneway')">🚖 Pre-Fill Booking</button>
-        </div>
-      `;
-    }
-
-    if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
-      return `
-        <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
-        • <strong>Airport to Tiruppur:</strong> ₹1,700 (46 KM)<br>
-        • <strong>Airport to Palakkad:</strong> ₹2,200 (61 KM)<br>
-        • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
-        • <strong>Flight Delay Tracking:</strong> Driver waits at arrival hall with zero extra penalty.<br><br>
-        <a href="tel:9894020156" class="btn btn-red" style="padding:6px 14px; font-size:0.8rem; display:inline-block;">📞 Book 24/7 Airport Taxi</a>
-      `;
-    }
-
-    if (query.includes('tariff') || query.includes('rate') || query.includes('price') || query.includes('cost') || query.includes('charge') || query.includes('local')) {
-      return `
-        <strong>📊 Get Cabs Official Fare Card:</strong><br>
-        • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
-        • <strong>1 Hour Rental:</strong> ₹350/hr (includes 10 KM free, extra KM @ ₹25/KM).<br>
-        • <strong>10 Hrs / 100 KM Day Package A:</strong> ₹3,000 (Extra KM ₹10).<br>
-        • <strong>12 Hrs / 100 KM Day Package B:</strong> ₹3,500 (Extra hr ₹150).<br>
-        • <strong>Fixed Oneway Drops:</strong> Annur/Isha ₹1,100, MTP ₹1,400, Pollachi ₹1,600, Tiruppur ₹1,900, Erode ₹3,500, Ooty Bus Stand ₹3,500, Palani ₹3,900.<br><br>
-        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('tariff')">📋 View Full Tariff Card</button>
-      `;
-    }
-
-    if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
-      return `
-        <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
-        • <strong>Annur / Isha Yoga:</strong> ₹1,100 (30-33 KM)<br>
-        • <strong>Mettupalayam:</strong> ₹1,400 (37 KM)<br>
-        • <strong>Pollachi:</strong> ₹1,600 (43 KM)<br>
-        • <strong>Tiruppur / Palakkad:</strong> ₹1,900 (52-55 KM)<br>
-        • <strong>Sathyamangalam:</strong> ₹2,500 (70 KM)<br>
-        • <strong>Erode:</strong> ₹3,500 (100 KM)<br>
-        • <strong>Palani:</strong> ₹3,900 (110 KM)<br><br>
-        <button class="btn btn-red" style="padding:6px 12px; font-size:0.78rem;" onclick="openDedicatedPage('popular-routes')">🗺️ Browse All Fixed Routes</button>
-      `;
-    }
-
-    if (query.includes('discount') || query.includes('spin') || query.includes('coupon') || query.includes('offer')) {
-      openDiscountModal();
-      return `
-        <strong>🎁 Spin & Win Discount Unlocked!</strong><br>
-        I have opened our Spin & Win wheel. Spin the wheel to unlock <strong>₹100 Off Coupon Code: GET100</strong> or a Free Airport Upgrade!
-      `;
-    }
-
-    if (query.includes('contact') || query.includes('number') || query.includes('phone') || query.includes('call') || query.includes('book')) {
-      return `
-        <strong>📞 Contact Get Cabs 24/7:</strong><br>
-        • <strong>Hotline:</strong> <a href="tel:9894020156" style="color:var(--brand-red); font-weight:800;">9894020156</a><br>
-        • <strong>WhatsApp:</strong> <a href="https://wa.me/919894020156" target="_blank" style="color:#25d366; font-weight:800;">Chat on WhatsApp</a><br>
-        • <strong>Office:</strong> Gandhipuram & Peelamedu Airport Rd, Coimbatore<br><br>
-        Call <strong>9894020156</strong> for instant driver dispatch within 10 minutes!
-      `;
-    }
-
-    // Default friendly response
-    return `
-      I am Get Cabs AI Assistant! I can tell you about:<br>
-      • <strong>Local City Taxi Services (Default AC enabled Mini & Sedan)</strong><br>
-      • <strong>Fixed Oneway Drop Rates (Ooty ₹3,500, Pollachi ₹1,600, Palani ₹3,900, Isha ₹1,100, Erode ₹3,500)</strong><br>
-      • <strong>Day Rental Packages (10 Hrs / 100 KM @ ₹3,000, 12 Hrs @ ₹3,500)</strong><br>
-      • <strong>Hourly Rentals (₹350/hr with 10 KM free)</strong><br><br>
-      Need a quick quote? Call <strong>9894020156</strong> or ask me a specific route!
-    `;
+    const query = String(input || "").toLowerCase();
+    const topic = query.includes("price") || query.includes("fare") || query.includes("rate") || query.includes("cost")
+      ? "Our team will confirm the current vehicle-specific fare after checking your route and trip details."
+      : "I can help with your trip enquiry. Please share your pickup, destination, travel date, trip type and preferred vehicle.";
+    return `<strong>🚕 Get Cabs</strong><br>${topic}<br><br><a href="tel:9894020156">Call 9894020156</a> or <a href="https://wa.me/919894020156" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.`;
   }
-
   window.prefillForm = function(pickup, drop, mode) {
     if (aiChatWindow) aiChatWindow.classList.remove('active');
     const bookingSection = document.getElementById('booking-form-section') || document.querySelector('.booking-card');
