@@ -3,17 +3,13 @@ import type { TariffConfig } from "./tariff-engine";
 /**
  * Internal working draft only.
  *
- * These values are a reconciliation starting point based on the latest
- * vehicle-wise figures previously discussed. They are NOT approved for
- * publication. Keep status="draft" until every open item in
- * replica/tariff-review.md has been confirmed.
+ * Latest business-approved outstation figures are applied uniformly to Sedan
+ * and SUV: one-way ₹18/km and round-trip ₹16/km, with a ₹500 driver allowance
+ * and the applicable minimum coverage. Do not restore the older vehicle-wise
+ * ₹16/₹20 and ₹14/₹20 rates.
  *
- * One-way uses the newly specified per-kilometre rate, 130 km minimum and
- * fixed ₹500 driver allowance for both Sedan and SUV. This remains unpublished
- * until the complete tariff sheet and operational extras are approved.
- *
- * Hourly/day rental remain unconfigured pending confirmation. Waiting, tolls,
- * permits and parking are not silently included in distance rates.
+ * This configuration remains unpublished. Local time bands, waiting,
+ * hourly/day rental and trip extras are not fully modelled by this engine.
  */
 export const getCabsTariffs: TariffConfig = {
   schemaVersion: 1,
@@ -29,7 +25,7 @@ export const getCabsTariffs: TariffConfig = {
       vehicle: "sedan",
       baseFare: 0,
       includedKm: 0,
-      perKm: 16,
+      perKm: 18,
       minimumBillableKm: 130,
       driverAllowance: 500,
     },
@@ -38,25 +34,27 @@ export const getCabsTariffs: TariffConfig = {
       vehicle: "suv",
       baseFare: 0,
       includedKm: 0,
-      perKm: 20,
+      perKm: 18,
       minimumBillableKm: 130,
       driverAllowance: 500,
     },
     {
       service: "round-trip",
       vehicle: "sedan",
-      baseFare: 500,
+      baseFare: 0,
       includedKm: 0,
-      perKm: 14,
+      perKm: 16,
       minimumBillableKm: 250,
+      driverAllowance: 500,
     },
     {
       service: "round-trip",
       vehicle: "suv",
-      baseFare: 500,
+      baseFare: 0,
       includedKm: 0,
-      perKm: 20,
+      perKm: 16,
       minimumBillableKm: 250,
+      driverAllowance: 500,
     },
   ],
   fixedRoutes: [],
