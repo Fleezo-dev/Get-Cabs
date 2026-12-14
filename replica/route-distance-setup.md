@@ -2,7 +2,7 @@
 
 **Status: implemented in code; not activated for customer quotes.**
 
-The server-side quote endpoint uses Google Routes API (Compute Routes) to obtain driving distance. It sends address waypoints, uses `TRAFFIC_UNAWARE` routing for a stable distance calculation, and requests only `routes.distanceMeters`. For round trips, the server requests both directions and adds the returned distances (two route requests). The public endpoint also applies a basic per-process limit of 12 requests per minute per client IP.
+The server-side quote endpoint uses Google Routes API (Compute Routes) to obtain driving distance. It sends address waypoints, uses `TRAFFIC_UNAWARE` routing for a stable distance calculation, and requests only `routes.distanceMeters`. For round trips, the server requests both directions and adds the returned distances (two route requests). The public endpoint also applies a basic per-process limit of 12 requests per minute per observed remote address.
 
 ## Deployment configuration
 
@@ -20,7 +20,7 @@ Google currently offers a no-cost Maps Demo Key for eligible personal Google Acc
 6. Never put this key in HTML, JavaScript bundles, committed `.env` files, or WhatsApp messages.
 7. Keep production quotes disabled until the key is restricted, quotas are set, and billing ownership is confirmed.
 
-No route request is made while the tariff configuration remains in draft mode. This avoids unnecessary API calls and prevents the website from presenting an unapproved fare. The server also applies a basic in-memory limit of 12 quote requests per client IP per minute; this is not a substitute for Google Cloud daily quotas or a distributed rate limiter.
+No route request is made while the tariff configuration remains in draft mode. This avoids unnecessary API calls and prevents the website from presenting an unapproved fare. The server also applies a basic in-memory limit of 12 quote requests per observed remote address per minute. Behind a reverse proxy, the app must be configured to trust only the verified proxy chain before this can reliably distinguish end users. This in-memory limit is not a substitute for Google Cloud daily quotas or a distributed rate limiter.
 
 ## Quote endpoint
 
