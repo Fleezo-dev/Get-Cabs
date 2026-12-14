@@ -2,7 +2,7 @@
 
 **Status: implemented in code; not activated for customer quotes.**
 
-The server-side quote endpoint uses Google Routes API (Compute Routes) to obtain driving distance. It sends address waypoints and requests only `routes.distanceMeters`. For round trips, the server requests both directions and adds the returned distances.
+The server-side quote endpoint uses Google Routes API (Compute Routes) to obtain driving distance. It sends address waypoints, uses `TRAFFIC_UNAWARE` routing for a stable distance calculation, and requests only `routes.distanceMeters`. For round trips, the server requests both directions and adds the returned distances (two route requests). The public endpoint also applies a basic per-process limit of 12 requests per minute per client IP.
 
 ## Deployment configuration
 
