@@ -58,32 +58,48 @@ test("round trip applies 250 km minimum plus ₹500 allowance", () => {
   assert.equal(quote.internalBreakdown.driverAllowance, 500);
 });
 
-test("latest one-way rate applies equally to Sedan and SUV", () => {
-  for (const vehicle of ["sedan", "suv"] as const) {
-    const quote = calculateFare(publishedFixture, {
-      ...input,
-      service: "one-way",
-      vehicle,
-      distanceKm: 80,
-    });
-    assert.equal(quote.total, 2840);
+test("one-way uses separate Sedan and SUV rates with 130 km minimum", () => {
+  const sedan = calculateFare(publishedFixture, {
+    ...input,
+    service: "one-way",
+    vehicle: "sedan",
+    distanceKm: 80,
+  });
+  const suv = calculateFare(publishedFixture, {
+    ...input,
+    service: "one-way",
+    vehicle: "suv",
+    distanceKm: 80,
+  });
+  assert.equal(sedan.total, 2840);
+  assert.equal(sedan.internalBreakdown.perKm, 18);
+  assert.equal(suv.total, 3100);
+  assert.equal(suv.internalBreakdown.perKm, 20);
+  for (const quote of [sedan, suv]) {
     assert.equal(quote.internalBreakdown.billableKm, 130);
-    assert.equal(quote.internalBreakdown.perKm, 18);
     assert.equal(quote.internalBreakdown.driverAllowance, 500);
   }
 });
 
-test("latest round-trip rate applies equally to Sedan and SUV", () => {
-  for (const vehicle of ["sedan", "suv"] as const) {
-    const quote = calculateFare(publishedFixture, {
-      ...input,
-      service: "round-trip",
-      vehicle,
-      distanceKm: 300,
-    });
-    assert.equal(quote.total, 5300);
-    assert.equal(quote.internalBreakdown.billableKm, 300);
-    assert.equal(quote.internalBreakdown.perKm, 16);
+test("round trip uses separate Sedan and SUV rates with 250 km minimum", () => {
+  const sedan = calculateFare(publishedFixture, {
+    ...input,
+    service: "round-trip",
+    vehicle: "sedan",
+    distanceKm: 200,
+  });
+  const suv = calculateFare(publishedFixture, {
+    ...input,
+    service: "round-trip",
+    vehicle: "suv",
+    distanceKm: 200,
+  });
+  assert.equal(sedan.total, 4500);
+  assert.equal(sedan.internalBreakdown.perKm, 16);
+  assert.equal(suv.total, 5250);
+  assert.equal(suv.internalBreakdown.perKm, 19);
+  for (const quote of [sedan, suv]) {
+    assert.equal(quote.internalBreakdown.billableKm, 250);
     assert.equal(quote.internalBreakdown.driverAllowance, 500);
   }
 });
