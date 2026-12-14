@@ -30,7 +30,7 @@ export async function getGoogleRouteDistanceKm(
       origin: { address: origin },
       destination: { address: destination },
       travelMode: "DRIVE",
-      routingPreference: "TRAFFIC_AWARE",
+      routingPreference: "TRAFFIC_UNAWARE",
       units: "METRIC",
     }),
     signal: AbortSignal.timeout(10000),
