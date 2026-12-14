@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:pricing": "tsx --test src/pricing/tariff-engine.test.ts",
+    "test:pricing": "tsx --test src/pricing/tariff-engine.test.ts src/pricing/route-distance.test.ts",
     "test:server": "tsx scripts/test-server.ts"
   },
   "dependencies": {
