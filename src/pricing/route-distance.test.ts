@@ -10,6 +10,8 @@ test("Google Routes distance converts metres to kilometres", async () => {
     "test-key",
     async (_url, init) => {
       assert.equal(init?.method, "POST");
+      const requestBody = JSON.parse(String(init?.body)) as { routingPreference?: string };
+      assert.equal(requestBody.routingPreference, "TRAFFIC_UNAWARE");
       const headers = new Headers(init?.headers);
       assert.equal(headers.get("X-Goog-Api-Key"), "test-key");
       assert.equal(headers.get("X-Goog-FieldMask"), "routes.distanceMeters");
