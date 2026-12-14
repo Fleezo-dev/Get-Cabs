@@ -12,8 +12,8 @@ This worksheet records the latest business instructions available on 15 December
 | Local after 10 PM | ₹100 base + ₹30/km | Not separately confirmed | Time-band selection is not yet implemented in the engine |
 | Pure one-way drop | ₹18/km | ₹20/km | 130 km minimum + ₹500 driver bata |
 | Round trip | ₹16/km | ₹19/km | 250 km minimum + ₹500 driver bata |
-| Day rental | ₹2,000/day + ₹12/km | Same latest day-rental instruction | Variable CC is managed manually; do not hardcode a fixed CC |
-| Hourly rental | Minimum 2 hours at ₹375/hour; subsequent hours ₹350/hour | Same latest hourly instruction | 10 km per hour included; additional distance ₹25/km |
+| Day rental | ₹2,000/day + ₹12/km | Vehicle applicability not yet confirmed | Variable CC is managed manually; do not hardcode a fixed CC |
+| Hourly rental | Minimum 2 hours at ₹375/hour; subsequent hours ₹350/hour | Vehicle applicability not yet confirmed | 10 km per hour included; additional distance ₹25/km |
 
 **Outstation vehicle treatment:** Sedan and SUV have separate per-kilometre rates. Both use the same minimum coverage by service and the same ₹500 driver bata.
 
@@ -39,6 +39,15 @@ This worksheet records the latest business instructions available on 15 December
 - Local waiting and manually added outstation waiting are not implemented in the engine.
 - Tolls, permits, parking and other trip-specific extras are not automatically added.
 - The internal calculation breakdown must not be exposed as a customer-facing itemisation without separate approval.
+
+## Website quotation-flow audit
+
+- The TypeScript tariff engine is currently an isolated module and is explicitly not wired into the live booking UI.
+- The public booking forms currently collect trip enquiries and send a WhatsApp request with the fare marked for team confirmation. They do not calculate or confirm a fare.
+- The server exposes only `/api/tariffs/status`; there is no customer fare-quote endpoint yet.
+- The public chatbot's offline fallback and legacy tariff/package content previously contained older hardcoded amounts. Those displayed amounts have been replaced with quote-confirmation wording in the shared site script; route/package pricing must be individually re-approved before any figures are reintroduced.
+- The booking form's vehicle values (`prime_sedan`, `prime_suv`, `premium_suv`) do not yet map cleanly to the engine's vehicle classes. Do not enable automated quotes until the mapping is explicitly defined.
+- No automatic fare calculation should be enabled until a trusted route-distance source, vehicle mapping, local time-band rules, waiting/extras handling and end-to-end tests are in place.
 
 ## Publication gate
 
