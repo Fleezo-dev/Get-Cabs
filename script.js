@@ -2144,7 +2144,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
       return `
-        <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
+        <strong>✈️ Coimbatore Airport (CJB) Fare Enquiry:</strong><br>
         • <strong>Airport to Tiruppur:</strong> Quote on request (46 KM)<br>
         • <strong>Airport to Palakkad:</strong> Quote on request (61 KM)<br>
         • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
@@ -2155,7 +2155,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('tariff') || query.includes('rate') || query.includes('price') || query.includes('cost') || query.includes('charge') || query.includes('local')) {
       return `
-        <strong>📊 Get Cabs Official Fare Card:</strong><br>
+        <strong>📊 Get Cabs Fare Enquiry:</strong><br>
         • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
         • <strong>1 Hour Rental:</strong> Quote on request (includes 10 KM free, extra KM @ Quote on request).<br>
         • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
@@ -2167,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
       return `
-        <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
+        <strong>🗺️ Popular Route Fare Enquiries from Coimbatore:</strong><br>
         • <strong>Annur / Isha Yoga:</strong> Quote on request (30-33 KM)<br>
         • <strong>Mettupalayam:</strong> Quote on request (37 KM)<br>
         • <strong>Pollachi:</strong> Quote on request (43 KM)<br>
