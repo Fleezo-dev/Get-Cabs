@@ -85,6 +85,28 @@ async function main() {
           throw new Error(`Expected draft quote request to require manual confirmation; received ${JSON.stringify(draftQuote)}`);
         }
 
+        for (let request = 0; request < 10; request += 1) {
+          const allowedResponse = await fetch(`${baseUrl}/api/quotes/estimate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ service: "invalid" }),
+            signal: AbortSignal.timeout(1500),
+          });
+          if (allowedResponse.status !== 400) {
+            throw new Error(`Expected quote request ${request + 3} to remain below the rate limit; received HTTP ${allowedResponse.status}`);
+          }
+        }
+
+        const limitedResponse = await fetch(`${baseUrl}/api/quotes/estimate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ service: "invalid" }),
+          signal: AbortSignal.timeout(1500),
+        });
+        if (limitedResponse.status !== 429) {
+          throw new Error(`Expected quote rate limit to return HTTP 429; received ${limitedResponse.status}`);
+        }
+
         ready = true;
         process.stdout.write("Server smoke test passed: health endpoint responds and draft tariffs remain unavailable.\n");
         break;
