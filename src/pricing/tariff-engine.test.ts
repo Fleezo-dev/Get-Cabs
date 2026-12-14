@@ -46,15 +46,62 @@ test("local sedan calculation uses base plus travelled kilometres", () => {
   assert.equal(quote.internalBreakdown.baseFare, 80);
 });
 
-test("round trip applies the 250 km minimum coverage", () => {
+test("round trip applies 250 km minimum plus ₹500 allowance", () => {
   const quote = calculateFare(publishedFixture, {
     ...input,
     service: "round-trip",
     vehicle: "sedan",
     distanceKm: 100,
   });
-  assert.equal(quote.total, 4000);
+  assert.equal(quote.total, 4500);
   assert.equal(quote.internalBreakdown.billableKm, 250);
+  assert.equal(quote.internalBreakdown.driverAllowance, 500);
+});
+
+test("one-way uses separate Sedan and SUV rates with 130 km minimum", () => {
+  const sedan = calculateFare(publishedFixture, {
+    ...input,
+    service: "one-way",
+    vehicle: "sedan",
+    distanceKm: 80,
+  });
+  const suv = calculateFare(publishedFixture, {
+    ...input,
+    service: "one-way",
+    vehicle: "suv",
+    distanceKm: 80,
+  });
+  assert.equal(sedan.total, 2840);
+  assert.equal(sedan.internalBreakdown.perKm, 18);
+  assert.equal(suv.total, 3100);
+  assert.equal(suv.internalBreakdown.perKm, 20);
+  for (const quote of [sedan, suv]) {
+    assert.equal(quote.internalBreakdown.billableKm, 130);
+    assert.equal(quote.internalBreakdown.driverAllowance, 500);
+  }
+});
+
+test("round trip uses separate Sedan and SUV rates with 250 km minimum", () => {
+  const sedan = calculateFare(publishedFixture, {
+    ...input,
+    service: "round-trip",
+    vehicle: "sedan",
+    distanceKm: 200,
+  });
+  const suv = calculateFare(publishedFixture, {
+    ...input,
+    service: "round-trip",
+    vehicle: "suv",
+    distanceKm: 200,
+  });
+  assert.equal(sedan.total, 4500);
+  assert.equal(sedan.internalBreakdown.perKm, 16);
+  assert.equal(suv.total, 5250);
+  assert.equal(suv.internalBreakdown.perKm, 19);
+  for (const quote of [sedan, suv]) {
+    assert.equal(quote.internalBreakdown.billableKm, 250);
+    assert.equal(quote.internalBreakdown.driverAllowance, 500);
+  }
 });
 
 test("exact fixed-route override takes precedence over distance rate", () => {
@@ -93,31 +140,6 @@ test("negative or non-finite distance is rejected", () => {
       /Distance must be a non-negative number/,
     );
   }
-});
-
-
-test("one-way sedan applies 130 km minimum plus fixed driver allowance", () => {
-  const quote = calculateFare(publishedFixture, {
-    ...input,
-    service: "one-way",
-    vehicle: "sedan",
-    distanceKm: 80,
-  });
-  assert.equal(quote.total, 2580);
-  assert.equal(quote.internalBreakdown.billableKm, 130);
-  assert.equal(quote.internalBreakdown.driverAllowance, 500);
-});
-
-test("one-way SUV applies its per-km rate plus fixed driver allowance", () => {
-  const quote = calculateFare(publishedFixture, {
-    ...input,
-    service: "one-way",
-    vehicle: "suv",
-    distanceKm: 150,
-  });
-  assert.equal(quote.total, 3500);
-  assert.equal(quote.internalBreakdown.billableKm, 150);
-  assert.equal(quote.internalBreakdown.driverAllowance, 500);
 });
 
 test("duplicate service/vehicle rates are rejected", () => {

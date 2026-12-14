@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
   forms.forEach(item => {
     const formEl = document.getElementById(item.id);
     if (formEl) {
-      formEl.addEventListener('submit', function (e) {
+      formEl.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         // Extract values dynamically
@@ -150,6 +150,41 @@ document.addEventListener('DOMContentLoaded', function () {
         let time = formEl.querySelector('[data-field="time"]')?.value || 'Immediate';
         let phone = formEl.querySelector('[data-field="phone"]')?.value || '9894020156';
         let fare = 'Fare to be confirmed by Get Cabs';
+        let quoteNote = '';
+        const serviceByForm = {
+          'form-local': 'local',
+          'form-oneway': 'one-way',
+          'form-outstation': 'round-trip'
+        };
+        const quoteService = serviceByForm[item.id];
+        const vehicleSelect = formEl.querySelector('select[id$="-cab-type"]');
+        const vehicle = vehicleSelect?.value || '';
+        const vehicleLabel = vehicleSelect?.selectedOptions?.[0]?.textContent?.trim() || 'Not specified';
+
+        // Only request an estimate after the server says tariffs are published.
+        // Hourly packages and unsupported vehicle/time combinations remain manual.
+        if (tariffQuoteAvailable && quoteService && vehicle) {
+          try {
+            const quoteResponse = await fetch('/api/quotes/estimate', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                service: quoteService,
+                vehicle,
+                origin: pickup,
+                destination: drop,
+                ...(quoteService === 'local' ? { departureAt: date } : {})
+              })
+            });
+            const quoteData = await quoteResponse.json();
+            if (quoteResponse.ok && quoteData.status === 'quote' && Number.isFinite(quoteData.total)) {
+              fare = '₹' + Math.round(quoteData.total).toLocaleString('en-IN') + ' (estimate; applicable extras may apply)';
+              quoteNote = quoteData.note || 'Waiting and trip-specific extras may be confirmed separately.';
+            }
+          } catch (quoteError) {
+            console.warn('Fare estimate unavailable; continuing with manual confirmation.', quoteError);
+          }
+        }
 
         if (modalDetails) {
           // Build the booking summary with DOM nodes and textContent.
@@ -174,11 +209,18 @@ document.addEventListener('DOMContentLoaded', function () {
           addSummaryRow('Drop Location / Destination', drop);
           addSummaryRow('Date & Time', `${date} at ${time}`);
           addSummaryRow('Customer Phone', phone);
+          addSummaryRow('Vehicle', vehicleLabel);
           addSummaryRow('Fare', fare, true);
+          if (quoteNote) {
+            const quoteInfo = document.createElement('p');
+            quoteInfo.style.cssText = 'font-size:0.8rem; color:#64748b; margin-top:6px;';
+            quoteInfo.textContent = quoteNote;
+            summary.appendChild(quoteInfo);
+          }
 
           const notice = document.createElement('p');
           notice.style.cssText = 'font-size:0.875rem; color:#065f46; background:#ecfdf5; padding:12px; border-radius:8px; font-weight:600;';
-          notice.textContent = 'This is a booking enquiry, not a confirmed booking. Send the request on WhatsApp and our team will contact you to confirm cab availability, pickup details and fare. For phone booking support, call 9894020156.';
+          notice.textContent = 'This is a booking enquiry, not a confirmed booking. Any displayed fare is an estimate only; Get Cabs will confirm cab availability, pickup details and applicable extras before accepting the booking. For phone booking support, call 9894020156.';
           modalDetails.replaceChildren(summary, notice);
 
           // Dynamic WhatsApp link with formatted booking message
@@ -189,7 +231,8 @@ document.addEventListener('DOMContentLoaded', function () {
             `• *Drop:* ${drop}\n` +
             `• *Date & Time:* ${date} ${time !== 'Immediate' ? 'at ' + time : ''}\n` +
             `• *Phone:* ${phone}\n` +
-            `• *Fare:* To be confirmed by Get Cabs\n\n` +
+            `• *Vehicle:* ${vehicleLabel}\n` +
+            `• *Fare:* ${fare}\n\n` +
             `Please check cab availability and confirm my booking details and fare.`
           );
           const waBtn = document.getElementById('modal-whatsapp-btn');
@@ -2101,7 +2144,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('airport') || query.includes('cjb') || query.includes('peelamedu') || query.includes('flight')) {
       return `
-        <strong>✈️ Coimbatore Airport (CJB) Fixed Drop Rates:</strong><br>
+        <strong>✈️ Coimbatore Airport (CJB) Fare Enquiry:</strong><br>
         • <strong>Airport to Tiruppur:</strong> Quote on request (46 KM)<br>
         • <strong>Airport to Palakkad:</strong> Quote on request (61 KM)<br>
         • <strong>Local Airport Drop/Pickup:</strong> Default AC Mini & Sedan cabs available 24/7.<br>
@@ -2112,7 +2155,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('tariff') || query.includes('rate') || query.includes('price') || query.includes('cost') || query.includes('charge') || query.includes('local')) {
       return `
-        <strong>📊 Get Cabs Official Fare Card:</strong><br>
+        <strong>📊 Get Cabs Fare Enquiry:</strong><br>
         • <strong>Local City Cab:</strong> Upfront fixed local taxi packages with mandatory default AC.<br>
         • <strong>1 Hour Rental:</strong> Quote on request (includes 10 KM free, extra KM @ Quote on request).<br>
         • <strong>Hourly and day rentals:</strong> Package duration, included distance and extra-time or extra-distance charges are confirmed in your quote.<br>
@@ -2124,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (query.includes('pollachi') || query.includes('palani') || query.includes('tirupur') || query.includes('erode') || query.includes('isha') || query.includes('route')) {
       return `
-        <strong>🗺️ Official Fixed Drop Rates from Coimbatore:</strong><br>
+        <strong>🗺️ Popular Route Fare Enquiries from Coimbatore:</strong><br>
         • <strong>Annur / Isha Yoga:</strong> Quote on request (30-33 KM)<br>
         • <strong>Mettupalayam:</strong> Quote on request (37 KM)<br>
         • <strong>Pollachi:</strong> Quote on request (43 KM)<br>

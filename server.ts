@@ -5,6 +5,8 @@ import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import { getCabsTariffs } from "./src/pricing/getcabs-tariffs";
+import { calculateFare, TariffConfigurationError, type ServiceType } from "./src/pricing/tariff-engine";
+import { getGoogleRouteDistanceKm, RouteDistanceError } from "./src/pricing/route-distance";
 
 dotenv.config();
 
@@ -122,6 +124,168 @@ app.get("/api/tariffs/status", (_req, res) => {
   });
 });
 
+// Basic per-process protection against accidental or abusive public route-API usage.
+const quoteRateLimit = new Map<string, { startedAt: number; count: number }>();
+
+// Server-side estimate endpoint. Customer quotes remain disabled until tariffs are explicitly published.
+app.post("/api/quotes/estimate", async (req, res) => {
+  const clientKey = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  let bucket = quoteRateLimit.get(clientKey);
+  if (!bucket || now - bucket.startedAt >= 60_000) {
+    bucket = { startedAt: now, count: 0 };
+  }
+  if (bucket.count >= 12) {
+    res.set("Retry-After", String(Math.max(1, Math.ceil((60_000 - (now - bucket.startedAt)) / 1000))));
+    res.status(429).json({
+      status: "manual_confirmation",
+      code: "QUOTE_RATE_LIMITED",
+      message: "Please contact Get Cabs for a fare confirmation.",
+    });
+    return;
+  }
+  bucket.count += 1;
+  quoteRateLimit.set(clientKey, bucket);
+  if (quoteRateLimit.size > 5000) {
+    for (const [key, value] of quoteRateLimit) {
+      if (now - value.startedAt >= 60_000) quoteRateLimit.delete(key);
+    }
+  }
+  const body = req.body as {
+    service?: unknown;
+    vehicle?: unknown;
+    origin?: unknown;
+    destination?: unknown;
+    departureAt?: unknown;
+  };
+
+  const allowedServices: ServiceType[] = ["local", "one-way", "round-trip"];
+  if (
+    typeof body.service !== "string" ||
+    !allowedServices.includes(body.service as ServiceType) ||
+    typeof body.vehicle !== "string" ||
+    typeof body.origin !== "string" ||
+    typeof body.destination !== "string" ||
+    body.origin.trim().length < 2 ||
+    body.origin.trim().length > 200 ||
+    body.destination.trim().length < 2 ||
+    body.destination.trim().length > 200
+  ) {
+    res.status(400).json({
+      status: "manual_confirmation",
+      code: "INVALID_REQUEST",
+      message: "Please provide a valid trip type, vehicle, pickup and destination.",
+    });
+    return;
+  }
+
+  // Do not spend route API quota or calculate from a draft tariff configuration.
+  if (getCabsTariffs.status !== "published") {
+    res.status(409).json({
+      status: "manual_confirmation",
+      code: "TARIFFS_UNPUBLISHED",
+      message: "Our team will confirm the current fare for this trip.",
+    });
+    return;
+  }
+
+  const vehicleMap: Record<string, "sedan" | "suv" | null> = {
+    sedan: "sedan",
+    prime_sedan: "sedan",
+    prime_suv: "suv",
+    premium_suv: null,
+  };
+  const vehicle = vehicleMap[body.vehicle];
+  if (!vehicle) {
+    res.status(409).json({
+      status: "manual_confirmation",
+      code: "VEHICLE_RATE_UNAVAILABLE",
+      message: "Our team will confirm the fare for this vehicle category.",
+    });
+    return;
+  }
+
+  if (body.service === "local") {
+    if (typeof body.departureAt !== "string" || !Number.isFinite(Date.parse(body.departureAt))) {
+      res.status(400).json({
+        status: "manual_confirmation",
+        code: "DEPARTURE_TIME_REQUIRED",
+        message: "Please provide the local pickup date and time.",
+      });
+      return;
+    }
+    const timeMatch = body.departureAt.match(/T(\d{2}):(\d{2})/);
+    if (!timeMatch || Number(timeMatch[1]) >= 22) {
+      res.status(409).json({
+        status: "manual_confirmation",
+        code: "LOCAL_NIGHT_RATE_REQUIRES_CONFIRMATION",
+        message: "Our team will confirm the applicable local night fare.",
+      });
+      return;
+    }
+  }
+
+  const apiKey = process.env.GOOGLE_MAPS_API_KEY;
+  if (!apiKey) {
+    res.status(503).json({
+      status: "manual_confirmation",
+      code: "ROUTE_DISTANCE_NOT_CONFIGURED",
+      message: "Our team will confirm the route distance and fare.",
+    });
+    return;
+  }
+
+  try {
+    const origin = body.origin.trim();
+    const destination = body.destination.trim();
+    const outwardKm = await getGoogleRouteDistanceKm(origin, destination, apiKey);
+    const distanceKm = body.service === "round-trip"
+      ? outwardKm + await getGoogleRouteDistanceKm(destination, origin, apiKey)
+      : outwardKm;
+
+    const quote = calculateFare(getCabsTariffs, {
+      service: body.service as ServiceType,
+      vehicle,
+      origin,
+      destination,
+      distanceKm,
+    });
+
+    // Only the final total is returned. Internal fare components are never exposed.
+    res.json({
+      status: "quote",
+      currency: quote.currency,
+      total: quote.total,
+      distanceKm: Math.round(distanceKm * 10) / 10,
+      note: "Waiting, tolls, permits, parking and other trip-specific extras are confirmed separately where applicable.",
+    });
+  } catch (error) {
+    if (error instanceof TariffConfigurationError) {
+      res.status(409).json({
+        status: "manual_confirmation",
+        code: "MANUAL_CONFIRMATION_REQUIRED",
+        message: "Our team will confirm the current fare for this trip.",
+      });
+      return;
+    }
+    if (error instanceof RouteDistanceError) {
+      console.warn("Route distance unavailable:", error.message);
+      res.status(502).json({
+        status: "manual_confirmation",
+        code: "ROUTE_DISTANCE_UNAVAILABLE",
+        message: "Our team will confirm the route distance and fare.",
+      });
+      return;
+    }
+    console.error("Quote estimate failed:", error);
+    res.status(500).json({
+      status: "manual_confirmation",
+      code: "QUOTE_ESTIMATE_FAILED",
+      message: "Our team will confirm the current fare for this trip.",
+    });
+  }
+});
+
 // AI Chatbot Assistant API with Gemini & Google Search Grounding
 app.post("/api/chat", async (req, res) => {
   try {
@@ -169,7 +333,7 @@ Keep replies concise, helpful, and clear. Always include [Call / WhatsApp 989402
     });
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.7-flash',
+      model: 'gemini-3.8-flash',
       contents: contents,
       config: {
         systemInstruction,
