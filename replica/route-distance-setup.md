@@ -6,13 +6,21 @@ The server-side quote endpoint uses Google Routes API (Compute Routes) to obtain
 
 ## Deployment configuration
 
-1. Enable **Routes API** in the Google Cloud project used by Get Cabs.
-2. Create a server-side API key restricted to the Routes API. Where supported, also apply an appropriate server/IP restriction for the hosting environment.
-3. Store the key in the hosting provider's encrypted environment variables as `GOOGLE_MAPS_API_KEY`.
-4. Never put this key in HTML, JavaScript bundles, repository files, or WhatsApp messages.
-5. Keep the key unset until the Google Cloud billing account, API restrictions and expected usage are reviewed.
+### Test without enabling billing
 
-No route request is made while the tariff configuration remains in draft mode. This avoids unnecessary API calls and prevents the website from presenting an unapproved fare.
+Google currently offers a no-cost Maps Demo Key for eligible personal Google Accounts. It supports Routes API `computeRoutes` with daily limits and does not require a Google Cloud project or billing account. This is suitable for a controlled integration test, not as an assumed production quota. See Google's [Routes API setup guide](https://developers.google.com/maps/documentation/routes/get-api-key?setupProd=enable) and [usage/billing guide](https://developers.google.com/maps/documentation/routes/usage-and-billing).
+
+### Production setup
+
+1. Confirm the Google Cloud project and billing account you intend to use.
+2. Enable **Routes API** (`routes.googleapis.com`).
+3. Create a separate server-side API key and restrict its API access to Routes API. Add an IP/application restriction appropriate to the hosting environment where supported.
+4. Set a conservative daily quota in Google Maps Platform > Quotas and monitor usage before increasing it. A round-trip estimate uses two Compute Routes requests; a one-way or local estimate uses one.
+5. Store the key in the host's encrypted secret manager as `GOOGLE_MAPS_API_KEY`. This repository's `.env.example` documents the variable. The project environment template indicates AI Studio/Cloud Run is one deployment path; if using AI Studio, configure it through the AI Studio Secrets panel. If the site is hosted elsewhere, use that host's secret manager.
+6. Never put this key in HTML, JavaScript bundles, committed `.env` files, or WhatsApp messages.
+7. Keep production quotes disabled until the key is restricted, quotas are set, and billing ownership is confirmed.
+
+No route request is made while the tariff configuration remains in draft mode. This avoids unnecessary API calls and prevents the website from presenting an unapproved fare. The server also applies a basic in-memory limit of 12 quote requests per client IP per minute; this is not a substitute for Google Cloud daily quotas or a distributed rate limiter.
 
 ## Quote endpoint
 
