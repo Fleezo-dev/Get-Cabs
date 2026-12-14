@@ -308,7 +308,7 @@ Keep replies concise, helpful, and clear. Always include [Call / WhatsApp 989402
     });
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.7-flash',
+      model: 'gemini-3.8-flash',
       contents: contents,
       config: {
         systemInstruction,
