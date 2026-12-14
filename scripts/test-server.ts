@@ -56,6 +56,35 @@ async function main() {
           );
         }
 
+        const invalidQuoteResponse = await fetch(`${baseUrl}/api/quotes/estimate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ service: "not-a-service" }),
+          signal: AbortSignal.timeout(1500),
+        });
+        if (invalidQuoteResponse.status !== 400) {
+          throw new Error(`Expected invalid quote request to return HTTP 400; received ${invalidQuoteResponse.status}`);
+        }
+
+        const draftQuoteResponse = await fetch(`${baseUrl}/api/quotes/estimate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service: "one-way",
+            vehicle: "sedan",
+            origin: "Gandhipuram, Coimbatore",
+            destination: "Coimbatore Airport",
+          }),
+          signal: AbortSignal.timeout(1500),
+        });
+        const draftQuote = await draftQuoteResponse.json() as {
+          status?: string;
+          code?: string;
+        };
+        if (draftQuoteResponse.status !== 409 || draftQuote.status !== "manual_confirmation" || draftQuote.code !== "TARIFFS_UNPUBLISHED") {
+          throw new Error(`Expected draft quote request to require manual confirmation; received ${JSON.stringify(draftQuote)}`);
+        }
+
         ready = true;
         process.stdout.write("Server smoke test passed: health endpoint responds and draft tariffs remain unavailable.\n");
         break;
