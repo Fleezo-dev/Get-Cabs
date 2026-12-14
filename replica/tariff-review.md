@@ -42,15 +42,14 @@ This worksheet records the latest business instructions available on 15 December
 
 ## Website quotation-flow audit
 
-- The TypeScript tariff engine is currently an isolated module and is explicitly not wired into the live booking UI.
-- The public booking forms currently collect trip enquiries and send a WhatsApp request with the fare marked for team confirmation. They do not calculate or confirm a fare.
+- The TypeScript tariff engine is connected to a guarded server quote endpoint, and the booking enquiry flow can call it only after the server reports a published tariff configuration.
+- The public booking forms still submit booking enquiries for team confirmation. Because the tariff configuration remains draft, they currently show manual fare confirmation and do not calculate or confirm a customer fare.
 - The server exposes `/api/tariffs/status` and a guarded `POST /api/quotes/estimate` endpoint. The quote endpoint validates the service/vehicle request, obtains server-side Google Routes driving distance, handles round-trip distance in both directions, and returns only the final total (never internal fare components).
 - The public chatbot's offline fallback and legacy tariff/package content previously contained older hardcoded amounts. Those displayed amounts have been replaced with quote-confirmation wording in the shared site script; route/package pricing must be individually re-approved before any figures are reintroduced.
-- The booking form's vehicle values (`prime_sedan`, `prime_suv`, `premium_suv`) do not yet map cleanly to the engine's vehicle classes. Do not enable automated quotes until the mapping is explicitly defined.
+- Explicit vehicle mapping is implemented for the quote endpoint: `sedan` and `prime_sedan` map to Sedan; `prime_suv` maps to SUV; `premium_suv` remains manual because no separate approved Premium SUV rate exists.
 - The Google Routes adapter is implemented but requires a server-side `GOOGLE_MAPS_API_KEY`; it is not called while tariffs are draft. See `replica/route-distance-setup.md` for secure setup.
-- Explicit vehicle mapping is implemented for the quote endpoint: Sedan and Prime Sedan map to Sedan; Prime SUV maps to SUV; Premium SUV remains manual because no separate approved rate exists.
 - Local requests at or after 10 PM remain manual because the night time band is not modelled by the current engine. Hourly/day rentals, waiting charges, and all trip-specific extras remain manual.
-- Automated customer quotes remain disabled because the tariff config is still draft. The endpoint returns `409 TARIFFS_UNPUBLISHED` before making any Google Routes API request. Do not change the status to published until the remaining service rules are implemented, the route key is configured securely, and end-to-end browser/mobile tests pass.
+- Automated customer quotes remain disabled because the tariff config is still draft. The endpoint returns `409 TARIFFS_UNPUBLISHED` before making any Google Routes API request. A no-cost Maps Demo Key may be used for controlled integration testing; production requires a restricted key, confirmed billing and a daily quota. See `replica/route-distance-setup.md`. Do not change the status to published until the remaining service rules are implemented, the route key is configured securely, and end-to-end browser/mobile tests pass.
 
 ## Publication gate
 
