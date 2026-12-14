@@ -2,33 +2,34 @@
 
 **Status: NOT APPROVED / NOT PUBLISHED**
 
-This worksheet records the latest business instructions available on 14 December 2026. It is an internal working reference, not a customer rate card. The website configuration deliberately remains `status: "draft"`, and the quote engine must reject customer quote attempts while it remains draft.
+This worksheet records the latest business instructions available on 15 December 2026. It is an internal working reference, not a customer rate card. The website configuration deliberately remains `status: "draft"`, and the quote engine must reject customer quote attempts while it remains draft.
 
 ## Latest working tariff instructions
 
-| Service | Current instruction | Notes |
-|---|---|---|
-| Local daytime | ₹80 base + ₹28/km | Local Normal / Minimum Bill waiting: ₹2/minute |
-| Local after 10 PM | ₹100 base + ₹30/km | Time-band selection is not yet implemented in the engine |
-| Pure one-way drop | ₹18/km | 130 km minimum coverage + ₹500 driver bata |
-| Round trip | ₹16/km | 250 km minimum coverage + ₹500 driver bata |
-| Day rental | ₹2,000/day + ₹12/km | Variable CC is managed manually; do not hardcode a fixed CC |
-| Hourly rental | Minimum 2 hours at ₹375/hour; subsequent hours ₹350/hour | 10 km per hour included; additional distance ₹25/km |
+| Service | Sedan | SUV | Coverage and allowance |
+|---|---:|---:|---|
+| Local daytime | ₹80 base + ₹28/km | ₹100 base + ₹45/km | Local Normal / Minimum Bill waiting: ₹2/minute |
+| Local after 10 PM | ₹100 base + ₹30/km | Not separately confirmed | Time-band selection is not yet implemented in the engine |
+| Pure one-way drop | ₹18/km | ₹20/km | 130 km minimum + ₹500 driver bata |
+| Round trip | ₹16/km | ₹19/km | 250 km minimum + ₹500 driver bata |
+| Day rental | ₹2,000/day + ₹12/km | Same latest day-rental instruction | Variable CC is managed manually; do not hardcode a fixed CC |
+| Hourly rental | Minimum 2 hours at ₹375/hour; subsequent hours ₹350/hour | Same latest hourly instruction | 10 km per hour included; additional distance ₹25/km |
 
-**Vehicle treatment:** The latest one-way and round-trip rates apply uniformly to Sedan and SUV. Do not retain the older separate SUV rates (₹20/km one-way or ₹20/km round trip), or the older Sedan rates (₹16/km one-way or ₹14/km round trip).
-
-The current TypeScript draft stores the same one-way and round-trip rates for Sedan and SUV, including the ₹500 driver allowance in the internal quote total. It remains unpublished.
+**Outstation vehicle treatment:** Sedan and SUV have separate per-kilometre rates. Both use the same minimum coverage by service and the same ₹500 driver bata.
 
 ## Confirmed handling instructions
 
-1. **One-way drop:** Use ₹18/km, 130 km minimum and ₹500 driver bata for both Sedan and SUV.
-2. **Round trip:** Use ₹16/km, 250 km minimum and ₹500 driver bata for both Sedan and SUV.
-3. **Tolls, permits and parking:** Extra where applicable; do not silently include them in the distance rate.
-4. **Local waiting:** Local Normal and Local Minimum Bill waiting is ₹2 per minute. Do not assume a grace period unless separately confirmed.
-5. **Outstation waiting:** Add additional waiting manually only when required. Do not add an automatic waiting charge or invent a fixed hourly waiting rate.
-6. **Day-rental CC:** Variable; manage it manually for the particular booking. Do not publish or hardcode a universal fixed CC amount.
-7. **Customer quote display:** Show the final confirmed total and applicable exclusions. Do not expose internal fare arithmetic or the driver-allowance line item by default.
-8. **No default tariff:** If a service/vehicle combination has no approved rate, ask for manual confirmation rather than silently substituting a default.
+1. **Sedan one-way:** ₹18/km, 130 km minimum and ₹500 driver bata.
+2. **SUV one-way:** ₹20/km, 130 km minimum and ₹500 driver bata.
+3. **Sedan round trip:** ₹16/km, 250 km minimum and ₹500 driver bata.
+4. **SUV round trip:** ₹19/km, 250 km minimum and ₹500 driver bata.
+5. **Minimum calculated totals:** Sedan one-way ₹2,840; SUV one-way ₹3,100; Sedan round trip ₹4,500; SUV round trip ₹5,250.
+6. **Tolls, permits and parking:** Extra where applicable; do not silently include them in the distance rate.
+7. **Local waiting:** Local Normal and Local Minimum Bill waiting is ₹2 per minute. Do not assume a grace period unless separately confirmed.
+8. **Outstation waiting:** Add additional waiting manually only when required. Do not add an automatic waiting charge or invent a fixed hourly waiting rate.
+9. **Day-rental CC:** Variable; manage it manually for the particular booking. Do not publish or hardcode a universal fixed CC amount.
+10. **Customer quote display:** Show the final confirmed total and applicable exclusions. Do not expose internal fare arithmetic or the driver-allowance line item by default.
+11. **No default tariff:** If a service/vehicle combination has no approved rate, ask for manual confirmation rather than silently substituting a default.
 
 ## Implementation gaps
 
