@@ -2355,7 +2355,7 @@ document.addEventListener('DOMContentLoaded', function () {
         spinWheelBtn.disabled = false;
         spinWheelBtn.textContent = '🎉 Coupon Code: GET100 Applied!';
         if (wheelResultMsg) {
-          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong> (Flat Request quote Off on Oneway Ride!). Call 9894020156 or book now.';
+          wheelResultMsg.innerHTML = '🎉 CONGRATS! You unlocked <strong style="color:var(--brand-red);">Coupon: GET100</strong>. Ask our team to confirm current offer terms.';
         }
       }, 4000);
     });
